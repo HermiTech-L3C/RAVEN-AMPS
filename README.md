@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="1797232889016.jpg" alt="RAVEN AMPS" width="600">
+  <img src="image.png" alt="RAVEN AMPS" width="600">
 </p>
 
 <p align="center">
