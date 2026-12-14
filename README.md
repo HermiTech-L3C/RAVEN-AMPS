@@ -1,58 +1,104 @@
-![img](1797232889016.jpg)
-___
+<p align="center">
+  <img src="1797232889016.jpg" alt="RAVEN AMPS" width="600">
+</p>
 
-**A Tulpa-native instrument amplification platform**  
-**For JRA GUITARS | HermiTech**
+<p align="center">
+  <a href="#project-status"><img alt="Status" src="https://img.shields.io/badge/status-architecture%20phase-orange"></a>
+  <a href="https://github.com/LoQiSeaking69/Tulpa"><img alt="Built with Tulpa" src="https://img.shields.io/badge/built%20with-Tulpa-6f42c1"></a>
+  <img alt="Hardware" src="https://img.shields.io/badge/hardware-PCB%20design%20pending-lightgrey">
+  <img alt="Firmware" src="https://img.shields.io/badge/firmware-not%20started-lightgrey">
+  <img alt="Prototype" src="https://img.shields.io/badge/prototype-not%20built-lightgrey">
+  <a href="./docs"><img alt="Docs" src="https://img.shields.io/badge/docs-available-blue"></a>
+  <!-- <a href="https://github.com/HermiTech-L3C/RAVEN-AMPS/actions"><img alt="Build" src="https://github.com/HermiTech-L3C/RAVEN-AMPS/actions/workflows/ci.yml/badge.svg"></a> -->
+  <!-- <img alt="License" src="https://img.shields.io/badge/license-LICENSE_NAME-green"> -->
+</p>
 
-RAVEN AMPS is a planned family of programmable, multi-channel instrument amplifiers. The platform is intended to support traditional wired connections and Bluetooth audio, independent channel processing, cross-channel routing, noise management, channel balancing, synchronized control, a color display, and physical rotary controls.
+<h1 align="center">RAVEN AMPS</h1>
 
-The defining engineering objective is to design the PCB and develop the product's software and firmware in **[Tulpa](https://github.com/LoQiSeaking69/Tulpa)**.
+<p align="center">
+  <strong>A Tulpa-native instrument amplification platform</strong><br>
+  For JRA GUITARS | HermiTech
+</p>
 
-> **Status: Architecture and requirements phase.** This repository does not yet contain a validated schematic, production PCB, working firmware, or tested amplifier prototype.
+---
 
-## Product objectives
+RAVEN AMPS is a planned family of programmable, multi-channel instrument amplifiers. The platform targets wired and Bluetooth audio inputs, independent per-channel processing, cross-channel routing, noise management, channel balancing, synchronized control, a color display, and physical rotary controls.
 
-- Support guitars, basses, keyboards, synthesizers, electronic drums, and other compatible instrument/audio sources.
-- Provide wired instrument and line-level inputs.
-- Receive compatible Bluetooth audio and provide wireless device control.
-- Provide multiple independently configurable channels.
-- Route, link, split, and mix signals across channels.
-- Provide channel gain staging, balancing, metering, and clipping indication.
-- Provide noise gate/expander, filtering, hum mitigation, and signal diagnostics.
-- Provide a color display, rotary dials/encoders, buttons, and recallable presets.
-- Coordinate settings across channels and compatible RAVEN units.
-- Use Tulpa for application logic, firmware, device control, state machines, configuration, and diagnostics.
+The defining engineering objective is to design the PCB and develop all product software and firmware in [Tulpa](https://github.com/LoQiSeaking69/Tulpa).
 
-## System concept
+> [!IMPORTANT]
+> **Project status: architecture and requirements phase.** This repository does not yet contain a validated schematic, production PCB, working firmware, or tested amplifier prototype.
 
-**Audio path:** wired/Bluetooth sources → input conditioning → ADC/audio codec → channel processing and routing → DAC → power amplifier → speaker/output.
+## Table of Contents
 
-**Control path:** display and physical controls + Bluetooth control → Tulpa firmware → channel configuration, DSP parameters, routing, and diagnostics.
+- [Product Objectives](#product-objectives)
+- [System Concept](#system-concept)
+- [Engineering Principles](#engineering-principles)
+- [Documentation](#documentation)
+- [Project Status](#project-status)
+- [Roadmap Checklist](#roadmap-checklist)
+- [Source of Truth](#source-of-truth)
 
-**Synchronization:** coordinated control is distinct from synchronized audio. Sample-accurate multi-amplifier playback requires a deterministic audio transport and clocking strategy; Bluetooth control alone cannot provide it.
+## Product Objectives
+
+| Area | Objective |
+|---|---|
+| Sources | Guitars, basses, keyboards, synthesizers, electronic drums, and other compatible instrument or audio sources |
+| Inputs | Wired instrument and line-level inputs; compatible Bluetooth audio; wireless device control |
+| Channels | Multiple independently configurable channels with routing, linking, splitting, and mixing |
+| Signal quality | Gain staging, balancing, metering, clipping indication, noise gate/expander, filtering, hum mitigation, diagnostics |
+| Interface | Color display, rotary encoders, buttons, recallable presets |
+| Coordination | Settings synchronized across channels and compatible RAVEN units |
+| Software | Tulpa for application logic, firmware, device control, state machines, configuration, and diagnostics |
+
+## System Concept
+
+| Path | Flow |
+|---|---|
+| Audio | Wired/Bluetooth sources → input conditioning → ADC/audio codec → channel processing and routing → DAC → power amplifier → speaker/output |
+| Control | Display, physical controls, and Bluetooth control → Tulpa firmware → channel configuration, DSP parameters, routing, diagnostics |
+
+**Synchronization note:** coordinated control is distinct from synchronized audio. Sample-accurate multi-amplifier playback requires a deterministic audio transport and clocking strategy. Bluetooth control alone cannot provide it.
 
 This is a logical concept, not a finalized circuit topology.
 
-## Engineering principles
+## Engineering Principles
 
-1. **Tulpa-first:** all product software and firmware are intended to be authored in Tulpa. Verify compiler, runtime, peripheral, audio, and Bluetooth capabilities before claiming implementation.
+1. **Tulpa-first:** all product software and firmware are intended to be authored in Tulpa. Compiler, runtime, peripheral, audio, and Bluetooth capabilities must be verified before any implementation claim.
 2. **Wired performance baseline:** wired inputs are the reference for low-latency live playing. Bluetooth audio latency must be measured.
-3. **Separated signal domains:** keep sensitive analog audio, digital processing, RF, and high-current power stages properly partitioned.
+3. **Separated signal domains:** sensitive analog audio, digital processing, RF, and high-current power stages are kept partitioned.
 4. **Deterministic behavior:** routing, mute, preset transitions, synchronization, and fault handling require defined state transitions.
 5. **Hardware-backed protection:** critical power-stage and speaker protection cannot rely on firmware alone.
-6. **Evidence-based claims:** publish latency, noise, power, thermal, and synchronization figures only after testing.
+6. **Evidence-based claims:** latency, noise, power, thermal, and synchronization figures are published only after testing.
 
-## Repository map
+## Documentation
 
-- **docs/ARCHITECTURE.md** — subsystem boundaries and signal/control flow
-- **docs/HARDWARE.md** — PCB, component, power, and interface requirements
-- **docs/AUDIO.md** — channel model, DSP, routing, noise, and balancing
-- **docs/BLUETOOTH.md** — Bluetooth audio, control, and synchronization
-- **docs/SAFETY.md** — electrical, thermal, speaker, and firmware safety
-- **docs/ROADMAP.md** — development stages and acceptance gates
-- **docs/DECISIONS.md** — architecture decisions and open questions
+| Document | Contents |
+|---|---|
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Subsystem boundaries and signal/control flow |
+| [HARDWARE](docs/HARDWARE.md) | PCB, component, power, and interface requirements |
+| [AUDIO](docs/AUDIO.md) | Channel model, DSP, routing, noise, and balancing |
+| [BLUETOOTH](docs/BLUETOOTH.md) | Bluetooth audio, control, and synchronization |
+| [SAFETY](docs/SAFETY.md) | Electrical, thermal, speaker, and firmware safety |
+| [ROADMAP](docs/ROADMAP.md) | Development stages and acceptance gates |
+| [DECISIONS](docs/DECISIONS.md) | Architecture decisions and open questions |
 
-## Initial status
+## Project Status
+
+| Milestone | State |
+|---|---|
+| Product identity and direction | ✅ Documented |
+| Initial system and subsystem requirements | ✅ Documented |
+| Product format and target power | ⬜ Open |
+| Channel count and supported input classes | ⬜ Open |
+| Tulpa embedded deployment verification | ⬜ Open |
+| Processor, codec, Bluetooth module, display, power stage selection | ⬜ Open |
+| Reviewed schematics and PCB design files | ⬜ Open |
+| Tulpa firmware and control software | ⬜ Open |
+| Prototype build and validation | ⬜ Open |
+| Audio, thermal, reliability, and compliance testing | ⬜ Open |
+
+## Roadmap Checklist
 
 - [x] Product identity and direction documented
 - [x] Initial system and subsystem requirements documented
@@ -65,4 +111,6 @@ This is a logical concept, not a finalized circuit topology.
 - [ ] Build and validate a prototype
 - [ ] Complete audio, thermal, reliability, and compliance testing
 
-**RAVEN AMPS** is the engineering source of truth for the product developed for **JRA GUITARS**. A feature is not complete until it is implemented, tested, and tied to a known hardware and firmware revision.
+## Source of Truth
+
+RAVEN AMPS is the engineering source of truth for the product developed for **JRA GUITARS**. A feature is not complete until it is implemented, tested, and tied to a known hardware and firmware revision.
