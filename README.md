@@ -1,4 +1,8 @@
 # RAVEN AMPS
+___
+
+![img](1797232889016.jpg)
+___
 
 **A Tulpa-native instrument amplification platform**  
 **For JRA GUITARS | HermiTech**
