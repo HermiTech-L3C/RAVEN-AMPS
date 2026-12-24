@@ -1,0 +1,16 @@
+partdown 3
+part "Rubber foot" {
+  material "Neoprene" (density: 1230 kg/m3)
+  color "#141416"
+  bought
+  designation "Rubber foot, 28 mm diameter, 12 mm high, M4 recessed screw"
+
+  sketch half on xz { side = polygon([[0, 0], [14 mm, 0], [14 mm, 9 mm], [12 mm, 12 mm], [0, 12 mm]]) }
+  body = revolve(half, axis: y)
+  sketch recess_plan on xy(12 mm) { recess = circle(d: 9 mm) }
+  recess = cut(recess_plan, depth: 6 mm)
+  sketch screw_plan on xy(6 mm) { shank = circle(d: 4.5 mm) }
+  screw_hole = cut(screw_plan, depth: 6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

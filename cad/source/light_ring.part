@@ -1,0 +1,21 @@
+partdown 3
+part "Knob light ring" {
+  material "Polycarbonate, frosted" (density: 1200 kg/m3)
+  color "#8a6bff"
+  made by machine
+  or made by print(process: "SLA"), material "Clear resin" (density: 1180 kg/m3)
+  or made by injection_mold, material "Polycarbonate, frosted" (density: 1200 kg/m3)
+
+  param flange_d = 44 mm "Flange diameter"
+  param sleeve_d = 29.6 mm "Sleeve diameter"
+  param bore = 12 mm "Bore for the encoder bushing"
+
+  // Flange that sits flush in the panel's counterbore and glows round the knob
+  sketch flange_plan on xy { ring = circle(d: flange_d) - circle(d: bore) }
+  flange = extrude(flange_plan, 2 mm, down: true)
+  // Sleeve through the panel that carries light from the board's LEDs
+  sketch sleeve_plan on flange.end { tube = circle(d: sleeve_d) - circle(d: bore) }
+  sleeve = extrude(sleeve_plan, 3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

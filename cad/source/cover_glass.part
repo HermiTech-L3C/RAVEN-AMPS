@@ -1,0 +1,13 @@
+partdown 3
+part "Display cover glass" {
+  material "Tempered glass" (density: 2500 kg/m3)
+  color "#101522"
+  bought
+  designation "2 mm tempered glass, black printed border, 171.6 x 103.6 mm, R3 corners"
+
+  // Sits in the front panel's pocket, flush with the face
+  sketch glass_plan on xz(113 mm) { pane = rect(171.6 mm, 103.6 mm, center: [-22 mm, 62 mm], corner: 2.8 mm) }
+  glass = extrude(glass_plan, 2 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,68 @@
+partdown 3
+part "Chassis tray" {
+  material "5052-H32" (density: 2680 kg/m3, modulus: 70.3 GPa, yield: 193 MPa)
+  color "#9aa0a6"
+  made by laser then bend then "press PEM nuts"
+  or made by waterjet then bend, material "5052-H32"
+  or made by laser then bend, material "1008 cold rolled steel" (density: 7870 kg/m3)
+
+  param t = 1.5 mm "Sheet thickness"
+  param width = 353.4 mm "Width inside the cover"
+  param depth = 222 mm "Depth between panels"
+  param front_h = 116 mm "Front and rear flange height"
+  param side_h = 25 mm "Side flange height"
+
+  // Base plate, which carries every board and the feet
+  sketch base_plan on xy { outline = rect(width, depth) }
+  base = extrude(base_plan, t)
+
+  // Front flange: the front panel screws to it
+  front_wall = flange(base.front, front_h, flush: true)
+  // Rear flange: the rear panel screws to it
+  rear_wall = flange(base.back, front_h, flush: true)
+  // Side flanges: the cover screws to them, kept clear of the end flanges
+  left_wall = flange(base.left, side_h, flush: true, inset: 14 mm)
+  right_wall = flange(base.right, side_h, flush: true, inset: 14 mm)
+
+  // Opening behind the front panel for the display and control board
+  sketch front_window_plan on front_wall.start { win = rect(304 mm, 91 mm, center: [18 mm, 61.5 mm], corner: 4 mm) }
+  front_window = cut(front_window_plan)
+  // Opening behind the rear panel for the jack and connector bodies
+  sketch rear_window_plan on rear_wall.start { win = rect(320 mm, 72 mm, center: [0, 62 mm], corner: 4 mm) }
+  rear_window = cut(rear_window_plan)
+
+  // Holes for M3 self-clinching nuts that hold the front and rear panels, through both flanges
+  sketch panel_nut_plan on xz { nuts = repeat(circle(d: 4.22 mm), at: [[-140 mm, 8 mm], [140 mm, 8 mm], [-140 mm, 112 mm], [140 mm, 112 mm]]) }
+  panel_nuts = cut(panel_nut_plan)
+  // Holes for M3 self-clinching nuts that hold the cover, through both side flanges
+  sketch cover_nut_plan on yz { nuts = repeat(circle(d: 4.22 mm), at: [[-80 mm, 12 mm], [0, 12 mm], [80 mm, 12 mm]]) }
+  cover_nuts = cut(cover_nut_plan)
+
+  // why: bare chassis bonding point near the power inlet, so the case ties to the supply's ground; keep paint and anodize off it
+  ground_stud = hole(base.top, at: [-150 mm, 95 mm], d: 4.3 mm)
+  // Feet screw holes, M4
+  foot_holes = hole(base.bottom, at: [[-138 mm, -80 mm], [138 mm, -80 mm], [-138 mm, 80 mm], [138 mm, 80 mm]], d: 4.5 mm)
+  // Standoff holes for the main audio and processor board (200 x 140 mm)
+  main_pcb_holes = hole(base.top, at: grid(center: [-55 mm, 10 mm], count: [2, 2], step: [190 mm, 130 mm]), d: 3.5 mm)
+  // Mounting holes for the power amplifier module and its heatsink
+  amp_holes = hole(base.top, at: grid(center: [125 mm, 10 mm], count: [2, 2], step: [70 mm, 120 mm]), d: 3.5 mm)
+  // Intake slots under the amplifier heatsink
+  sketch vent_plan on base.top { slots = repeat(slot(from: [100 mm, -45 mm], to: [100 mm, 65 mm], width: 5 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0], [50 mm, 0]]) }
+  vents = cut(vent_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Corner seats for the eight bumpers; each frame's axes point into the box
+  frame c_flb = place(origin: [-178 mm, -115 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c_frb = place(origin: [178 mm, -115 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c_rlb = place(origin: [-178 mm, 115 mm, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame c_rrb = place(origin: [178 mm, 115 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame c_flt = place(origin: [-178 mm, -115 mm, 120 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame c_frt = place(origin: [178 mm, -115 mm, 120 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame c_rlt = place(origin: [-178 mm, 115 mm, 120 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame c_rrt = place(origin: [178 mm, 115 mm, 120 mm], z: [0, 0, -1], x: [0, -1, 0])
+  // Feet
+  frame f1 = place(origin: [-138 mm, -80 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame f2 = place(origin: [138 mm, -80 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame f3 = place(origin: [-138 mm, 80 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame f4 = place(origin: [138 mm, 80 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Corner bumper" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#17181b"
+  made by print(walls: 3, infill: 40)
+  or made by injection_mold, material "TPE" (density: 1150 kg/m3)
+  or made by print(process: "SLS"), material "TPU" (density: 1210 kg/m3)
+
+  param leg = 18 mm "Leg length along each edge"
+  param wall = 4 mm "Wall thickness"
+
+  // A solid corner block that wraps the box corner
+  sketch block_plan on xy(-4 mm) { outline = rect(leg + wall, leg + wall, center: [(leg - wall) / 2, (leg - wall) / 2], corner: 6 mm) }
+  block = extrude(block_plan, leg + wall)
+  rounded = fillet(edges(block.start, block.sides), 5 mm)
+  // Pocket that fits over the corner of the case
+  sketch pocket_plan on xy(leg + 10 mm) { pocket = rect(leg + 20 mm, leg + 20 mm, center: [(leg + 20 mm) / 2, (leg + 20 mm) / 2]) }
+  pocket = cut(pocket_plan, depth: leg + 10 mm)
+
+  // Counterbored M3 screws: one into the panel face, one into a nut in the cover side
+  screw_a = hole(block.side(outline.left), at: [-4 mm, 12 mm, 12 mm], d: 3.4 mm, counterbore_d: 6.5 mm, counterbore_depth: 1.5 mm)
+  screw_b = hole(block.side(outline.bottom), at: [12 mm, -4 mm, 12 mm], d: 3.4 mm, counterbore_d: 6.5 mm, counterbore_depth: 1.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

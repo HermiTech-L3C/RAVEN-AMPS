@@ -1,0 +1,66 @@
+partdown 3
+part "Front panel" {
+  material "6061-T6"
+  color "#26292e"
+  made by machine then engrave then coat
+  or made by laser then engrave then coat, material "5052-H32" (density: 2680 kg/m3)
+
+  param t = 4 mm "Panel thickness"
+  param width = 356 mm "Width"
+  param height = 120 mm "Height"
+  param screen_x = -22 mm "Screen center, across"
+  param screen_z = 62 mm "Screen center, height"
+  param knob_x = 104 mm "Knob column"
+  param button_x = 146 mm "Button column"
+
+  // Faceplate, its back face against the tray's front flange
+  sketch plate_plan on xz(111 mm) { outline = rect(width, height, center: [0, height / 2], corner: 4 mm) }
+  plate = extrude(plate_plan, t)
+  // Softened front edge
+  front_edge = chamfer(edges(plate.end, plate.sides), 0.8 mm)
+
+  // Recess for the 2 mm cover glass over the 7 inch display
+  sketch glass_pocket_plan on plate.end { pocket = rect(172 mm, 104 mm, center: [screen_x, screen_z], corner: 3 mm) }
+  glass_pocket = cut(glass_pocket_plan, depth: 2.2 mm)
+  // Viewing window; a 7 inch 800 x 480 panel shows about 154 x 86 mm
+  sketch window_plan on glass_pocket.floor { win = rect(158 mm, 90 mm, center: [screen_x, screen_z], corner: 2 mm) }
+  window = cut(window_plan)
+
+  // Encoder openings: the light ring sits in the counterbore, the encoder bushing passes through
+  encoder_holes = hole(plate.end, at: [[knob_x, 84 mm], [knob_x, 36 mm]], d: 30 mm, counterbore_d: 44.4 mm, counterbore_depth: 2 mm)
+  // Openings for the MENU, BACK and HOME keys
+  sketch key_plan on plate.end { keys = repeat(rect(25 mm, 10.6 mm, corner: 3 mm), at: [[button_x, 96 mm], [button_x, 78 mm], [button_x, 60 mm]]) }
+  keys = cut(key_plan)
+  // Power key with its own light ring
+  power_hole = hole(plate.end, at: [button_x, 34 mm], d: 18.6 mm, counterbore_d: 24.4 mm, counterbore_depth: 1.5 mm)
+
+  // Engraved key legends
+  sketch legend_plan on plate.end {
+    menu = text("MENU", height: 3 mm, font: sans, at: [button_x, 103.5 mm], align: center)
+    back = text("BACK", height: 3 mm, font: sans, at: [button_x, 85.5 mm], align: center)
+    home = text("HOME", height: 3 mm, font: sans, at: [button_x, 67.5 mm], align: center)
+  }
+  legends = cut(legend_plan, depth: 0.3 mm)
+  // Engraved wordmark and the triangle mark
+  sketch mark_plan on plate.end {
+    word = text("RAVEN", height: 11 mm, font: bold, at: [-143 mm, 56 mm], align: center)
+    amps = text("A M P S", height: 5 mm, font: sans, at: [-143 mm, 45 mm], align: center)
+    peak = polygon([[-150 mm, 72 mm], [-136 mm, 72 mm], [-143 mm, 82 mm]])
+  }
+  wordmark = cut(mark_plan, depth: 0.3 mm)
+
+  // why: mask the anodize round these holes, so the screws bond the panel to the chassis
+  // Countersunk M3 screws into the tray's front nuts
+  panel_screws = hole(plate.end, at: [[-140 mm, 8 mm], [140 mm, 8 mm], [-140 mm, 112 mm], [140 mm, 112 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // Tapped holes for the corner bumpers' face screws
+  bumper_taps = hole(plate.end, at: [[-166 mm, 12 mm], [166 mm, 12 mm], [-166 mm, 108 mm], [166 mm, 108 mm]], thread: "M3", depth: 3 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_top = place(origin: [knob_x, -115 mm, 84 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame knob_low = place(origin: [knob_x, -115 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_menu = place(origin: [button_x, -115 mm, 96 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_back = place(origin: [button_x, -115 mm, 78 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_home = place(origin: [button_x, -115 mm, 60 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_power = place(origin: [button_x, -115 mm, 34 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

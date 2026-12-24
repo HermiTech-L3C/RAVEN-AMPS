@@ -1,0 +1,41 @@
+partdown 3
+part "Cover" {
+  material "5052-H32" (density: 2680 kg/m3, modulus: 70.3 GPa, yield: 193 MPa)
+  color "#2f3238"
+  made by laser then bend then coat
+  or made by laser then bend then coat, material "1008 cold rolled steel" (density: 7870 kg/m3)
+
+  param t = 1.2 mm "Sheet thickness"
+  param width = 356 mm "Outside width"
+  param height = 120 mm "Outside height"
+  param depth = 222 mm "Depth between panels"
+  param hex = 6 mm "Vent hole across flats"
+  param web = 1.6 mm "Web between vent holes"
+
+  let w2 = width / 2
+  let wi = w2 - t
+  let hi = height - t
+
+  // One bent U: top and both sides, with rounded top bends
+  sketch u_profile on xz {
+    outline = polygon([[-w2, 0], [-wi, 0], [-wi, hi], [wi, hi], [wi, 0], [w2, 0], [w2, height], [-w2, height]], corner: [0, 0, 3 mm, 3 mm, 0, 0, 4.2 mm, 4.2 mm])
+  }
+  // rough: the bend radius is the shop's choice for 1.2 mm sheet
+  shell_body = extrude(u_profile, depth, both: true)
+
+  // Hex vents through both sides, for air across the amplifier
+  sketch vent_plan on yz {
+    grille = repeat(ngon(6, across: hex), at: spread(rect(150 mm, 66 mm, center: [0, 64 mm], corner: 6 mm), step: hex + web, stagger: true, margin: hex / 2 + 0.5 mm))
+  }
+  vents = cut(vent_plan)
+
+  // Screw holes for M3 screws into the tray's side nuts
+  sketch screw_plan on yz { screws = repeat(circle(d: 3.4 mm), at: [[-80 mm, 12 mm], [0, 12 mm], [80 mm, 12 mm]]) }
+  cover_screws = cut(screw_plan)
+
+  // Holes for M3 self-clinching nuts that take the corner bumpers' side screws
+  sketch bumper_nut_plan on yz { nuts = repeat(circle(d: 4.22 mm), at: [[-103 mm, 12 mm], [103 mm, 12 mm], [-103 mm, 108 mm], [103 mm, 108 mm]]) }
+  bumper_nuts = cut(bumper_nut_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

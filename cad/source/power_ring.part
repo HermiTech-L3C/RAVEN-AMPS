@@ -1,0 +1,13 @@
+partdown 3
+part "Power light ring" {
+  material "Polycarbonate, frosted" (density: 1200 kg/m3)
+  color "#8a6bff"
+  made by machine
+  or made by print(process: "SLA"), material "Clear resin" (density: 1180 kg/m3)
+
+  // Thin ring in the counterbore round the power key
+  sketch ring_plan on xy { ring = circle(d: 24.2 mm) - circle(d: 18.8 mm) }
+  ring = extrude(ring_plan, 1.5 mm, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
