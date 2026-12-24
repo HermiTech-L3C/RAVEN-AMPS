@@ -8,7 +8,7 @@ This folder holds the body and part designs for a compact RAVEN AMPS amplifier h
 
 | | |
 |---|---|
-| Overall size | 364 x 238 x 132 mm (W x D x H), bumpers and feet included |
+| Overall size | 364 x 238 x 136 mm (W x D x H), bumpers and feet included |
 | Case size | 356 x 230 x 120 mm |
 | Mass, as drawn | about 2.6 kg with the stand-in electronics |
 | Units | mm |
@@ -18,8 +18,8 @@ This folder holds the body and part designs for a compact RAVEN AMPS amplifier h
 | Path | What it is |
 |---|---|
 | `RAVEN-AMPS-head-assembly.step` | Whole head, every part in place (STEP AP242) |
-| `step/` | One STEP per made part, in assembly coordinates (Z up, front toward -Y) |
-| `print/` | STL of each printed part laid flat, plus ready 3MF plates for the bumpers and key caps |
+| `step/` | One STEP per made part. The tray, cover, both panels and the cover glass are in assembly coordinates (Z up, front toward -Y) and drop straight into place. The bumper, foot, knob, light ring, key cap, power key and power ring sit at their own origin and need placing; `source/main.asm` gives each one's position |
+| `print/` | STL of each printed part laid flat, plus ready 3MF plates: all eight bumpers, and three key caps |
 | `source/` | Partdown source for every part and the assembly (`main.asm`), the editable master |
 | `images/` | Overview, front and rear, and inside views |
 
@@ -46,11 +46,13 @@ Stand-ins, drawn only to reserve space until components are chosen (see HARDWARE
 
 | Item | Qty | Where |
 |---|---|---|
-| M3 self-clinching nut (4.22 mm hole) | 18 | Tray: 8 for the panels, 6 for the cover; cover: 4 for the bumpers |
+| M3 self-clinching nut (4.22 mm hole) | 22 | Tray: 8 for the panels, 6 for the cover; cover: 8 for the bumpers |
+| M4 self-clinching nut (5.4 mm hole) | 4 | Tray floor, for the feet |
 | M3 x 8 countersunk screw | 8 | Front and rear panels to tray |
 | M3 x 6 button screw | 6 | Cover to tray side flanges |
-| M3 x 8 socket screw | 16 | Corner bumpers (one into the panel, one into the cover) |
-| M4 x 16 screw | 4 | Feet |
+| M3 x 5 socket screw | 8 | Corner bumpers into the 3 mm deep tapped holes in the panels |
+| M3 x 6 socket screw | 8 | Corner bumpers into the cover nuts |
+| M4 x 10 screw | 4 | Feet: the head sits in the recess on the foot's underside and the screw threads into the tray nut |
 | M4 ground stud | 1 | Tray floor, rear left, near the power inlet |
 | M3 set screw | 2 | Knobs |
 
@@ -61,7 +63,7 @@ Stand-ins, drawn only to reserve space until components are chosen (see HARDWARE
 
 ## Assembly order
 
-1. Press the M3 nuts into the tray and the cover.
+1. Press the M3 nuts into the tray and the cover, and the M4 foot nuts into the tray floor.
 2. Mount the main board, amplifier module and ground lead on the tray floor.
 3. Fit the glass, light rings, key caps and power key into the front panel; mount the display and control board behind it.
 4. Screw the front and rear panels to the tray flanges.

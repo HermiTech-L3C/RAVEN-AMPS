@@ -40,8 +40,8 @@ part "Chassis tray" {
 
   // why: bare chassis bonding point near the power inlet, so the case ties to the supply's ground; keep paint and anodize off it
   ground_stud = hole(base.top, at: [-150 mm, 95 mm], d: 4.3 mm)
-  // Feet screw holes, M4
-  foot_holes = hole(base.bottom, at: [[-138 mm, -80 mm], [138 mm, -80 mm], [-138 mm, 80 mm], [138 mm, 80 mm]], d: 4.5 mm)
+  // Holes for M4 self-clinching nuts that take the feet's screws
+  foot_holes = hole(base.bottom, at: [[-138 mm, -80 mm], [138 mm, -80 mm], [-138 mm, 80 mm], [138 mm, 80 mm]], d: 5.4 mm)
   // Standoff holes for the main audio and processor board (200 x 140 mm)
   main_pcb_holes = hole(base.top, at: grid(center: [-55 mm, 10 mm], count: [2, 2], step: [190 mm, 130 mm]), d: 3.5 mm)
   // Mounting holes for the power amplifier module and its heatsink
