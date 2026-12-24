@@ -1,0 +1,55 @@
+partdown 3
+part "Rear panel" {
+  material "6061-T6"
+  color "#26292e"
+  made by machine then engrave then coat
+  or made by laser then drill then engrave then coat, material "5052-H32" (density: 2680 kg/m3)
+
+  param t = 4 mm "Panel thickness"
+  param width = 356 mm "Width"
+  param height = 120 mm "Height"
+  param row_z = 62 mm "Connector row height"
+
+  // Rear plate, its front face against the tray's rear flange
+  sketch plate_plan on xz(-111 mm) { outline = rect(width, height, center: [0, height / 2], corner: 4 mm) }
+  plate = extrude(plate_plan, t, down: true)
+  back_edge = chamfer(edges(plate.end, plate.sides), 0.8 mm)
+
+  // Positions are as seen from behind, left to right
+  // D-size cutouts: power inlet, two speaker outputs and the line output
+  let d_size = [[-145 mm, row_z], [-108 mm, row_z], [-71 mm, row_z], [-28 mm, row_z]]
+  d_cutouts = hole(plate.end, at: d_size, d: 24 mm)
+  d_screws_a = hole(plate.end, at: [[-135.5 mm, row_z + 12 mm], [-98.5 mm, row_z + 12 mm], [-61.5 mm, row_z + 12 mm], [-18.5 mm, row_z + 12 mm]], d: 3.2 mm)
+  d_screws_b = hole(plate.end, at: [[-154.5 mm, row_z - 12 mm], [-117.5 mm, row_z - 12 mm], [-80.5 mm, row_z - 12 mm], [-37.5 mm, row_z - 12 mm]], d: 3.2 mm)
+  // Four 1/4 inch instrument inputs
+  jack_holes = hole(plate.end, at: row(from: [20 mm, row_z], to: [110 mm, row_z], count: 4), d: 9.7 mm)
+  // USB-C service port and the Bluetooth antenna, kept outside the metal box
+  sketch usb_plan on plate.end { usb = rect(9.8 mm, 4 mm, center: [148 mm, 82 mm], corner: 1.9 mm) }
+  usb = cut(usb_plan)
+  antenna_hole = hole(plate.end, at: [148 mm, 42 mm], d: 6.5 mm)
+
+  // Engraved labels
+  sketch label_plan on plate.end {
+    l_pwr = text("POWER", height: 3 mm, font: sans, at: [-145 mm, 38 mm], align: center)
+    l_s1 = text("SPK 1", height: 3 mm, font: sans, at: [-108 mm, 38 mm], align: center)
+    l_s2 = text("SPK 2", height: 3 mm, font: sans, at: [-71 mm, 38 mm], align: center)
+    l_line = text("LINE OUT", height: 3 mm, font: sans, at: [-28 mm, 38 mm], align: center)
+    l_i1 = text("IN 1", height: 3 mm, font: sans, at: [20 mm, 50 mm], align: center)
+    l_i2 = text("IN 2", height: 3 mm, font: sans, at: [50 mm, 50 mm], align: center)
+    l_i3 = text("IN 3", height: 3 mm, font: sans, at: [80 mm, 50 mm], align: center)
+    l_i4 = text("IN 4", height: 3 mm, font: sans, at: [110 mm, 50 mm], align: center)
+    l_usb = text("USB", height: 3 mm, font: sans, at: [148 mm, 72 mm], align: center)
+    l_ant = text("ANT", height: 3 mm, font: sans, at: [148 mm, 32 mm], align: center)
+    l_name = text("RAVEN AMPS", height: 5 mm, font: bold, at: [65 mm, 98 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.3 mm)
+
+  // why: mask the anodize round these holes, so the screws bond the panel to the chassis
+  // Countersunk M3 screws into the tray's rear nuts
+  panel_screws = hole(plate.end, at: [[-140 mm, 8 mm], [140 mm, 8 mm], [-140 mm, 112 mm], [140 mm, 112 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // Tapped holes for the corner bumpers' face screws
+  bumper_taps = hole(plate.end, at: [[-166 mm, 12 mm], [166 mm, 12 mm], [-166 mm, 108 mm], [166 mm, 108 mm]], thread: "M3", depth: 3 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Control board" {
+  material "FR4 PCB" (density: 1850 kg/m3)
+  color "#1f4d3a"
+  bought
+  // rough: stand-in for the board that carries the encoders, keys and LEDs
+
+  sketch board_plan on xz(102 mm) { outline = rect(104 mm, 96 mm, center: [124 mm, 62 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm, down: true)
+  // Encoder bodies on the board, reaching the panel
+  sketch enc_plan on board.start { encoders = repeat(rect(12 mm, 13 mm), at: [[104 mm, 84 mm], [104 mm, 36 mm]]) }
+  encoders = extrude(enc_plan, 7.5 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

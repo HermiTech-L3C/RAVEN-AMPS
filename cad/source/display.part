@@ -1,0 +1,13 @@
+partdown 3
+part "7 inch display module" {
+  material "Display module" (density: 1800 kg/m3)
+  color "#0c0d10"
+  bought
+  designation "7 inch IPS TFT, 800 x 480, 165 x 100 mm module"
+  // rough: stand-in outline until the display is chosen
+
+  sketch module_plan on xz(109.2 mm) { outline = rect(165 mm, 100 mm, center: [-22 mm, 62 mm], corner: 1 mm) }
+  module_body = extrude(module_plan, 6 mm, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

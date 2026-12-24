@@ -1,0 +1,25 @@
+partdown 3
+part "Power key" {
+  material "Polycarbonate, frosted" (density: 1200 kg/m3)
+  color "#8a6bff"
+  made by machine then engrave
+  or made by print(process: "SLA"), material "Clear resin" (density: 1180 kg/m3)
+
+  // Round cap, 2 mm proud of the panel
+  sketch cap_plan on xy(-5.5 mm) { cap = circle(d: 18 mm) }
+  cap = extrude(cap_plan, 7.5 mm)
+  soft_face = fillet(edges(cap.end, cap.sides), 1 mm)
+  // Retaining flange behind the panel
+  sketch flange_plan on cap.start { lip = circle(d: 22 mm) }
+  flange = extrude(flange_plan, 1.4 mm, down: true)
+  // Power symbol, engraved so it lights up from behind
+  sketch symbol_plan on cap.end {
+    arc_mark = stroke([0, 4.2 mm], arc([0, -4.2 mm], through: [4.2 mm, 0]), arc([-2.97 mm, 2.97 mm], through: [-4.2 mm, 0]), width: 1.2 mm)
+    bar = slot(from: [0, 1 mm], to: [0, 5.5 mm], width: 1.2 mm)
+  }
+  symbol = cut(symbol_plan, depth: 0.6 mm)
+  sketch plunger_plan on cap.start { stem = circle(d: 4 mm) }
+  plunger = extrude(plunger_plan, 2 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

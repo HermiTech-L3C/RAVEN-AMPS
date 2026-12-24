@@ -1,0 +1,16 @@
+partdown 3
+part "Power amplifier and heatsink" {
+  material "6063-T5" (density: 2700 kg/m3)
+  color "#8d939b"
+  bought
+  // rough: stand-in for a class D amplifier board on a finned heatsink; output power not chosen yet
+
+  // Heatsink base plate, screwed to the tray
+  sketch base_plan on xy(1.5 mm) { plate = rect(84 mm, 132 mm, center: [125 mm, 10 mm]) }
+  hs_base = extrude(base_plan, 6 mm)
+  // Fins run across the case, in line with the side vents
+  sketch fin_plan on hs_base.end { fins = repeat(rect(84 mm, 2 mm), at: row(from: [125 mm, -52 mm], to: [125 mm, 72 mm], count: 16)) }
+  fins = extrude(fin_plan, 44 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

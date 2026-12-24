@@ -82,6 +82,7 @@ This is a logical concept, not a finalized circuit topology.
 | [SAFETY](docs/SAFETY.md) | Electrical, thermal, speaker, and firmware safety |
 | [ROADMAP](docs/ROADMAP.md) | Development stages and acceptance gates |
 | [DECISIONS](docs/DECISIONS.md) | Architecture decisions and open questions |
+| [CAD](cad/README.md) | Enclosure and part designs: STEP, print files and Partdown source |
 
 ## Project Status
 

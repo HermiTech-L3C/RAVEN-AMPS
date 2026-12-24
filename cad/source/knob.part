@@ -1,0 +1,34 @@
+partdown 3
+part "Encoder knob" {
+  material "6061-T6"
+  color "#3a3d44"
+  made by turn then mill then coat
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+
+  param d = 36 mm "Diameter"
+  param h = 20 mm "Height"
+  param shaft_d = 6 mm "Encoder shaft"
+  param gap = 1 mm "Gap to the panel"
+
+  // Turned body with a slight taper toward the face
+  sketch half on xz {
+    side = polygon([[0, gap], [d / 2, gap], [d / 2, gap + h - 6 mm], [d / 2 - 1.5 mm, gap + h], [0, gap + h]])
+  }
+  body = revolve(half, axis: y)
+  // Grip flutes around the skirt
+  sketch flute_plan on xy(gap + h - 6 mm) { flutes = spin(circle(d: 3.2 mm, center: [d / 2 + 0.4 mm, 0]), count: 30) }
+  flutes = cut(flute_plan, depth: h - 6 mm)
+  // Shallow dish in the face
+  sketch dish_half on xz { dish = path([0, gap + h - 1.2 mm], arc([d / 2 - 4 mm, gap + h], radius: 60 mm, way: ccw), line([0, gap + h + 1 mm])) }
+  dish = cut(dish_half, axis: y)
+  // Pointer line on the face
+  sketch pointer_plan on xy(gap + h + 1 mm) { pointer = slot(from: [0, 7 mm], to: [0, d / 2 - 4.5 mm], width: 1.6 mm) }
+  pointer = cut(pointer_plan, depth: 2.6 mm)
+  // Bore for a 6 mm knurled encoder shaft, with a set screw
+  sketch bore_plan on xy(gap + 14 mm) { bore = circle(d: shaft_d) }
+  shaft_bore = cut(bore_plan, depth: 14 mm)
+  frame side = place(origin: [d / 2, 0, gap + 6 mm], z: [1, 0, 0])
+  set_screw = hole(side, at: [0, 0], thread: "M3", depth: 18 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

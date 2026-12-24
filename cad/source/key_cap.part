@@ -1,0 +1,21 @@
+partdown 3
+part "Key cap" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#1d1f23"
+  made by print(process: "SLA")
+  or made by injection_mold, material "ABS"
+  or made by print, material "PETG"
+
+  // Cap face, 1.5 mm proud of the panel
+  sketch cap_plan on xy(-5.5 mm) { cap = rect(24.4 mm, 10 mm, corner: 2.8 mm) }
+  cap = extrude(cap_plan, 7 mm)
+  soft_face = fillet(edges(cap.end, cap.sides), 0.8 mm)
+  // Flange behind the panel keeps the cap from falling out
+  sketch flange_plan on cap.start { lip = rect(28 mm, 14 mm, corner: 3 mm) }
+  flange = extrude(flange_plan, 1.4 mm, down: true)
+  // Plunger that presses the tactile switch on the control board
+  sketch plunger_plan on cap.start { stem = circle(d: 4 mm) }
+  plunger = extrude(plunger_plan, 2 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
