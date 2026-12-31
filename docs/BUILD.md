@@ -9,7 +9,7 @@ This is the build for one head: two PCBs, the case from `cad/`, the parts in `ha
 
 | What | Files | Notes |
 |---|---|---|
-| Main board PCB, assembled | `hardware/fab/main_board/` | 220 x 170 mm, 4 layers, 1.6 mm, 1 oz, ENIG. Gerbers and drill in `main_board_gerbers.zip`, placement in `main_board_cpl.csv`, parts in `hardware/bom/main_board_jlcpcb_bom.csv` |
+| Main board PCB, assembled | `hardware/fab/main_board/` | 220 x 170 mm, 6 layers, 1.6 mm, 1 oz, ENIG. Gerbers and drill in `main_board_gerbers.zip`, placement in `main_board_cpl.csv`, parts in `hardware/bom/main_board_jlcpcb_bom.csv` |
 | Front board PCB, assembled | `hardware/fab/front_board/` | 104 x 96 mm, 2 layers, 1.6 mm, 1 oz, ENIG. Same set of files |
 | Case parts | `cad/step/`, `cad/print/` | Tray and cover: laser cut and bent 5052 aluminium. Panels: machined 6061, engraved, anodised. Knobs, caps, rings, bumpers, feet: printed |
 | Everything else | `hardware/bom/RAVEN-AMPS_BOM.csv` | Screen, RA8875 board, BT Audio 3 Click, Neutrik and Switchcraft connectors, 24 V supply, cables, PEM hardware, screws |
@@ -44,7 +44,7 @@ Most assembly services place the SMD parts and leave the through-hole ones. Sold
 | J4 | Front board J1 | 16-way IDC ribbon | pin 1 to pin 1 (red stripe) |
 | J3 | RA8875 board | 8 Dupont leads | J3-1 VIN, 2 GND, 3 SCK, 4 MISO, 5 MOSI, 6 CS, 7 RST, 8 INT |
 | BT Click audio jack | J7 | 3.5 mm patch lead | stereo |
-| USB-C extension | J2 | | plug into J2 |
+| USB-C extension | Pico H micro-USB | | plug into the Pico's own USB port |
 
 Refit the Mean Well supply's DC lead with the NC4FXX plug: centre (+24 V) to pins 1 and 2, outer (0 V) to pins 3 and 4. Check it with a meter before the first plug-in.
 

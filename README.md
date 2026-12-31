@@ -34,7 +34,7 @@ The defining engineering objective is to design the PCB and develop all product 
 | | |
 |---|---|
 | Format | Compact head, 364 x 238 x 136 mm, about 2.1 kg, external 24 V 160 W supply |
-| Processor | RP2040, running the Tulpa firmware in `firmware/raven` |
+| Processor | RP2040 on a plug-in Raspberry Pi Pico H, running the Tulpa firmware in `firmware/raven` |
 | Screen | 7 inch 800 x 480 TFT on an RA8875 driver, drawn by Tulpa |
 | Inputs | Four 1/4 inch high-impedance inputs, Bluetooth audio (BM83) |
 | Routing | Each input to a stereo bus with its own level and pan (two PGA4311), summed in analog |

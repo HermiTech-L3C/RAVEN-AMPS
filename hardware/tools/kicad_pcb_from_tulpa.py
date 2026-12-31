@@ -133,6 +133,7 @@ def main(src, layout_path, dst):
     def is_small(ref):
         return ref[:1] in 'RC' or ref.startswith(('FB', 'TP', 'TH', 'D')) and len(list(fps[ref].Pads())) <= 2
     placed = set()
+    escape = L.get('escape', {})
     overrides = L.get('place', {})
     fixed = dict(d['fixed']); fixed.update(overrides)
     offsets = L.get('offsets', {})
@@ -148,6 +149,8 @@ def main(src, layout_path, dst):
         if side == 'B':
             fp.Flip(V(x, y), False)
         placer.take(placer.box(fp, margin_small if is_small(ref) else 0.6))
+        if ref in escape:
+            placer.take(placer.box(fp, escape[ref]))
         placed.add(ref)
     big = set(L.get('global_nets', [])) | {n['name'] for n in d['nets'] if n['kind'] in ('power', 'ground')}
     anchors = L['anchors']
@@ -175,6 +178,9 @@ def main(src, layout_path, dst):
             if not placer.place_near(fps[r], ax, ay, margin_ic, rots=(0, 90, 180, 270)):
                 raise SystemExit(f'no room for {r} near {g}')
             placed.add(r)
+            # a clear ring round fine-pitch chips leaves room for their pins' tracks and vias
+            if r in escape:
+                placer.take(placer.box(fps[r], escape[r]))
         # small parts: most connected first, next to the pads they share a signal net with
         def target(r):
             xs, ys = [], []

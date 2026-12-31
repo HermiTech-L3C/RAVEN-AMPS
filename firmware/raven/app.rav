@@ -37,10 +37,9 @@ const PIN_KEY_BACK = 19
 const PIN_AMP_FAULT = 20
 const PIN_KEY_HOME = 21
 const PIN_AMP_PDN = 22
-const PIN_KEY_POWER = 23
-const PIN_ADC_CS = 24
-const PIN_LED = 25
-const PIN_BT_MOD = 26
+const PIN_KEY_POWER = 26
+const PIN_ADC_CS = 28
+const PIN_LED = 25      # the Pico's own LED
 const PIN_BT_MUTE = 27
 
 # ---------------------------------------------------------------- limits
@@ -61,8 +60,6 @@ let matrix = Pga4311Pair(spi: SPI::new(1, PIN_PGA_CS))
 let adc = Mcp3008(spi: SPI::new(1, PIN_ADC_CS), vref: 3.3[V])
 let bt = Bm83(uart: UART::new("uart0", 115200), rst: GPIO::new(PIN_BT_RST, "out"),
               mfb: GPIO::new(PIN_BT_MFB, "out"), mute_pin: GPIO::new(PIN_BT_MUTE, "out"))
-let bt_mod = GPIO::new(PIN_BT_MOD, "out")
-bt_mod.write(0)
 let enc_sel = Encoder(a: GPIO::new(PIN_ENC1_A, "in"), b: GPIO::new(PIN_ENC1_B, "in"), sw: GPIO::new(PIN_ENC1_SW, "in"))
 let enc_val = Encoder(a: GPIO::new(PIN_ENC2_A, "in"), b: GPIO::new(PIN_ENC2_B, "in"), sw: GPIO::new(PIN_ENC2_SW, "in"))
 let key_menu = Key(pin: GPIO::new(PIN_KEY_MENU, "in"))

@@ -32,6 +32,8 @@ Critical power-stage and speaker protection require appropriate hardware mechani
 
 The first build is a compact head. Everything is controlled by Tulpa firmware on an RP2040, the chip Tulpa supports best: the 7 inch screen (RA8875 over SPI), encoders, keys and light rings (PCA9685), the analog routing matrix (two PGA4311), the SGTL5000 codec's EQ and limiter, the TAS5825M power stage and its protection, the meter ADC (MCP3008) and the Bluetooth module's controls (BM83 over UART). The BM83 keeps its maker's certified radio firmware; Tulpa only sends it commands.
 
+The RP2040 comes on a plug-in Raspberry Pi Pico H rather than as a bare chip. The Pico brings its own flash, crystal, regulator, USB port and BOOTSEL button, so the main board has no 0.4 mm pitch parts to hand-solder, it routes cleanly, and a damaged processor is a $5 swap. The firmware is the same Tulpa program (`tulpa new --board rp2040`, `PICO_BOARD=pico`).
+
 Routing and mixing stay analog (level chips and summing amps) so the RP2040 never sits in the audio path: a firmware fault can't put noise or DC on the speakers, and the TAS5825M starts in Hi-Z until Tulpa has checked the supply, temperature and fault lines.
 
 The boards are written as Tulpa code with `std/eda` (`hardware/eda/*.rav`) and turned into KiCad projects by `hardware/tools`. The BOM is built by a Tulpa script too (`hardware/eda/bom.rav`).

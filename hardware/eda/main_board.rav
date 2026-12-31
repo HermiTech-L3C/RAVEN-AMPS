@@ -4,7 +4,7 @@
 #
 #   tulpa main_board.rav        # checks the board and writes main_board.board.json, .net, _bom.csv
 #
-# Board: 220 x 170 mm, 4 layers. Coordinates below are board millimetres with KiCad's axes
+# Board: 220 x 170 mm, 6 layers. Coordinates below are board millimetres with KiCad's axes
 # (x right, y down); y = 0 is the edge that faces the rear panel. Case position: x = board x - 60 mm,
 # y = 100 mm - board y, top face 13.1 mm above the tray on 10 mm standoffs.
 
@@ -14,8 +14,8 @@ let k = kit.new_kit("main_board")
 let b = k.b
 
 b.power("+24V_IN", 24[V]); b.power("PVDD", 24[V]); b.power("+5V", 5[V]); b.power("+3V3", 3.3[V])
-b.power("+1V1", 1.1[V]); b.power("+5VA", 5[V]); b.power("-5V_CP", -5[V]); b.power("-5VA", -5[V])
-b.power("+3V3A", 3.3[V]); b.power("+3V3_ADC", 3.3[V]); b.power("VBUS", 5[V]); b.power("VBUS_F", 5[V])
+b.power("+5VA", 5[V]); b.power("-5V_CP", -5[V]); b.power("-5VA", -5[V])
+b.power("+3V3A", 3.3[V]); b.power("+3V3_ADC", 3.3[V])
 b.ground("GND")
 
 # ================================================================ power entry, 24 V
@@ -56,13 +56,12 @@ k.c("22uF", "+5V", "GND", size: "1206")
 k.c("22uF", "+5V", "GND", size: "1206")
 k.testpoint("+5V")
 
-# USB 5 V for flashing without the 24 V supply (amplifier stays off)
-k.add("F2", "Device:Polyfuse", "500mA", "Fuse:Fuse_1812_4532Metric", {"1": "VBUS", "2": "VBUS_F"},
-      mpn: "MF-MSMF050-2", mfr: "Bourns", desc: "PTC fuse 0.5 A hold, 1812", cost: 0.25)
-k.add("D2", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", {"1": "+5V", "2": "VBUS_F"},
+# The Pico module runs from +5 V through a Schottky into VSYS, so its own USB port can also power it
+# for flashing without the 24 V supply (Raspberry Pi's recommended way to add an outside supply)
+k.add("D2", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", {"1": "PICO_VSYS", "2": "+5V"},
       mpn: "B5819W", mfr: "Diodes Inc.", desc: "Schottky 40 V 1 A, SOD-123", cost: 0.05)
 
-# ================================================================ 3.3 V and 1.1 V
+# ================================================================ 3.3 V
 k.block("ldo")
 k.add("U2", "Regulator_Linear:TLV75733PDBV", "TLV75733P", "Package_TO_SOT_SMD:SOT-23-5",
       {"1": "+5V", "2": "GND", "3": "+5V", "5": "+3V3"}, nc: ["4"],
@@ -95,99 +94,65 @@ k.c("10uF", "-5VA", "GND", size: "0805")
 k.c("100nF", "-5VA", "GND")
 k.testpoint("-5VA")
 
-# ================================================================ RP2040, flash, USB, clock
+# ================================================================ Raspberry Pi Pico (RP2040) module
+# A Pico (or Pico H) plugs into two 1x20 sockets: no fine-pitch parts to solder, and it brings its own
+# flash, crystal, regulator, BOOTSEL button, SWD header and USB port. Tulpa builds for it directly.
+# Left socket pin n = Pico pin n (GP0 at the top); right socket pin n = Pico pin 41 - n.
 k.block("mcu")
-let rp = {
-    "1": "+3V3", "10": "+3V3", "22": "+3V3", "33": "+3V3", "42": "+3V3", "49": "+3V3",   # IOVDD
-    "23": "+1V1", "50": "+1V1",                       # DVDD from the internal regulator
-    "44": "+3V3", "45": "+1V1", "48": "+3V3", "43": "+3V3",   # VREG_IN, VREG_VOUT, USB_VDD, ADC_AVDD
-    "57": "GND", "19": "GND",                         # GND pad, TESTEN
-    "20": "XIN", "21": "XOUT_R",
-    "24": "SWCLK", "25": "SWDIO", "26": "RUN",
-    "46": "USB_DM", "47": "USB_DP",
-    "51": "QSPI_SD3", "52": "QSPI_SCLK", "53": "QSPI_SD0", "54": "QSPI_SD2", "55": "QSPI_SD1", "56": "QSPI_SS",
-    "2": "BT_UART_TX",     # GPIO0  UART0 TX -> click RX
-    "3": "BT_UART_RX",     # GPIO1  UART0 RX <- click TX
-    "4": "BT_RST",         # GPIO2
-    "5": "BT_MFB",         # GPIO3
-    "6": "I2C_SDA",        # GPIO4  I2C0
-    "7": "I2C_SCL",        # GPIO5  I2C0
-    "8": "ENC1_A",         # GPIO6
-    "9": "ENC1_B",         # GPIO7
-    "11": "ENC1_SW",       # GPIO8
-    "12": "ENC2_A",        # GPIO9
-    "13": "SPI_SCK",       # GPIO10 SPI1
-    "14": "SPI_MOSI",      # GPIO11 SPI1
-    "15": "SPI_MISO",      # GPIO12 SPI1
-    "16": "LCD_CS",        # GPIO13
-    "17": "LCD_RST",       # GPIO14
-    "18": "PGA_CS",        # GPIO15
-    "27": "ENC2_B",        # GPIO16
-    "28": "ENC2_SW",       # GPIO17
-    "29": "KEY_MENU",      # GPIO18
-    "30": "KEY_BACK",      # GPIO19
-    "31": "AMP_FAULT",     # GPIO20
-    "32": "KEY_HOME",      # GPIO21
-    "34": "AMP_PDN",       # GPIO22
-    "35": "KEY_POWER",     # GPIO23
-    "36": "ADC_CS",        # GPIO24
-    "37": "LED_STATUS",    # GPIO25
-    "38": "BT_MOD",        # GPIO26
-    "39": "BT_MUTE",       # GPIO27
-    "40": "LCD_INT",       # GPIO28
-    "41": "GP29_SPARE",    # GPIO29
-}
-k.add("U5", "MCU_RaspberryPi:RP2040", "RP2040", "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm", rp,
-      mpn: "RP2040", mfr: "Raspberry Pi", desc: "Dual Cortex-M0+ 133 MHz, 264 KB RAM, QFN-56", cost: 0.80,
-      pwr: ["1", "44"], draw: 0.15[W])
-k.testpoint("GP29_SPARE")
-for i in 0..6 { k.c("100nF", "+3V3", "GND") }      # one per IOVDD pin
-k.c("1uF", "+3V3", "GND")                          # VREG_IN
-k.c("1uF", "+1V1", "GND")                          # VREG_VOUT
-k.c("100nF", "+1V1", "GND")
-k.c("100nF", "+1V1", "GND")
-# 12 MHz crystal (the Pico's): 1k on XOUT, 15 pF loads
-k.add("Y1", "Device:Crystal_GND24", "12MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-      {"1": "XIN", "2": "GND", "3": "XOUT", "4": "GND"}, mpn: "ABM8-272-T3", mfr: "Abracon",
-      desc: "Crystal 12 MHz 10 pF, 3.2 x 2.5 mm", cost: 0.35)
-k.r("1k", "XOUT_R", "XOUT")
-k.c("15pF", "XIN", "GND")
-k.c("15pF", "XOUT", "GND")
-# QSPI flash
-k.add("U6", "Memory_Flash:W25Q128JVS", "W25Q128JV", "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm",
-      {"1": "QSPI_SS", "2": "QSPI_SD1", "3": "QSPI_SD2", "4": "GND", "5": "QSPI_SD0", "6": "QSPI_SCLK", "7": "QSPI_SD3", "8": "+3V3"},
-      mpn: "W25Q128JVSIQ", mfr: "Winbond", desc: "16 MB QSPI flash, SOIC-8 208 mil", cost: 1.10, pwr: ["8"], draw: 0.05[W])
-k.c("100nF", "+3V3", "GND")
-k.r("10k", "+3V3", "QSPI_SS")
-# BOOTSEL and RESET buttons, SWD header
-k.add("SW1", "Switch:SW_Push", "BOOTSEL", "Button_Switch_SMD:SW_SPST_PTS810", {"1": "BOOT_R", "2": "GND"},
-      mpn: "PTS810 SJM 250 SMTR LFS", mfr: "C&K", desc: "Tactile switch 4.2 x 3.2 mm", cost: 0.20)
-k.r("1k", "QSPI_SS", "BOOT_R")
+k.add("J12", "Connector_Generic:Conn_01x20", "PICO L", "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      {"1": "BT_UART_TX",   # GP0  UART0 TX -> click RX
+       "2": "BT_UART_RX",   # GP1  UART0 RX <- click TX
+       "3": "GND",
+       "4": "BT_RST",       # GP2
+       "5": "BT_MFB",       # GP3
+       "6": "I2C_SDA",      # GP4  I2C0
+       "7": "I2C_SCL",      # GP5  I2C0
+       "8": "GND",
+       "9": "ENC1_A",       # GP6
+       "10": "ENC1_B",      # GP7
+       "11": "ENC1_SW",     # GP8
+       "12": "ENC2_A",      # GP9
+       "13": "GND",
+       "14": "SPI_SCK",     # GP10 SPI1
+       "15": "SPI_MOSI",    # GP11 SPI1
+       "16": "SPI_MISO",    # GP12 SPI1
+       "17": "LCD_CS",      # GP13
+       "18": "GND",
+       "19": "LCD_RST",     # GP14
+       "20": "PGA_CS"},     # GP15
+      mpn: "PPPC201LFBN-RC", mfr: "Sullins", desc: "Socket 1x20 2.54 mm (Pico left row)", cost: 0.90)
+k.add("J13", "Connector_Generic:Conn_01x20", "PICO R", "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      {"1": "PICO_VBUS",    # Pico 40 VBUS (from the Pico's own USB; not used on the board)
+       "2": "PICO_VSYS",    # Pico 39 VSYS
+       "3": "GND",          # Pico 38
+       "5": "PICO_3V3",     # Pico 36 3V3 out (only its enable and ADC reference use it here)
+       "6": "PICO_VREF",    # Pico 35 ADC_VREF
+       "7": "ADC_CS",       # Pico 34 GP28
+       "8": "GND",          # Pico 33 AGND
+       "9": "BT_MUTE",      # Pico 32 GP27
+       "10": "KEY_POWER",   # Pico 31 GP26
+       "11": "RUN",         # Pico 30 RUN
+       "12": "AMP_PDN",     # Pico 29 GP22
+       "13": "GND",         # Pico 28
+       "14": "KEY_HOME",    # Pico 27 GP21
+       "15": "AMP_FAULT",   # Pico 26 GP20
+       "16": "KEY_BACK",    # Pico 25 GP19
+       "17": "KEY_MENU",    # Pico 24 GP18
+       "18": "GND",         # Pico 23
+       "19": "ENC2_SW",     # Pico 22 GP17
+       "20": "ENC2_B"},     # Pico 21 GP16
+      nc: ["4"],            # Pico 37 3V3_EN: left open, the Pico's regulator stays on
+      mpn: "PPPC201LFBN-RC", mfr: "Sullins", desc: "Socket 1x20 2.54 mm (Pico right row)", cost: 0.90)
+k.at("J12", 100, 96, 0)        # Pico's USB end faces the rear panel
+k.at("J13", 117.78, 96, 0)     # 17.78 mm (0.7 in) row spacing
+k.c("10uF", "PICO_VSYS", "GND", size: "0805")
+k.c("100nF", "PICO_VREF", "GND")
+k.r("0", "PICO_3V3", "PICO_VREF")   # ADC reference from the Pico's 3.3 V (its ADC is unused; MCP3008 meters)
+k.c("100nF", "PICO_VBUS", "GND")
+# RESET beside the module (BOOTSEL is on the Pico)
 k.add("SW2", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_PTS810", {"1": "RUN", "2": "GND"},
       mpn: "PTS810 SJM 250 SMTR LFS", mfr: "C&K", desc: "Tactile switch 4.2 x 3.2 mm", cost: 0.20)
-k.r("10k", "+3V3", "RUN")
 k.c("100nF", "RUN", "GND")
-k.add("J11", "Connector_Generic:Conn_01x03", "SWD", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-      {"1": "SWCLK", "2": "GND", "3": "SWDIO"}, mpn: "61300311121", mfr: "Wurth", desc: "Pin header 1x3 2.54 mm (Pico debug order)", cost: 0.10)
-# Status LED
-k.r("1k", "LED_STATUS", "LED_STATUS_A")
-k.add("D3", "Device:LED", "green", "LED_SMD:LED_0603_1608Metric", {"1": "GND", "2": "LED_STATUS_A"},
-      mpn: "150060GS75000", mfr: "Wurth", desc: "LED green 0603", cost: 0.05)
-
-# USB-C for flashing (UF2) and the Tulpa console; a panel-mount extension reaches the rear panel
-k.block("usb")
-k.add("J2", "Connector:USB_C_Receptacle_USB2.0_14P", "USB-C", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-      {"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS",
-       "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_CONN_DP", "B6": "USB_CONN_DP", "A7": "USB_CONN_DM", "B7": "USB_CONN_DM", "S1": "GND"},
-      mpn: "USB4105-GF-A", mfr: "GCT", desc: "USB-C receptacle, USB 2.0, top mount", cost: 0.70)
-k.at("J2", 5, 62, 270)
-k.r("5.1k", "USB_CC1", "GND")
-k.r("5.1k", "USB_CC2", "GND")
-k.add("U7", "Power_Protection:USBLC6-2P6", "USBLC6-2P6", "Package_TO_SOT_SMD:SOT-666",
-      {"1": "USB_CONN_DP", "6": "USB_CONN_DP", "3": "USB_CONN_DM", "4": "USB_CONN_DM", "2": "GND", "5": "VBUS"},
-      mpn: "USBLC6-2P6", mfr: "STMicroelectronics", desc: "USB ESD protection, SOT-666", cost: 0.25)
-k.r("27", "USB_CONN_DP", "USB_DP")
-k.r("27", "USB_CONN_DM", "USB_DM")
 
 # ================================================================ buses and harness headers
 k.block("mcu")
@@ -196,7 +161,7 @@ k.r("2.2k", "+3V3", "I2C_SCL")
 k.block("harness")
 # J3: RA8875 display controller board (Adafruit 1590), Dupont leads
 k.add("J3", "Connector_Generic:Conn_01x08", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
-      {"1": "+5V", "2": "GND", "3": "LCD_SCK", "4": "LCD_MISO", "5": "LCD_MOSI", "6": "LCD_CS", "7": "LCD_RST", "8": "LCD_INT"},
+      {"1": "+5V", "2": "GND", "3": "LCD_SCK", "4": "LCD_MISO", "5": "LCD_MOSI", "6": "LCD_CS", "7": "LCD_RST"}, nc: ["8"],   # 8 = RA8875 INT, unused (Tulpa polls it)
       mpn: "61300811121", mfr: "Wurth", desc: "Pin header 1x8 2.54 mm", cost: 0.20)
 k.at("J3", 38, 164, 90)
 k.r("33", "SPI_SCK", "LCD_SCK")
@@ -207,14 +172,13 @@ k.add("U19", "74xGxx:74LVC1G125", "74LVC1G125", "Package_TO_SOT_SMD:SOT-23-5",
       mpn: "74LVC1G125GV,125", mfr: "Nexperia", desc: "Single tri-state buffer, SOT-753 (RA8875 MISO onto the shared bus)", cost: 0.10)
 k.c("100nF", "+3V3", "GND")
 k.r("10k", "+3V3", "LCD_CS")
-k.r("10k", "+3V3", "LCD_INT")
 # J4: front control board, 16-way ribbon (same pin order on both boards)
 k.add("J4", "Connector_Generic:Conn_02x08_Odd_Even", "FRONT", "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
       {"1": "+3V3", "2": "+5V", "3": "GND", "4": "GND", "5": "I2C_SDA", "6": "I2C_SCL", "7": "ENC1_A", "8": "ENC1_B",
        "9": "ENC1_SW", "10": "ENC2_A", "11": "ENC2_B", "12": "ENC2_SW", "13": "KEY_MENU", "14": "KEY_BACK",
        "15": "KEY_HOME", "16": "KEY_POWER"},
       mpn: "61201621621", mfr: "Wurth", desc: "Shrouded box header 2x8 2.54 mm", cost: 0.45)
-k.at("J4", 186, 156, 0)
+k.at("J4", 186, 160, 90)   # pins along the front edge, shroud key toward the board
 
 # ================================================================ ADC for meters and sensing (MCP3008, Tulpa driver)
 k.block("adc")
@@ -390,7 +354,7 @@ k.c("220nF", "BST_AN", "OUT_AN")
 k.c("220nF", "BST_BP", "OUT_BP")
 k.c("220nF", "BST_BN", "OUT_BN")
 # output LC filters, 10 uH + 680 nF on each leg
-for leg in ["AP", "AN", "BP", "BN"] {
+for leg in ["AP", "AN", "BN", "BP"] {   # this order puts each leg's inductor beside its own amplifier pin and speaker terminal
     let ref = k.next_ref("L")
     k.add(ref, "Device:L", "10uH", "Inductor_SMD:L_Bourns_SRP1245A", {"1": "OUT_" + leg, "2": "SPK_" + leg},
           mpn: "SRP1245A-100M", mfr: "Bourns", desc: "Power inductor 10 uH, Isat 14 A (class D output filter)", cost: 1.10)
@@ -407,7 +371,7 @@ k.block("bt")
 k.add("J8", "Connector_Generic:Conn_01x08", "mikroBUS L", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
       {"1": "BT_MUTE", "2": "BT_RST", "7": "+3V3", "8": "GND"}, nc: ["3", "4", "5", "6"],
       mpn: "PPTC081LFBN-RC", mfr: "Sullins", desc: "Socket 1x8 2.54 mm (mikroBUS left)", cost: 0.45)
-# right row: PWM INT RX TX SCL SDA 5V GND (PWM = BM83 MFB, INT = MOD; 5V only charges a battery, left open)
+# right row: PWM INT RX TX SCL SDA 5V GND (PWM = BM83 MFB, INT = MOD held low for normal boot; 5V only charges a battery, left open)
 k.add("J9", "Connector_Generic:Conn_01x08", "mikroBUS R", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
       {"1": "BT_MFB", "2": "BT_MOD", "3": "BT_UART_RX", "4": "BT_UART_TX", "8": "GND"}, nc: ["5", "6", "7"],
       mpn: "PPTC081LFBN-RC", mfr: "Sullins", desc: "Socket 1x8 2.54 mm (mikroBUS right)", cost: 0.45)

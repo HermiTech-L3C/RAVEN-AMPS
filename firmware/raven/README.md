@@ -37,7 +37,7 @@ cmake -B build && cmake --build build
 
 This makes `build/raven.uf2`. A prebuilt copy is in `prebuilt/` with its SHA-256.
 
-To flash: connect USB-C, hold **BOOTSEL** (SW1 on the main board), tap **RESET** (SW2), let go of BOOTSEL. The board shows up as a drive called RPI-RP2; copy `raven.uf2` onto it. It restarts into RAVEN AMPS.
+To flash: connect the rear USB-C port, hold **BOOTSEL** (the white button on the Pico), tap **RESET** (SW2 beside the Pico), let go of BOOTSEL. The board shows up as a drive called RPI-RP2; copy `raven.uf2` onto it. It restarts into RAVEN AMPS.
 
 SWD is on J11 (SWCLK, GND, SWDIO) for a Raspberry Pi Debug Probe.
 

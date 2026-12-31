@@ -3,22 +3,12 @@
   "descriptions": {
     "C1": "Aluminium electrolytic 220 uF 35 V, 10 x 10.2 mm (damps hot-plug ringing)",
     "C10": "1 uF 25 V X7R 0603",
-    "C100": "100 nF 50 V X7R 0603",
-    "C101": "1 uF 25 V X7R 0603",
-    "C102": "100 nF 50 V X7R 0603",
-    "C103": "1 uF 25 V X7R 0603",
-    "C104": "1 uF 25 V X7R 0603",
-    "C105": "1 uF 25 V X7R 0603",
-    "C106": "220 nF 50 V X7R 0603",
-    "C107": "220 nF 50 V X7R 0603",
-    "C108": "220 nF 50 V X7R 0603",
-    "C109": "220 nF 50 V X7R 0603",
+    "C100": "680 nF 50 V X7R 1206",
+    "C101": "680 nF 50 V X7R 1206",
+    "C102": "680 nF 50 V X7R 1206",
+    "C103": "680 nF 50 V X7R 1206",
+    "C104": "10 uF 25 V X5R 0805",
     "C11": "10 uF 25 V X5R 0805",
-    "C110": "680 nF 50 V X7R 1206",
-    "C111": "680 nF 50 V X7R 1206",
-    "C112": "680 nF 50 V X7R 1206",
-    "C113": "680 nF 50 V X7R 1206",
-    "C114": "10 uF 25 V X5R 0805",
     "C12": "100 nF 50 V X7R 0603",
     "C13": "1 uF 25 V X7R 0603",
     "C14": "1 uF 25 V X7R 0603",
@@ -29,97 +19,95 @@
     "C19": "10 uF 25 V X5R 0805",
     "C2": "10 uF 50 V X7R 1210",
     "C20": "100 nF 50 V X7R 0603",
-    "C21": "100 nF 50 V X7R 0603",
+    "C21": "10 uF 25 V X5R 0805",
     "C22": "100 nF 50 V X7R 0603",
     "C23": "100 nF 50 V X7R 0603",
     "C24": "100 nF 50 V X7R 0603",
     "C25": "100 nF 50 V X7R 0603",
-    "C26": "100 nF 50 V X7R 0603",
-    "C27": "1 uF 25 V X7R 0603",
+    "C26": "10 uF 25 V X5R 0805",
+    "C27": "100 nF 50 V X7R 0603",
     "C28": "1 uF 25 V X7R 0603",
     "C29": "100 nF 50 V X7R 0603",
     "C3": "10 uF 50 V X7R 1210",
     "C30": "100 nF 50 V X7R 0603",
-    "C31": "15 pF 50 V C0G 0603",
-    "C32": "15 pF 50 V C0G 0603",
-    "C33": "100 nF 50 V X7R 0603",
-    "C34": "100 nF 50 V X7R 0603",
-    "C35": "100 nF 50 V X7R 0603",
-    "C36": "10 uF 25 V X5R 0805",
-    "C37": "100 nF 50 V X7R 0603",
+    "C31": "100 pF 50 V C0G 0603",
+    "C32": "1 uF 25 V X7R 0603",
+    "C33": "1 nF 50 V C0G 0603",
+    "C34": "100 pF 50 V C0G 0603",
+    "C35": "1 uF 25 V X7R 0603",
+    "C36": "1 nF 50 V C0G 0603",
+    "C37": "100 pF 50 V C0G 0603",
     "C38": "1 uF 25 V X7R 0603",
-    "C39": "100 nF 50 V X7R 0603",
+    "C39": "1 nF 50 V C0G 0603",
     "C4": "100 nF 50 V X7R 0603",
-    "C40": "100 nF 50 V X7R 0603",
-    "C41": "100 pF 50 V C0G 0603",
-    "C42": "1 uF 25 V X7R 0603",
-    "C43": "1 nF 50 V C0G 0603",
-    "C44": "100 pF 50 V C0G 0603",
-    "C45": "1 uF 25 V X7R 0603",
-    "C46": "1 nF 50 V C0G 0603",
-    "C47": "100 pF 50 V C0G 0603",
-    "C48": "1 uF 25 V X7R 0603",
-    "C49": "1 nF 50 V C0G 0603",
+    "C40": "100 pF 50 V C0G 0603",
+    "C41": "1 uF 25 V X7R 0603",
+    "C42": "1 nF 50 V C0G 0603",
+    "C43": "100 nF 50 V X7R 0603",
+    "C44": "100 nF 50 V X7R 0603",
+    "C45": "100 nF 50 V X7R 0603",
+    "C46": "100 nF 50 V X7R 0603",
+    "C47": "10 uF 25 V X5R 0805",
+    "C48": "100 nF 50 V X7R 0603",
+    "C49": "10 uF 25 V X5R 0805",
     "C5": "100 nF 50 V X7R 0603",
-    "C50": "100 pF 50 V C0G 0603",
-    "C51": "1 uF 25 V X7R 0603",
-    "C52": "1 nF 50 V C0G 0603",
+    "C50": "100 nF 50 V X7R 0603",
+    "C51": "100 nF 50 V X7R 0603",
+    "C52": "10 uF 25 V X5R 0805",
     "C53": "100 nF 50 V X7R 0603",
-    "C54": "100 nF 50 V X7R 0603",
+    "C54": "10 uF 25 V X5R 0805",
     "C55": "100 nF 50 V X7R 0603",
     "C56": "100 nF 50 V X7R 0603",
-    "C57": "10 uF 25 V X5R 0805",
+    "C57": "100 nF 50 V X7R 0603",
     "C58": "100 nF 50 V X7R 0603",
-    "C59": "10 uF 25 V X5R 0805",
+    "C59": "100 nF 50 V X7R 0603",
     "C6": "22 uF 25 V X5R 1206",
-    "C60": "100 nF 50 V X7R 0603",
-    "C61": "100 nF 50 V X7R 0603",
-    "C62": "10 uF 25 V X5R 0805",
-    "C63": "100 nF 50 V X7R 0603",
-    "C64": "10 uF 25 V X5R 0805",
-    "C65": "100 nF 50 V X7R 0603",
-    "C66": "100 nF 50 V X7R 0603",
-    "C67": "100 nF 50 V X7R 0603",
-    "C68": "100 nF 50 V X7R 0603",
-    "C69": "100 nF 50 V X7R 0603",
+    "C60": "100 pF 50 V C0G 0603",
+    "C61": "1 uF 25 V X7R 0603",
+    "C62": "2.2 uF 25 V X7R 0805",
+    "C63": "1 uF 25 V X7R 0603",
+    "C64": "1 nF 50 V C0G 0603",
+    "C65": "100 pF 50 V C0G 0603",
+    "C66": "1 uF 25 V X7R 0603",
+    "C67": "2.2 uF 25 V X7R 0805",
+    "C68": "1 uF 25 V X7R 0603",
+    "C69": "1 nF 50 V C0G 0603",
     "C7": "22 uF 25 V X5R 1206",
-    "C70": "100 pF 50 V C0G 0603",
-    "C71": "1 uF 25 V X7R 0603",
-    "C72": "2.2 uF 25 V X7R 0805",
-    "C73": "1 uF 25 V X7R 0603",
-    "C74": "1 nF 50 V C0G 0603",
-    "C75": "100 pF 50 V C0G 0603",
-    "C76": "1 uF 25 V X7R 0603",
-    "C77": "2.2 uF 25 V X7R 0805",
-    "C78": "1 uF 25 V X7R 0603",
-    "C79": "1 nF 50 V C0G 0603",
+    "C70": "100 nF 50 V X7R 0603",
+    "C71": "100 nF 50 V X7R 0603",
+    "C72": "10 uF 25 V X5R 0805",
+    "C73": "100 nF 50 V X7R 0603",
+    "C74": "100 nF 50 V X7R 0603",
+    "C75": "1 uF 25 V X7R 0603",
+    "C76": "100 nF 50 V X7R 0603",
+    "C77": "1 uF 25 V X7R 0603",
+    "C78": "100 nF 50 V X7R 0603",
+    "C79": "1 uF 25 V X7R 0603",
     "C8": "1 uF 25 V X7R 0603",
     "C80": "100 nF 50 V X7R 0603",
-    "C81": "100 nF 50 V X7R 0603",
-    "C82": "10 uF 25 V X5R 0805",
-    "C83": "100 nF 50 V X7R 0603",
-    "C84": "100 nF 50 V X7R 0603",
-    "C85": "1 uF 25 V X7R 0603",
-    "C86": "100 nF 50 V X7R 0603",
-    "C87": "1 uF 25 V X7R 0603",
+    "C81": "2.2 uF 25 V X7R 0805",
+    "C82": "2.2 uF 25 V X7R 0805",
+    "C83": "10 uF 50 V X7R 1210",
+    "C84": "10 uF 50 V X7R 1210",
+    "C85": "10 uF 50 V X7R 1210",
+    "C86": "10 uF 50 V X7R 1210",
+    "C87": "100 nF 50 V X7R 0603",
     "C88": "100 nF 50 V X7R 0603",
-    "C89": "1 uF 25 V X7R 0603",
+    "C89": "100 nF 50 V X7R 0603",
     "C9": "10 uF 25 V X5R 0805",
     "C90": "100 nF 50 V X7R 0603",
-    "C91": "2.2 uF 25 V X7R 0805",
-    "C92": "2.2 uF 25 V X7R 0805",
-    "C93": "10 uF 50 V X7R 1210",
-    "C94": "10 uF 50 V X7R 1210",
-    "C95": "10 uF 50 V X7R 1210",
-    "C96": "10 uF 50 V X7R 1210",
-    "C97": "100 nF 50 V X7R 0603",
-    "C98": "100 nF 50 V X7R 0603",
-    "C99": "100 nF 50 V X7R 0603",
+    "C91": "1 uF 25 V X7R 0603",
+    "C92": "100 nF 50 V X7R 0603",
+    "C93": "1 uF 25 V X7R 0603",
+    "C94": "1 uF 25 V X7R 0603",
+    "C95": "1 uF 25 V X7R 0603",
+    "C96": "220 nF 50 V X7R 0603",
+    "C97": "220 nF 50 V X7R 0603",
+    "C98": "220 nF 50 V X7R 0603",
+    "C99": "220 nF 50 V X7R 0603",
     "D1": "TVS 24 V standoff, 600 W, SMB; also the reverse-polarity crowbar",
     "D2": "Schottky 40 V 1 A, SOD-123",
-    "D3": "LED green 0603",
     "F1": "Fuse 5x20 mm 8 A fast, in two PCB clips",
-    "F2": "PTC fuse 0.5 A hold, 1812",
     "FB1": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0603",
     "FB2": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0603",
     "FB3": "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0603",
@@ -130,8 +118,8 @@
     "H5": "M3 mounting hole, plated, bonded to ground",
     "J1": "Terminal block 2-pos 5.08 mm, 24 A",
     "J10": "JST XH 3-pin header (rear XLR: 2 hot, 3 cold, 1 ground)",
-    "J11": "Pin header 1x3 2.54 mm (Pico debug order)",
-    "J2": "USB-C receptacle, USB 2.0, top mount",
+    "J12": "Socket 1x20 2.54 mm (Pico left row)",
+    "J13": "Socket 1x20 2.54 mm (Pico right row)",
     "J3": "Pin header 1x8 2.54 mm",
     "J4": "Shrouded box header 2x8 2.54 mm",
     "J5": "Terminal block 4-pos 5.08 mm: 1 SPK2 +, 2 SPK2 -, 3 SPK1 -, 4 SPK1 +",
@@ -145,81 +133,71 @@
     "L4": "Power inductor 10 uH, Isat 14 A (class D output filter)",
     "L5": "Power inductor 10 uH, Isat 14 A (class D output filter)",
     "R1": "Resistor 1M 1% 0603",
-    "R10": "Resistor 5.1k 1% 0603",
-    "R11": "Resistor 5.1k 1% 0603",
-    "R12": "Resistor 27 1% 0603",
-    "R13": "Resistor 27 1% 0603",
-    "R14": "Resistor 2.2k 1% 0603",
-    "R15": "Resistor 2.2k 1% 0603",
-    "R16": "Resistor 33 1% 0603",
-    "R17": "Resistor 33 1% 0603",
-    "R18": "Resistor 10k 1% 0603",
-    "R19": "Resistor 10k 1% 0603",
+    "R10": "Resistor 10k 1% 0603",
+    "R11": "Resistor 10k 1% 0603",
+    "R12": "Resistor 10 1% 0603",
+    "R13": "Resistor 10k 1% 0603",
+    "R14": "Resistor 10k 1% 0603",
+    "R15": "Resistor 100k 1% 0603",
+    "R16": "Resistor 10k 1% 0603",
+    "R17": "Resistor 10k 1% 0603",
+    "R18": "Resistor 1k 1% 0603",
+    "R19": "Resistor 1M 1% 0603",
     "R2": "Resistor 75k 1% 0603",
-    "R20": "Resistor 10k 1% 0603",
-    "R21": "Resistor 10 1% 0603",
-    "R22": "Resistor 10k 1% 0603",
-    "R23": "Resistor 10k 1% 0603",
-    "R24": "Resistor 100k 1% 0603",
+    "R20": "Resistor 22k 1% 0603",
+    "R21": "Resistor 10k 1% 0603",
+    "R22": "Resistor 1k 1% 0603",
+    "R23": "Resistor 1M 1% 0603",
+    "R24": "Resistor 22k 1% 0603",
     "R25": "Resistor 10k 1% 0603",
-    "R26": "Resistor 10k 1% 0603",
-    "R27": "Resistor 1k 1% 0603",
-    "R28": "Resistor 1M 1% 0603",
-    "R29": "Resistor 22k 1% 0603",
+    "R26": "Resistor 1k 1% 0603",
+    "R27": "Resistor 1M 1% 0603",
+    "R28": "Resistor 22k 1% 0603",
+    "R29": "Resistor 10k 1% 0603",
     "R3": "Resistor 100k 1% 0603",
-    "R30": "Resistor 10k 1% 0603",
-    "R31": "Resistor 1k 1% 0603",
-    "R32": "Resistor 1M 1% 0603",
-    "R33": "Resistor 22k 1% 0603",
+    "R30": "Resistor 1k 1% 0603",
+    "R31": "Resistor 1M 1% 0603",
+    "R32": "Resistor 22k 1% 0603",
+    "R33": "Resistor 10k 1% 0603",
     "R34": "Resistor 10k 1% 0603",
-    "R35": "Resistor 1k 1% 0603",
-    "R36": "Resistor 1M 1% 0603",
-    "R37": "Resistor 22k 1% 0603",
+    "R35": "Resistor 10k 1% 0603",
+    "R36": "Resistor 10k 1% 0603",
+    "R37": "Resistor 10k 1% 0603",
     "R38": "Resistor 10k 1% 0603",
-    "R39": "Resistor 1k 1% 0603",
+    "R39": "Resistor 10k 1% 0603",
     "R4": "Resistor 13.7k 1% 0603",
-    "R40": "Resistor 1M 1% 0603",
-    "R41": "Resistor 22k 1% 0603",
+    "R40": "Resistor 10k 1% 0603",
+    "R41": "Resistor 10k 1% 0603",
     "R42": "Resistor 10k 1% 0603",
     "R43": "Resistor 10k 1% 0603",
     "R44": "Resistor 10k 1% 0603",
     "R45": "Resistor 10k 1% 0603",
-    "R46": "Resistor 10k 1% 0603",
-    "R47": "Resistor 10k 1% 0603",
+    "R46": "Resistor 47k 1% 0603",
+    "R47": "Resistor 22k 1% 0603",
     "R48": "Resistor 10k 1% 0603",
-    "R49": "Resistor 10k 1% 0603",
-    "R5": "Resistor 1k 1% 0603",
+    "R49": "Resistor 22k 1% 0603",
+    "R5": "Resistor 0 1% 0603",
     "R50": "Resistor 10k 1% 0603",
     "R51": "Resistor 10k 1% 0603",
     "R52": "Resistor 10k 1% 0603",
-    "R53": "Resistor 10k 1% 0603",
-    "R54": "Resistor 10k 1% 0603",
-    "R55": "Resistor 47k 1% 0603",
+    "R53": "Resistor 47k 1% 0603",
+    "R54": "Resistor 22k 1% 0603",
+    "R55": "Resistor 10k 1% 0603",
     "R56": "Resistor 22k 1% 0603",
     "R57": "Resistor 10k 1% 0603",
-    "R58": "Resistor 22k 1% 0603",
-    "R59": "Resistor 10k 1% 0603",
-    "R6": "Resistor 10k 1% 0603",
-    "R60": "Resistor 10k 1% 0603",
-    "R61": "Resistor 10k 1% 0603",
-    "R62": "Resistor 47k 1% 0603",
-    "R63": "Resistor 22k 1% 0603",
+    "R58": "Resistor 33 1% 0603",
+    "R59": "Resistor 100 1% 0603",
+    "R6": "Resistor 2.2k 1% 0603",
+    "R60": "Resistor 47k 1% 0603",
+    "R61": "Resistor 100 1% 0603",
+    "R62": "Resistor 0 1% 0603",
+    "R63": "Resistor 10k 1% 0603",
     "R64": "Resistor 10k 1% 0603",
-    "R65": "Resistor 22k 1% 0603",
+    "R65": "Resistor 10k 1% 0603",
     "R66": "Resistor 10k 1% 0603",
-    "R67": "Resistor 33 1% 0603",
-    "R68": "Resistor 100 1% 0603",
-    "R69": "Resistor 47k 1% 0603",
-    "R7": "Resistor 1k 1% 0603",
-    "R70": "Resistor 100 1% 0603",
-    "R71": "Resistor 0 1% 0603",
-    "R72": "Resistor 10k 1% 0603",
-    "R73": "Resistor 10k 1% 0603",
-    "R74": "Resistor 10k 1% 0603",
-    "R75": "Resistor 10k 1% 0603",
-    "R8": "Resistor 10k 1% 0603",
-    "R9": "Resistor 1k 1% 0603",
-    "SW1": "Tactile switch 4.2 x 3.2 mm",
+    "R7": "Resistor 2.2k 1% 0603",
+    "R8": "Resistor 33 1% 0603",
+    "R9": "Resistor 33 1% 0603",
     "SW2": "Tactile switch 4.2 x 3.2 mm",
     "TH1": "NTC 10k B3380, 0603 (place at the amplifier)",
     "TP1": "Test pad, 1.5 mm (bare copper, no part)",
@@ -229,7 +207,6 @@
     "TP5": "Test pad, 1.5 mm (bare copper, no part)",
     "TP6": "Test pad, 1.5 mm (bare copper, no part)",
     "TP7": "Test pad, 1.5 mm (bare copper, no part)",
-    "TP8": "Test pad, 1.5 mm (bare copper, no part)",
     "U1": "4.5-28 V, 3 A synchronous buck, 350 kHz",
     "U10": "Stereo 30 W class D amplifier with DSP, 4.5-26.4 V, VQFN-32",
     "U11": "Dual low-noise audio op-amp, SOIC-8",
@@ -244,13 +221,9 @@
     "U2": "LDO 3.3 V 1 A, SOT-23-5",
     "U3": "Charge-pump inverter 60 mA, SOT-23-5",
     "U4": "Charge-pump inverter 60 mA, SOT-23-5",
-    "U5": "Dual Cortex-M0+ 133 MHz, 264 KB RAM, QFN-56",
-    "U6": "16 MB QSPI flash, SOIC-8 208 mil",
-    "U7": "USB ESD protection, SOT-666",
     "U8": "8-channel 10-bit SPI ADC, SOIC-16",
     "U9": "Stereo codec with audio DSP (EQ, tone, AVC), QFN-32",
-    "X1": "Oscillator 12.288 MHz 3.3 V CMOS, 3.2 x 2.5 mm",
-    "Y1": "Crystal 12 MHz 10 pF, 3.2 x 2.5 mm"
+    "X1": "Oscillator 12.288 MHz 3.3 V CMOS, 3.2 x 2.5 mm"
   },
   "fixed": {
     "F1": [
@@ -301,10 +274,16 @@
       0,
       "F"
     ],
-    "J2": [
-      5,
-      62,
-      270,
+    "J12": [
+      100,
+      96,
+      0,
+      "F"
+    ],
+    "J13": [
+      117.78,
+      96,
+      0,
       "F"
     ],
     "J3": [
@@ -315,8 +294,8 @@
     ],
     "J4": [
       186,
-      156,
-      0,
+      160,
+      90,
       "F"
     ],
     "J5": [
@@ -353,22 +332,12 @@
   "footprints": {
     "C1": "Capacitor_SMD:CP_Elec_10x10.5",
     "C10": "Capacitor_SMD:C_0603_1608Metric",
-    "C100": "Capacitor_SMD:C_0603_1608Metric",
-    "C101": "Capacitor_SMD:C_0603_1608Metric",
-    "C102": "Capacitor_SMD:C_0603_1608Metric",
-    "C103": "Capacitor_SMD:C_0603_1608Metric",
-    "C104": "Capacitor_SMD:C_0603_1608Metric",
-    "C105": "Capacitor_SMD:C_0603_1608Metric",
-    "C106": "Capacitor_SMD:C_0603_1608Metric",
-    "C107": "Capacitor_SMD:C_0603_1608Metric",
-    "C108": "Capacitor_SMD:C_0603_1608Metric",
-    "C109": "Capacitor_SMD:C_0603_1608Metric",
+    "C100": "Capacitor_SMD:C_1206_3216Metric",
+    "C101": "Capacitor_SMD:C_1206_3216Metric",
+    "C102": "Capacitor_SMD:C_1206_3216Metric",
+    "C103": "Capacitor_SMD:C_1206_3216Metric",
+    "C104": "Capacitor_SMD:C_0805_2012Metric",
     "C11": "Capacitor_SMD:C_0805_2012Metric",
-    "C110": "Capacitor_SMD:C_1206_3216Metric",
-    "C111": "Capacitor_SMD:C_1206_3216Metric",
-    "C112": "Capacitor_SMD:C_1206_3216Metric",
-    "C113": "Capacitor_SMD:C_1206_3216Metric",
-    "C114": "Capacitor_SMD:C_0805_2012Metric",
     "C12": "Capacitor_SMD:C_0603_1608Metric",
     "C13": "Capacitor_SMD:C_0603_1608Metric",
     "C14": "Capacitor_SMD:C_0603_1608Metric",
@@ -379,12 +348,12 @@
     "C19": "Capacitor_SMD:C_0805_2012Metric",
     "C2": "Capacitor_SMD:C_1210_3225Metric",
     "C20": "Capacitor_SMD:C_0603_1608Metric",
-    "C21": "Capacitor_SMD:C_0603_1608Metric",
+    "C21": "Capacitor_SMD:C_0805_2012Metric",
     "C22": "Capacitor_SMD:C_0603_1608Metric",
     "C23": "Capacitor_SMD:C_0603_1608Metric",
     "C24": "Capacitor_SMD:C_0603_1608Metric",
     "C25": "Capacitor_SMD:C_0603_1608Metric",
-    "C26": "Capacitor_SMD:C_0603_1608Metric",
+    "C26": "Capacitor_SMD:C_0805_2012Metric",
     "C27": "Capacitor_SMD:C_0603_1608Metric",
     "C28": "Capacitor_SMD:C_0603_1608Metric",
     "C29": "Capacitor_SMD:C_0603_1608Metric",
@@ -395,7 +364,7 @@
     "C33": "Capacitor_SMD:C_0603_1608Metric",
     "C34": "Capacitor_SMD:C_0603_1608Metric",
     "C35": "Capacitor_SMD:C_0603_1608Metric",
-    "C36": "Capacitor_SMD:C_0805_2012Metric",
+    "C36": "Capacitor_SMD:C_0603_1608Metric",
     "C37": "Capacitor_SMD:C_0603_1608Metric",
     "C38": "Capacitor_SMD:C_0603_1608Metric",
     "C39": "Capacitor_SMD:C_0603_1608Metric",
@@ -407,29 +376,29 @@
     "C44": "Capacitor_SMD:C_0603_1608Metric",
     "C45": "Capacitor_SMD:C_0603_1608Metric",
     "C46": "Capacitor_SMD:C_0603_1608Metric",
-    "C47": "Capacitor_SMD:C_0603_1608Metric",
+    "C47": "Capacitor_SMD:C_0805_2012Metric",
     "C48": "Capacitor_SMD:C_0603_1608Metric",
-    "C49": "Capacitor_SMD:C_0603_1608Metric",
+    "C49": "Capacitor_SMD:C_0805_2012Metric",
     "C5": "Capacitor_SMD:C_0603_1608Metric",
     "C50": "Capacitor_SMD:C_0603_1608Metric",
     "C51": "Capacitor_SMD:C_0603_1608Metric",
-    "C52": "Capacitor_SMD:C_0603_1608Metric",
+    "C52": "Capacitor_SMD:C_0805_2012Metric",
     "C53": "Capacitor_SMD:C_0603_1608Metric",
-    "C54": "Capacitor_SMD:C_0603_1608Metric",
+    "C54": "Capacitor_SMD:C_0805_2012Metric",
     "C55": "Capacitor_SMD:C_0603_1608Metric",
     "C56": "Capacitor_SMD:C_0603_1608Metric",
-    "C57": "Capacitor_SMD:C_0805_2012Metric",
+    "C57": "Capacitor_SMD:C_0603_1608Metric",
     "C58": "Capacitor_SMD:C_0603_1608Metric",
-    "C59": "Capacitor_SMD:C_0805_2012Metric",
+    "C59": "Capacitor_SMD:C_0603_1608Metric",
     "C6": "Capacitor_SMD:C_1206_3216Metric",
     "C60": "Capacitor_SMD:C_0603_1608Metric",
     "C61": "Capacitor_SMD:C_0603_1608Metric",
     "C62": "Capacitor_SMD:C_0805_2012Metric",
     "C63": "Capacitor_SMD:C_0603_1608Metric",
-    "C64": "Capacitor_SMD:C_0805_2012Metric",
+    "C64": "Capacitor_SMD:C_0603_1608Metric",
     "C65": "Capacitor_SMD:C_0603_1608Metric",
     "C66": "Capacitor_SMD:C_0603_1608Metric",
-    "C67": "Capacitor_SMD:C_0603_1608Metric",
+    "C67": "Capacitor_SMD:C_0805_2012Metric",
     "C68": "Capacitor_SMD:C_0603_1608Metric",
     "C69": "Capacitor_SMD:C_0603_1608Metric",
     "C7": "Capacitor_SMD:C_1206_3216Metric",
@@ -440,36 +409,34 @@
     "C74": "Capacitor_SMD:C_0603_1608Metric",
     "C75": "Capacitor_SMD:C_0603_1608Metric",
     "C76": "Capacitor_SMD:C_0603_1608Metric",
-    "C77": "Capacitor_SMD:C_0805_2012Metric",
+    "C77": "Capacitor_SMD:C_0603_1608Metric",
     "C78": "Capacitor_SMD:C_0603_1608Metric",
     "C79": "Capacitor_SMD:C_0603_1608Metric",
     "C8": "Capacitor_SMD:C_0603_1608Metric",
     "C80": "Capacitor_SMD:C_0603_1608Metric",
-    "C81": "Capacitor_SMD:C_0603_1608Metric",
+    "C81": "Capacitor_SMD:C_0805_2012Metric",
     "C82": "Capacitor_SMD:C_0805_2012Metric",
-    "C83": "Capacitor_SMD:C_0603_1608Metric",
-    "C84": "Capacitor_SMD:C_0603_1608Metric",
-    "C85": "Capacitor_SMD:C_0603_1608Metric",
-    "C86": "Capacitor_SMD:C_0603_1608Metric",
+    "C83": "Capacitor_SMD:C_1210_3225Metric",
+    "C84": "Capacitor_SMD:C_1210_3225Metric",
+    "C85": "Capacitor_SMD:C_1210_3225Metric",
+    "C86": "Capacitor_SMD:C_1210_3225Metric",
     "C87": "Capacitor_SMD:C_0603_1608Metric",
     "C88": "Capacitor_SMD:C_0603_1608Metric",
     "C89": "Capacitor_SMD:C_0603_1608Metric",
     "C9": "Capacitor_SMD:C_0805_2012Metric",
     "C90": "Capacitor_SMD:C_0603_1608Metric",
-    "C91": "Capacitor_SMD:C_0805_2012Metric",
-    "C92": "Capacitor_SMD:C_0805_2012Metric",
-    "C93": "Capacitor_SMD:C_1210_3225Metric",
-    "C94": "Capacitor_SMD:C_1210_3225Metric",
-    "C95": "Capacitor_SMD:C_1210_3225Metric",
-    "C96": "Capacitor_SMD:C_1210_3225Metric",
+    "C91": "Capacitor_SMD:C_0603_1608Metric",
+    "C92": "Capacitor_SMD:C_0603_1608Metric",
+    "C93": "Capacitor_SMD:C_0603_1608Metric",
+    "C94": "Capacitor_SMD:C_0603_1608Metric",
+    "C95": "Capacitor_SMD:C_0603_1608Metric",
+    "C96": "Capacitor_SMD:C_0603_1608Metric",
     "C97": "Capacitor_SMD:C_0603_1608Metric",
     "C98": "Capacitor_SMD:C_0603_1608Metric",
     "C99": "Capacitor_SMD:C_0603_1608Metric",
     "D1": "Diode_SMD:D_SMB",
     "D2": "Diode_SMD:D_SOD-123",
-    "D3": "LED_SMD:LED_0603_1608Metric",
     "F1": "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",
-    "F2": "Fuse:Fuse_1812_4532Metric",
     "FB1": "Inductor_SMD:L_0603_1608Metric",
     "FB2": "Inductor_SMD:L_0603_1608Metric",
     "FB3": "Inductor_SMD:L_0603_1608Metric",
@@ -480,8 +447,8 @@
     "H5": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
     "J1": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
     "J10": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-    "J11": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-    "J2": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    "J12": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+    "J13": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
     "J3": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
     "J4": "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
     "J5": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal",
@@ -557,19 +524,9 @@
     "R64": "Resistor_SMD:R_0603_1608Metric",
     "R65": "Resistor_SMD:R_0603_1608Metric",
     "R66": "Resistor_SMD:R_0603_1608Metric",
-    "R67": "Resistor_SMD:R_0603_1608Metric",
-    "R68": "Resistor_SMD:R_0603_1608Metric",
-    "R69": "Resistor_SMD:R_0603_1608Metric",
     "R7": "Resistor_SMD:R_0603_1608Metric",
-    "R70": "Resistor_SMD:R_0603_1608Metric",
-    "R71": "Resistor_SMD:R_0603_1608Metric",
-    "R72": "Resistor_SMD:R_0603_1608Metric",
-    "R73": "Resistor_SMD:R_0603_1608Metric",
-    "R74": "Resistor_SMD:R_0603_1608Metric",
-    "R75": "Resistor_SMD:R_0603_1608Metric",
     "R8": "Resistor_SMD:R_0603_1608Metric",
     "R9": "Resistor_SMD:R_0603_1608Metric",
-    "SW1": "Button_Switch_SMD:SW_SPST_PTS810",
     "SW2": "Button_Switch_SMD:SW_SPST_PTS810",
     "TH1": "Resistor_SMD:R_0603_1608Metric",
     "TP1": "TestPoint:TestPoint_Pad_D1.5mm",
@@ -579,7 +536,6 @@
     "TP5": "TestPoint:TestPoint_Pad_D1.5mm",
     "TP6": "TestPoint:TestPoint_Pad_D1.5mm",
     "TP7": "TestPoint:TestPoint_Pad_D1.5mm",
-    "TP8": "TestPoint:TestPoint_Pad_D1.5mm",
     "U1": "Package_TO_SOT_SMD:SOT-23-6",
     "U10": "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm_ThermalVias",
     "U11": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
@@ -594,13 +550,9 @@
     "U2": "Package_TO_SOT_SMD:SOT-23-5",
     "U3": "Package_TO_SOT_SMD:SOT-23-5",
     "U4": "Package_TO_SOT_SMD:SOT-23-5",
-    "U5": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
-    "U6": "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm",
-    "U7": "Package_TO_SOT_SMD:SOT-666",
     "U8": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
     "U9": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm",
-    "X1": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
-    "Y1": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+    "X1": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
   },
   "groups": {
     "C1": "power_in",
@@ -609,18 +561,8 @@
     "C101": "amp",
     "C102": "amp",
     "C103": "amp",
-    "C104": "amp",
-    "C105": "amp",
-    "C106": "amp",
-    "C107": "amp",
-    "C108": "amp",
-    "C109": "amp",
+    "C104": "bt",
     "C11": "analog_power",
-    "C110": "amp",
-    "C111": "amp",
-    "C112": "amp",
-    "C113": "amp",
-    "C114": "bt",
     "C12": "analog_power",
     "C13": "analog_power",
     "C14": "analog_power",
@@ -635,81 +577,81 @@
     "C22": "mcu",
     "C23": "mcu",
     "C24": "mcu",
-    "C25": "mcu",
-    "C26": "mcu",
-    "C27": "mcu",
-    "C28": "mcu",
-    "C29": "mcu",
+    "C25": "harness",
+    "C26": "adc",
+    "C27": "adc",
+    "C28": "adc",
+    "C29": "adc",
     "C3": "buck",
-    "C30": "mcu",
-    "C31": "mcu",
-    "C32": "mcu",
-    "C33": "mcu",
-    "C34": "mcu",
-    "C35": "harness",
-    "C36": "adc",
-    "C37": "adc",
-    "C38": "adc",
-    "C39": "adc",
+    "C30": "adc",
+    "C31": "inputs",
+    "C32": "inputs",
+    "C33": "inputs",
+    "C34": "inputs",
+    "C35": "inputs",
+    "C36": "inputs",
+    "C37": "inputs",
+    "C38": "inputs",
+    "C39": "inputs",
     "C4": "buck",
-    "C40": "adc",
+    "C40": "inputs",
     "C41": "inputs",
     "C42": "inputs",
     "C43": "inputs",
     "C44": "inputs",
     "C45": "inputs",
     "C46": "inputs",
-    "C47": "inputs",
-    "C48": "inputs",
-    "C49": "inputs",
+    "C47": "matrix",
+    "C48": "matrix",
+    "C49": "matrix",
     "C5": "buck",
-    "C50": "inputs",
-    "C51": "inputs",
-    "C52": "inputs",
-    "C53": "inputs",
-    "C54": "inputs",
-    "C55": "inputs",
-    "C56": "inputs",
+    "C50": "matrix",
+    "C51": "matrix",
+    "C52": "matrix",
+    "C53": "matrix",
+    "C54": "matrix",
+    "C55": "matrix",
+    "C56": "matrix",
     "C57": "matrix",
     "C58": "matrix",
     "C59": "matrix",
     "C6": "buck",
-    "C60": "matrix",
-    "C61": "matrix",
-    "C62": "matrix",
-    "C63": "matrix",
-    "C64": "matrix",
-    "C65": "matrix",
-    "C66": "matrix",
-    "C67": "matrix",
-    "C68": "matrix",
-    "C69": "matrix",
+    "C60": "summing",
+    "C61": "summing",
+    "C62": "summing",
+    "C63": "summing",
+    "C64": "summing",
+    "C65": "summing",
+    "C66": "summing",
+    "C67": "summing",
+    "C68": "summing",
+    "C69": "summing",
     "C7": "buck",
     "C70": "summing",
     "C71": "summing",
-    "C72": "summing",
-    "C73": "summing",
-    "C74": "summing",
-    "C75": "summing",
-    "C76": "summing",
-    "C77": "summing",
-    "C78": "summing",
-    "C79": "summing",
+    "C72": "codec",
+    "C73": "codec",
+    "C74": "codec",
+    "C75": "codec",
+    "C76": "codec",
+    "C77": "codec",
+    "C78": "codec",
+    "C79": "codec",
     "C8": "ldo",
-    "C80": "summing",
-    "C81": "summing",
+    "C80": "codec",
+    "C81": "codec",
     "C82": "codec",
-    "C83": "codec",
-    "C84": "codec",
-    "C85": "codec",
-    "C86": "codec",
-    "C87": "codec",
-    "C88": "codec",
-    "C89": "codec",
+    "C83": "amp",
+    "C84": "amp",
+    "C85": "amp",
+    "C86": "amp",
+    "C87": "amp",
+    "C88": "amp",
+    "C89": "amp",
     "C9": "ldo",
-    "C90": "codec",
-    "C91": "codec",
-    "C92": "codec",
+    "C90": "amp",
+    "C91": "amp",
+    "C92": "amp",
     "C93": "amp",
     "C94": "amp",
     "C95": "amp",
@@ -719,9 +661,7 @@
     "C99": "amp",
     "D1": "power_in",
     "D2": "buck",
-    "D3": "mcu",
     "F1": "power_in",
-    "F2": "buck",
     "FB1": "analog_power",
     "FB2": "analog_power",
     "FB3": "codec",
@@ -732,8 +672,8 @@
     "H5": "mech",
     "J1": "power_in",
     "J10": "codec",
-    "J11": "mcu",
-    "J2": "usb",
+    "J12": "mcu",
+    "J13": "mcu",
     "J3": "harness",
     "J4": "harness",
     "J5": "amp",
@@ -747,24 +687,24 @@
     "L4": "amp",
     "L5": "amp",
     "R1": "buck",
-    "R10": "usb",
-    "R11": "usb",
-    "R12": "usb",
-    "R13": "usb",
-    "R14": "mcu",
-    "R15": "mcu",
-    "R16": "harness",
-    "R17": "harness",
-    "R18": "harness",
-    "R19": "harness",
+    "R10": "harness",
+    "R11": "adc",
+    "R12": "adc",
+    "R13": "adc",
+    "R14": "adc",
+    "R15": "adc",
+    "R16": "adc",
+    "R17": "adc",
+    "R18": "inputs",
+    "R19": "inputs",
     "R2": "buck",
-    "R20": "adc",
-    "R21": "adc",
-    "R22": "adc",
-    "R23": "adc",
-    "R24": "adc",
-    "R25": "adc",
-    "R26": "adc",
+    "R20": "inputs",
+    "R21": "inputs",
+    "R22": "inputs",
+    "R23": "inputs",
+    "R24": "inputs",
+    "R25": "inputs",
+    "R26": "inputs",
     "R27": "inputs",
     "R28": "inputs",
     "R29": "inputs",
@@ -773,55 +713,45 @@
     "R31": "inputs",
     "R32": "inputs",
     "R33": "inputs",
-    "R34": "inputs",
-    "R35": "inputs",
-    "R36": "inputs",
-    "R37": "inputs",
-    "R38": "inputs",
-    "R39": "inputs",
+    "R34": "matrix",
+    "R35": "matrix",
+    "R36": "matrix",
+    "R37": "matrix",
+    "R38": "matrix",
+    "R39": "matrix",
     "R4": "buck",
-    "R40": "inputs",
-    "R41": "inputs",
-    "R42": "inputs",
+    "R40": "matrix",
+    "R41": "matrix",
+    "R42": "matrix",
     "R43": "matrix",
-    "R44": "matrix",
-    "R45": "matrix",
-    "R46": "matrix",
-    "R47": "matrix",
-    "R48": "matrix",
-    "R49": "matrix",
+    "R44": "summing",
+    "R45": "summing",
+    "R46": "summing",
+    "R47": "summing",
+    "R48": "summing",
+    "R49": "summing",
     "R5": "mcu",
-    "R50": "matrix",
-    "R51": "matrix",
-    "R52": "matrix",
+    "R50": "summing",
+    "R51": "summing",
+    "R52": "summing",
     "R53": "summing",
     "R54": "summing",
     "R55": "summing",
     "R56": "summing",
     "R57": "summing",
-    "R58": "summing",
-    "R59": "summing",
+    "R58": "codec",
+    "R59": "codec",
     "R6": "mcu",
-    "R60": "summing",
-    "R61": "summing",
-    "R62": "summing",
-    "R63": "summing",
-    "R64": "summing",
-    "R65": "summing",
-    "R66": "summing",
-    "R67": "codec",
-    "R68": "codec",
-    "R69": "codec",
+    "R60": "codec",
+    "R61": "codec",
+    "R62": "amp",
+    "R63": "amp",
+    "R64": "amp",
+    "R65": "bt",
+    "R66": "bt",
     "R7": "mcu",
-    "R70": "codec",
-    "R71": "amp",
-    "R72": "amp",
-    "R73": "amp",
-    "R74": "bt",
-    "R75": "bt",
-    "R8": "mcu",
-    "R9": "mcu",
-    "SW1": "mcu",
+    "R8": "harness",
+    "R9": "harness",
     "SW2": "mcu",
     "TH1": "adc",
     "TP1": "power_in",
@@ -829,9 +759,8 @@
     "TP3": "buck",
     "TP4": "ldo",
     "TP5": "analog_power",
-    "TP6": "mcu",
-    "TP7": "matrix",
-    "TP8": "codec",
+    "TP6": "matrix",
+    "TP7": "codec",
     "U1": "buck",
     "U10": "amp",
     "U11": "inputs",
@@ -846,33 +775,19 @@
     "U2": "ldo",
     "U3": "analog_power",
     "U4": "analog_power",
-    "U5": "mcu",
-    "U6": "mcu",
-    "U7": "usb",
     "U8": "adc",
     "U9": "codec",
-    "X1": "codec",
-    "Y1": "mcu"
+    "X1": "codec"
   },
   "manufacturers": {
     "C1": "Panasonic",
     "C10": "Samsung",
-    "C100": "Samsung",
-    "C101": "Samsung",
-    "C102": "Samsung",
-    "C103": "Samsung",
+    "C100": "TDK",
+    "C101": "TDK",
+    "C102": "TDK",
+    "C103": "TDK",
     "C104": "Samsung",
-    "C105": "Samsung",
-    "C106": "Murata",
-    "C107": "Murata",
-    "C108": "Murata",
-    "C109": "Murata",
     "C11": "Samsung",
-    "C110": "TDK",
-    "C111": "TDK",
-    "C112": "TDK",
-    "C113": "TDK",
-    "C114": "Samsung",
     "C12": "Samsung",
     "C13": "Samsung",
     "C14": "Samsung",
@@ -951,10 +866,10 @@
     "C80": "Samsung",
     "C81": "Samsung",
     "C82": "Samsung",
-    "C83": "Samsung",
-    "C84": "Samsung",
-    "C85": "Samsung",
-    "C86": "Samsung",
+    "C83": "Murata",
+    "C84": "Murata",
+    "C85": "Murata",
+    "C86": "Murata",
     "C87": "Samsung",
     "C88": "Samsung",
     "C89": "Samsung",
@@ -962,18 +877,16 @@
     "C90": "Samsung",
     "C91": "Samsung",
     "C92": "Samsung",
-    "C93": "Murata",
-    "C94": "Murata",
-    "C95": "Murata",
+    "C93": "Samsung",
+    "C94": "Samsung",
+    "C95": "Samsung",
     "C96": "Murata",
-    "C97": "Samsung",
-    "C98": "Samsung",
-    "C99": "Samsung",
+    "C97": "Murata",
+    "C98": "Murata",
+    "C99": "Murata",
     "D1": "Littelfuse",
     "D2": "Diodes Inc.",
-    "D3": "Wurth",
     "F1": "Littelfuse / Keystone",
-    "F2": "Bourns",
     "FB1": "Murata",
     "FB2": "Murata",
     "FB3": "Murata",
@@ -984,8 +897,8 @@
     "H5": "",
     "J1": "Phoenix Contact",
     "J10": "JST",
-    "J11": "Wurth",
-    "J2": "GCT",
+    "J12": "Sullins",
+    "J13": "Sullins",
     "J3": "Wurth",
     "J4": "Wurth",
     "J5": "Phoenix Contact",
@@ -1061,19 +974,9 @@
     "R64": "Yageo",
     "R65": "Yageo",
     "R66": "Yageo",
-    "R67": "Yageo",
-    "R68": "Yageo",
-    "R69": "Yageo",
     "R7": "Yageo",
-    "R70": "Yageo",
-    "R71": "Yageo",
-    "R72": "Yageo",
-    "R73": "Yageo",
-    "R74": "Yageo",
-    "R75": "Yageo",
     "R8": "Yageo",
     "R9": "Yageo",
-    "SW1": "C&K",
     "SW2": "C&K",
     "TH1": "Murata",
     "TP1": "",
@@ -1083,7 +986,6 @@
     "TP5": "",
     "TP6": "",
     "TP7": "",
-    "TP8": "",
     "U1": "Texas Instruments",
     "U10": "Texas Instruments",
     "U11": "Texas Instruments",
@@ -1098,33 +1000,19 @@
     "U2": "Texas Instruments",
     "U3": "Texas Instruments",
     "U4": "Texas Instruments",
-    "U5": "Raspberry Pi",
-    "U6": "Winbond",
-    "U7": "STMicroelectronics",
     "U8": "Microchip",
     "U9": "NXP",
-    "X1": "Abracon",
-    "Y1": "Abracon"
+    "X1": "Abracon"
   },
   "mpns": {
     "C1": "EEE-FK1V221P",
     "C10": "CL10B105KA8NNNC",
-    "C100": "CL10B104KB8NNNC",
-    "C101": "CL10B105KA8NNNC",
-    "C102": "CL10B104KB8NNNC",
-    "C103": "CL10B105KA8NNNC",
-    "C104": "CL10B105KA8NNNC",
-    "C105": "CL10B105KA8NNNC",
-    "C106": "GRM188R71H224KAC4D",
-    "C107": "GRM188R71H224KAC4D",
-    "C108": "GRM188R71H224KAC4D",
-    "C109": "GRM188R71H224KAC4D",
+    "C100": "C3216X7R1H684K160AA",
+    "C101": "C3216X7R1H684K160AA",
+    "C102": "C3216X7R1H684K160AA",
+    "C103": "C3216X7R1H684K160AA",
+    "C104": "CL21A106KAYNNNE",
     "C11": "CL21A106KAYNNNE",
-    "C110": "C3216X7R1H684K160AA",
-    "C111": "C3216X7R1H684K160AA",
-    "C112": "C3216X7R1H684K160AA",
-    "C113": "C3216X7R1H684K160AA",
-    "C114": "CL21A106KAYNNNE",
     "C12": "CL10B104KB8NNNC",
     "C13": "CL10B105KA8NNNC",
     "C14": "CL10B105KA8NNNC",
@@ -1135,97 +1023,95 @@
     "C19": "CL21A106KAYNNNE",
     "C2": "GRM32ER71H106KA12L",
     "C20": "CL10B104KB8NNNC",
-    "C21": "CL10B104KB8NNNC",
+    "C21": "CL21A106KAYNNNE",
     "C22": "CL10B104KB8NNNC",
     "C23": "CL10B104KB8NNNC",
     "C24": "CL10B104KB8NNNC",
     "C25": "CL10B104KB8NNNC",
-    "C26": "CL10B104KB8NNNC",
-    "C27": "CL10B105KA8NNNC",
+    "C26": "CL21A106KAYNNNE",
+    "C27": "CL10B104KB8NNNC",
     "C28": "CL10B105KA8NNNC",
     "C29": "CL10B104KB8NNNC",
     "C3": "GRM32ER71H106KA12L",
     "C30": "CL10B104KB8NNNC",
-    "C31": "CL10C150JB8NNNC",
-    "C32": "CL10C150JB8NNNC",
-    "C33": "CL10B104KB8NNNC",
-    "C34": "CL10B104KB8NNNC",
-    "C35": "CL10B104KB8NNNC",
-    "C36": "CL21A106KAYNNNE",
-    "C37": "CL10B104KB8NNNC",
+    "C31": "CL10C101JB8NNNC",
+    "C32": "CL10B105KA8NNNC",
+    "C33": "CL10C102JB8NNNC",
+    "C34": "CL10C101JB8NNNC",
+    "C35": "CL10B105KA8NNNC",
+    "C36": "CL10C102JB8NNNC",
+    "C37": "CL10C101JB8NNNC",
     "C38": "CL10B105KA8NNNC",
-    "C39": "CL10B104KB8NNNC",
+    "C39": "CL10C102JB8NNNC",
     "C4": "CL10B104KB8NNNC",
-    "C40": "CL10B104KB8NNNC",
-    "C41": "CL10C101JB8NNNC",
-    "C42": "CL10B105KA8NNNC",
-    "C43": "CL10C102JB8NNNC",
-    "C44": "CL10C101JB8NNNC",
-    "C45": "CL10B105KA8NNNC",
-    "C46": "CL10C102JB8NNNC",
-    "C47": "CL10C101JB8NNNC",
-    "C48": "CL10B105KA8NNNC",
-    "C49": "CL10C102JB8NNNC",
+    "C40": "CL10C101JB8NNNC",
+    "C41": "CL10B105KA8NNNC",
+    "C42": "CL10C102JB8NNNC",
+    "C43": "CL10B104KB8NNNC",
+    "C44": "CL10B104KB8NNNC",
+    "C45": "CL10B104KB8NNNC",
+    "C46": "CL10B104KB8NNNC",
+    "C47": "CL21A106KAYNNNE",
+    "C48": "CL10B104KB8NNNC",
+    "C49": "CL21A106KAYNNNE",
     "C5": "CL10B104KB8NNNC",
-    "C50": "CL10C101JB8NNNC",
-    "C51": "CL10B105KA8NNNC",
-    "C52": "CL10C102JB8NNNC",
+    "C50": "CL10B104KB8NNNC",
+    "C51": "CL10B104KB8NNNC",
+    "C52": "CL21A106KAYNNNE",
     "C53": "CL10B104KB8NNNC",
-    "C54": "CL10B104KB8NNNC",
+    "C54": "CL21A106KAYNNNE",
     "C55": "CL10B104KB8NNNC",
     "C56": "CL10B104KB8NNNC",
-    "C57": "CL21A106KAYNNNE",
+    "C57": "CL10B104KB8NNNC",
     "C58": "CL10B104KB8NNNC",
-    "C59": "CL21A106KAYNNNE",
+    "C59": "CL10B104KB8NNNC",
     "C6": "CL31A226KAHNNNE",
-    "C60": "CL10B104KB8NNNC",
-    "C61": "CL10B104KB8NNNC",
-    "C62": "CL21A106KAYNNNE",
-    "C63": "CL10B104KB8NNNC",
-    "C64": "CL21A106KAYNNNE",
-    "C65": "CL10B104KB8NNNC",
-    "C66": "CL10B104KB8NNNC",
-    "C67": "CL10B104KB8NNNC",
-    "C68": "CL10B104KB8NNNC",
-    "C69": "CL10B104KB8NNNC",
+    "C60": "CL10C101JB8NNNC",
+    "C61": "CL10B105KA8NNNC",
+    "C62": "CL21B225KAFNNNE",
+    "C63": "CL10B105KA8NNNC",
+    "C64": "CL10C102JB8NNNC",
+    "C65": "CL10C101JB8NNNC",
+    "C66": "CL10B105KA8NNNC",
+    "C67": "CL21B225KAFNNNE",
+    "C68": "CL10B105KA8NNNC",
+    "C69": "CL10C102JB8NNNC",
     "C7": "CL31A226KAHNNNE",
-    "C70": "CL10C101JB8NNNC",
-    "C71": "CL10B105KA8NNNC",
-    "C72": "CL21B225KAFNNNE",
-    "C73": "CL10B105KA8NNNC",
-    "C74": "CL10C102JB8NNNC",
-    "C75": "CL10C101JB8NNNC",
-    "C76": "CL10B105KA8NNNC",
-    "C77": "CL21B225KAFNNNE",
-    "C78": "CL10B105KA8NNNC",
-    "C79": "CL10C102JB8NNNC",
+    "C70": "CL10B104KB8NNNC",
+    "C71": "CL10B104KB8NNNC",
+    "C72": "CL21A106KAYNNNE",
+    "C73": "CL10B104KB8NNNC",
+    "C74": "CL10B104KB8NNNC",
+    "C75": "CL10B105KA8NNNC",
+    "C76": "CL10B104KB8NNNC",
+    "C77": "CL10B105KA8NNNC",
+    "C78": "CL10B104KB8NNNC",
+    "C79": "CL10B105KA8NNNC",
     "C8": "CL10B105KA8NNNC",
     "C80": "CL10B104KB8NNNC",
-    "C81": "CL10B104KB8NNNC",
-    "C82": "CL21A106KAYNNNE",
-    "C83": "CL10B104KB8NNNC",
-    "C84": "CL10B104KB8NNNC",
-    "C85": "CL10B105KA8NNNC",
-    "C86": "CL10B104KB8NNNC",
-    "C87": "CL10B105KA8NNNC",
+    "C81": "CL21B225KAFNNNE",
+    "C82": "CL21B225KAFNNNE",
+    "C83": "GRM32ER71H106KA12L",
+    "C84": "GRM32ER71H106KA12L",
+    "C85": "GRM32ER71H106KA12L",
+    "C86": "GRM32ER71H106KA12L",
+    "C87": "CL10B104KB8NNNC",
     "C88": "CL10B104KB8NNNC",
-    "C89": "CL10B105KA8NNNC",
+    "C89": "CL10B104KB8NNNC",
     "C9": "CL21A106KAYNNNE",
     "C90": "CL10B104KB8NNNC",
-    "C91": "CL21B225KAFNNNE",
-    "C92": "CL21B225KAFNNNE",
-    "C93": "GRM32ER71H106KA12L",
-    "C94": "GRM32ER71H106KA12L",
-    "C95": "GRM32ER71H106KA12L",
-    "C96": "GRM32ER71H106KA12L",
-    "C97": "CL10B104KB8NNNC",
-    "C98": "CL10B104KB8NNNC",
-    "C99": "CL10B104KB8NNNC",
+    "C91": "CL10B105KA8NNNC",
+    "C92": "CL10B104KB8NNNC",
+    "C93": "CL10B105KA8NNNC",
+    "C94": "CL10B105KA8NNNC",
+    "C95": "CL10B105KA8NNNC",
+    "C96": "GRM188R71H224KAC4D",
+    "C97": "GRM188R71H224KAC4D",
+    "C98": "GRM188R71H224KAC4D",
+    "C99": "GRM188R71H224KAC4D",
     "D1": "SMBJ24A",
     "D2": "B5819W",
-    "D3": "150060GS75000",
     "F1": "0217008.HXP + 2x Keystone 3517",
-    "F2": "MF-MSMF050-2",
     "FB1": "BLM18PG221SN1D",
     "FB2": "BLM18PG221SN1D",
     "FB3": "BLM18PG221SN1D",
@@ -1236,8 +1122,8 @@
     "H5": "",
     "J1": "1715721",
     "J10": "B3B-XH-A",
-    "J11": "61300311121",
-    "J2": "USB4105-GF-A",
+    "J12": "PPPC201LFBN-RC",
+    "J13": "PPPC201LFBN-RC",
     "J3": "61300811121",
     "J4": "61201621621",
     "J5": "1715747",
@@ -1251,81 +1137,71 @@
     "L4": "SRP1245A-100M",
     "L5": "SRP1245A-100M",
     "R1": "RC0603FR-071ML",
-    "R10": "RC0603FR-075K1L",
-    "R11": "RC0603FR-075K1L",
-    "R12": "RC0603FR-0727RL",
-    "R13": "RC0603FR-0727RL",
-    "R14": "RC0603FR-072K2L",
-    "R15": "RC0603FR-072K2L",
-    "R16": "RC0603FR-0733RL",
-    "R17": "RC0603FR-0733RL",
-    "R18": "RC0603FR-0710KL",
-    "R19": "RC0603FR-0710KL",
+    "R10": "RC0603FR-0710KL",
+    "R11": "RC0603FR-0710KL",
+    "R12": "RC0603FR-0710RL",
+    "R13": "RC0603FR-0710KL",
+    "R14": "RC0603FR-0710KL",
+    "R15": "RC0603FR-07100KL",
+    "R16": "RC0603FR-0710KL",
+    "R17": "RC0603FR-0710KL",
+    "R18": "RC0603FR-071KL",
+    "R19": "RC0603FR-071ML",
     "R2": "RC0603FR-0775KL",
-    "R20": "RC0603FR-0710KL",
-    "R21": "RC0603FR-0710RL",
-    "R22": "RC0603FR-0710KL",
-    "R23": "RC0603FR-0710KL",
-    "R24": "RC0603FR-07100KL",
+    "R20": "RC0603FR-0722KL",
+    "R21": "RC0603FR-0710KL",
+    "R22": "RC0603FR-071KL",
+    "R23": "RC0603FR-071ML",
+    "R24": "RC0603FR-0722KL",
     "R25": "RC0603FR-0710KL",
-    "R26": "RC0603FR-0710KL",
-    "R27": "RC0603FR-071KL",
-    "R28": "RC0603FR-071ML",
-    "R29": "RC0603FR-0722KL",
+    "R26": "RC0603FR-071KL",
+    "R27": "RC0603FR-071ML",
+    "R28": "RC0603FR-0722KL",
+    "R29": "RC0603FR-0710KL",
     "R3": "RC0603FR-07100KL",
-    "R30": "RC0603FR-0710KL",
-    "R31": "RC0603FR-071KL",
-    "R32": "RC0603FR-071ML",
-    "R33": "RC0603FR-0722KL",
+    "R30": "RC0603FR-071KL",
+    "R31": "RC0603FR-071ML",
+    "R32": "RC0603FR-0722KL",
+    "R33": "RC0603FR-0710KL",
     "R34": "RC0603FR-0710KL",
-    "R35": "RC0603FR-071KL",
-    "R36": "RC0603FR-071ML",
-    "R37": "RC0603FR-0722KL",
+    "R35": "RC0603FR-0710KL",
+    "R36": "RC0603FR-0710KL",
+    "R37": "RC0603FR-0710KL",
     "R38": "RC0603FR-0710KL",
-    "R39": "RC0603FR-071KL",
+    "R39": "RC0603FR-0710KL",
     "R4": "RC0603FR-0713K7L",
-    "R40": "RC0603FR-071ML",
-    "R41": "RC0603FR-0722KL",
+    "R40": "RC0603FR-0710KL",
+    "R41": "RC0603FR-0710KL",
     "R42": "RC0603FR-0710KL",
     "R43": "RC0603FR-0710KL",
     "R44": "RC0603FR-0710KL",
     "R45": "RC0603FR-0710KL",
-    "R46": "RC0603FR-0710KL",
-    "R47": "RC0603FR-0710KL",
+    "R46": "RC0603FR-0747KL",
+    "R47": "RC0603FR-0722KL",
     "R48": "RC0603FR-0710KL",
-    "R49": "RC0603FR-0710KL",
-    "R5": "RC0603FR-071KL",
+    "R49": "RC0603FR-0722KL",
+    "R5": "RC0603JR-070RL",
     "R50": "RC0603FR-0710KL",
     "R51": "RC0603FR-0710KL",
     "R52": "RC0603FR-0710KL",
-    "R53": "RC0603FR-0710KL",
-    "R54": "RC0603FR-0710KL",
-    "R55": "RC0603FR-0747KL",
+    "R53": "RC0603FR-0747KL",
+    "R54": "RC0603FR-0722KL",
+    "R55": "RC0603FR-0710KL",
     "R56": "RC0603FR-0722KL",
     "R57": "RC0603FR-0710KL",
-    "R58": "RC0603FR-0722KL",
-    "R59": "RC0603FR-0710KL",
-    "R6": "RC0603FR-0710KL",
-    "R60": "RC0603FR-0710KL",
-    "R61": "RC0603FR-0710KL",
-    "R62": "RC0603FR-0747KL",
-    "R63": "RC0603FR-0722KL",
+    "R58": "RC0603FR-0733RL",
+    "R59": "RC0603FR-07100RL",
+    "R6": "RC0603FR-072K2L",
+    "R60": "RC0603FR-0747KL",
+    "R61": "RC0603FR-07100RL",
+    "R62": "RC0603JR-070RL",
+    "R63": "RC0603FR-0710KL",
     "R64": "RC0603FR-0710KL",
-    "R65": "RC0603FR-0722KL",
+    "R65": "RC0603FR-0710KL",
     "R66": "RC0603FR-0710KL",
-    "R67": "RC0603FR-0733RL",
-    "R68": "RC0603FR-07100RL",
-    "R69": "RC0603FR-0747KL",
-    "R7": "RC0603FR-071KL",
-    "R70": "RC0603FR-07100RL",
-    "R71": "RC0603JR-070RL",
-    "R72": "RC0603FR-0710KL",
-    "R73": "RC0603FR-0710KL",
-    "R74": "RC0603FR-0710KL",
-    "R75": "RC0603FR-0710KL",
-    "R8": "RC0603FR-0710KL",
-    "R9": "RC0603FR-071KL",
-    "SW1": "PTS810 SJM 250 SMTR LFS",
+    "R7": "RC0603FR-072K2L",
+    "R8": "RC0603FR-0733RL",
+    "R9": "RC0603FR-0733RL",
     "SW2": "PTS810 SJM 250 SMTR LFS",
     "TH1": "NCP18XH103F03RB",
     "TP1": "",
@@ -1335,7 +1211,6 @@
     "TP5": "",
     "TP6": "",
     "TP7": "",
-    "TP8": "",
     "U1": "TPS54308DDCR",
     "U10": "TAS5825MRHBR",
     "U11": "OPA1678IDR",
@@ -1350,13 +1225,9 @@
     "U2": "TLV75733PDBVR",
     "U3": "TPS60403DBVR",
     "U4": "TPS60403DBVR",
-    "U5": "RP2040",
-    "U6": "W25Q128JVSIQ",
-    "U7": "USBLC6-2P6",
     "U8": "MCP3008-I/SL",
     "U9": "SGTL5000XNAA3R2",
-    "X1": "ASE-12.288MHZ-LC-T",
-    "Y1": "ABM8-272-T3"
+    "X1": "ASE-12.288MHZ-LC-T"
   },
   "nets": [
     {
@@ -1381,19 +1252,19 @@
         "C3.1",
         "C4.1",
         "R1.1",
-        "R24.1",
+        "R15.1",
         "U10.3",
         "U10.4",
         "U10.21",
         "U10.22",
-        "C93.1",
-        "C94.1",
-        "C95.1",
-        "C96.1",
-        "C97.1",
-        "C98.1",
-        "C99.1",
-        "C100.1"
+        "C83.1",
+        "C84.1",
+        "C85.1",
+        "C86.1",
+        "C87.1",
+        "C88.1",
+        "C89.1",
+        "C90.1"
       ],
       "voltage": 24.0
     },
@@ -1406,7 +1277,7 @@
         "C6.1",
         "C7.1",
         "TP3.1",
-        "D2.1",
+        "D2.2",
         "U2.1",
         "U2.3",
         "C8.1",
@@ -1419,17 +1290,17 @@
         "J4.2",
         "U13.12",
         "U13.28",
-        "C61.1",
+        "C51.1",
         "U14.12",
         "U14.28",
-        "C66.1",
-        "R51.1",
+        "C56.1",
+        "R42.1",
         "U15.5",
-        "C67.1",
+        "C57.1",
         "U16.5",
-        "C68.1",
+        "C58.1",
         "U17.5",
-        "C69.1"
+        "C59.1"
       ],
       "voltage": 5.0
     },
@@ -1441,63 +1312,29 @@
         "C9.1",
         "C10.1",
         "TP4.1",
-        "U5.1",
-        "U5.10",
-        "U5.22",
-        "U5.33",
-        "U5.42",
-        "U5.49",
-        "U5.44",
-        "U5.48",
-        "U5.43",
-        "C21.1",
-        "C22.1",
-        "C23.1",
-        "C24.1",
-        "C25.1",
-        "C26.1",
-        "C27.1",
-        "U6.8",
-        "C33.1",
         "R6.1",
-        "R8.1",
-        "R14.1",
-        "R15.1",
+        "R7.1",
         "U19.5",
-        "C35.1",
-        "R18.1",
-        "R19.1",
+        "C25.1",
+        "R10.1",
         "J4.1",
-        "R20.1",
-        "R21.1",
-        "R52.1",
+        "R11.1",
+        "R12.1",
+        "R43.1",
         "U9.20",
         "FB3.1",
-        "C84.1",
+        "C74.1",
         "X1.1",
         "X1.4",
-        "C90.1",
+        "C80.1",
         "U10.6",
-        "C101.1",
-        "C102.1",
-        "R73.1",
+        "C91.1",
+        "C92.1",
+        "R64.1",
         "J8.7",
-        "C114.1"
+        "C104.1"
       ],
       "voltage": 3.3
-    },
-    {
-      "kind": "power",
-      "name": "+1V1",
-      "pins": [
-        "U5.23",
-        "U5.50",
-        "U5.45",
-        "C28.1",
-        "C29.1",
-        "C30.1"
-      ],
-      "voltage": 1.1
     },
     {
       "kind": "power",
@@ -1507,19 +1344,19 @@
         "C11.1",
         "C12.1",
         "U11.8",
-        "C53.1",
+        "C43.1",
         "U12.8",
-        "C55.1",
+        "C45.1",
         "U13.7",
         "U13.22",
-        "C57.1",
-        "C58.1",
+        "C47.1",
+        "C48.1",
         "U14.7",
         "U14.22",
-        "C62.1",
-        "C63.1",
+        "C52.1",
+        "C53.1",
         "U18.8",
-        "C80.1"
+        "C70.1"
       ],
       "voltage": 5.0
     },
@@ -1544,19 +1381,19 @@
         "C20.1",
         "TP5.1",
         "U11.4",
-        "C54.1",
+        "C44.1",
         "U12.4",
-        "C56.1",
+        "C46.1",
         "U13.6",
         "U13.23",
-        "C59.1",
-        "C60.1",
+        "C49.1",
+        "C50.1",
         "U14.6",
         "U14.23",
-        "C64.1",
-        "C65.1",
+        "C54.1",
+        "C55.1",
         "U18.4",
-        "C81.1"
+        "C71.1"
       ],
       "voltage": -5.0
     },
@@ -1566,8 +1403,8 @@
       "pins": [
         "U9.5",
         "FB3.2",
-        "C82.1",
-        "C83.1"
+        "C72.1",
+        "C73.1"
       ],
       "voltage": 3.3
     },
@@ -1577,35 +1414,13 @@
       "pins": [
         "U8.15",
         "U8.16",
-        "R21.2",
-        "C36.1",
-        "C37.1",
-        "R22.1",
-        "R26.1"
+        "R12.2",
+        "C26.1",
+        "C27.1",
+        "R13.1",
+        "R17.1"
       ],
       "voltage": 3.3
-    },
-    {
-      "kind": "power",
-      "name": "VBUS",
-      "pins": [
-        "F2.1",
-        "J2.A4",
-        "J2.A9",
-        "J2.B4",
-        "J2.B9",
-        "U7.5"
-      ],
-      "voltage": 5.0
-    },
-    {
-      "kind": "power",
-      "name": "VBUS_F",
-      "pins": [
-        "F2.2",
-        "D2.2"
-      ],
-      "voltage": 5.0
     },
     {
       "kind": "ground",
@@ -1637,72 +1452,54 @@
         "C18.2",
         "C19.2",
         "C20.2",
-        "U5.57",
-        "U5.19",
+        "J12.3",
+        "J12.8",
+        "J12.13",
+        "J12.18",
+        "J13.3",
+        "J13.8",
+        "J13.13",
+        "J13.18",
         "C21.2",
         "C22.2",
         "C23.2",
-        "C24.2",
-        "C25.2",
-        "C26.2",
-        "C27.2",
-        "C28.2",
-        "C29.2",
-        "C30.2",
-        "Y1.2",
-        "Y1.4",
-        "C31.2",
-        "C32.2",
-        "U6.4",
-        "C33.2",
-        "SW1.2",
         "SW2.2",
-        "C34.2",
-        "J11.2",
-        "D3.1",
-        "J2.A1",
-        "J2.A12",
-        "J2.B1",
-        "J2.B12",
-        "J2.S1",
-        "R10.2",
-        "R11.2",
-        "U7.2",
+        "C24.2",
         "J3.2",
         "U19.3",
-        "C35.2",
+        "C25.2",
         "J4.3",
         "J4.4",
         "U8.9",
         "U8.14",
-        "C36.2",
-        "C37.2",
-        "R23.2",
-        "C38.2",
-        "R25.2",
-        "C39.2",
+        "C26.2",
+        "C27.2",
+        "R14.2",
+        "C28.2",
+        "R16.2",
+        "C29.2",
         "TH1.2",
-        "C40.2",
+        "C30.2",
         "J6.2",
         "J6.4",
         "J6.6",
         "J6.8",
-        "C41.2",
-        "R28.2",
+        "C31.2",
+        "R19.2",
+        "C33.2",
+        "C34.2",
+        "R23.2",
+        "C36.2",
+        "C37.2",
+        "R27.2",
+        "C39.2",
+        "C40.2",
+        "R31.2",
+        "C42.2",
         "C43.2",
         "C44.2",
-        "R32.2",
+        "C45.2",
         "C46.2",
-        "C47.2",
-        "R36.2",
-        "C49.2",
-        "C50.2",
-        "R40.2",
-        "C52.2",
-        "C53.2",
-        "C54.2",
-        "C55.2",
-        "C56.2",
         "U13.2",
         "U13.4",
         "U13.9",
@@ -1712,11 +1509,11 @@
         "U13.25",
         "U13.27",
         "U13.17",
-        "C57.2",
-        "C58.2",
-        "C59.2",
-        "C60.2",
-        "C61.2",
+        "C47.2",
+        "C48.2",
+        "C49.2",
+        "C50.2",
+        "C51.2",
         "U14.2",
         "U14.4",
         "U14.9",
@@ -1726,30 +1523,30 @@
         "U14.25",
         "U14.27",
         "U14.17",
-        "C62.2",
-        "C63.2",
-        "C64.2",
-        "C65.2",
-        "C66.2",
+        "C52.2",
+        "C53.2",
+        "C54.2",
+        "C55.2",
+        "C56.2",
         "U15.1",
         "U15.3",
-        "C67.2",
+        "C57.2",
         "U16.1",
         "U16.3",
-        "C68.2",
+        "C58.2",
         "U17.1",
         "U17.3",
-        "C69.2",
+        "C59.2",
+        "R46.2",
+        "R48.2",
+        "C64.2",
+        "R53.2",
         "R55.2",
-        "R57.2",
-        "C74.2",
-        "R62.2",
-        "R64.2",
-        "C79.2",
+        "C69.2",
         "U18.3",
         "U18.5",
-        "C80.2",
-        "C81.2",
+        "C70.2",
+        "C71.2",
         "U9.1",
         "U9.3",
         "U9.33",
@@ -1757,18 +1554,18 @@
         "U9.26",
         "U9.31",
         "U9.32",
-        "C82.2",
-        "C83.2",
-        "C84.2",
-        "C85.2",
-        "C86.2",
-        "C87.2",
-        "C88.2",
-        "C89.2",
+        "C72.2",
+        "C73.2",
+        "C74.2",
+        "C75.2",
+        "C76.2",
+        "C77.2",
+        "C78.2",
+        "C79.2",
         "X1.2",
-        "C90.2",
-        "R69.2",
-        "C92.2",
+        "C80.2",
+        "R60.2",
+        "C82.2",
         "J10.3",
         "U10.5",
         "U10.20",
@@ -1777,30 +1574,30 @@
         "U10.31",
         "U10.32",
         "U10.33",
+        "C83.2",
+        "C84.2",
+        "C85.2",
+        "C86.2",
+        "C87.2",
+        "C88.2",
+        "C89.2",
+        "C90.2",
+        "C91.2",
+        "C92.2",
         "C93.2",
         "C94.2",
         "C95.2",
-        "C96.2",
-        "C97.2",
-        "C98.2",
-        "C99.2",
+        "R62.2",
+        "R63.2",
         "C100.2",
         "C101.2",
         "C102.2",
         "C103.2",
-        "C104.2",
-        "C105.2",
-        "R71.2",
-        "R72.2",
-        "C110.2",
-        "C111.2",
-        "C112.2",
-        "C113.2",
         "J8.8",
         "J9.8",
-        "R74.2",
-        "R75.2",
-        "C114.2",
+        "R65.2",
+        "R66.2",
+        "C104.2",
         "J7.S",
         "H1.1",
         "H2.1",
@@ -1851,6 +1648,16 @@
     },
     {
       "kind": "signal",
+      "name": "PICO_VSYS",
+      "pins": [
+        "D2.1",
+        "J13.2",
+        "C21.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
       "name": "U3_CFN",
       "pins": [
         "U3.3",
@@ -1887,131 +1694,9 @@
     },
     {
       "kind": "signal",
-      "name": "XIN",
-      "pins": [
-        "U5.20",
-        "Y1.1",
-        "C31.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "XOUT_R",
-      "pins": [
-        "U5.21",
-        "R5.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "SWCLK",
-      "pins": [
-        "U5.24",
-        "J11.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "SWDIO",
-      "pins": [
-        "U5.25",
-        "J11.3"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "RUN",
-      "pins": [
-        "U5.26",
-        "SW2.1",
-        "R8.2",
-        "C34.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "USB_DM",
-      "pins": [
-        "U5.46",
-        "R13.2"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "USB_DP",
-      "pins": [
-        "U5.47",
-        "R12.2"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SD3",
-      "pins": [
-        "U5.51",
-        "U6.7"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SCLK",
-      "pins": [
-        "U5.52",
-        "U6.6"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SD0",
-      "pins": [
-        "U5.53",
-        "U6.5"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SD2",
-      "pins": [
-        "U5.54",
-        "U6.3"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SD1",
-      "pins": [
-        "U5.55",
-        "U6.2"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "QSPI_SS",
-      "pins": [
-        "U5.56",
-        "U6.1",
-        "R6.2",
-        "R7.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
       "name": "BT_UART_TX",
       "pins": [
-        "U5.2",
+        "J12.1",
         "J9.4"
       ],
       "voltage": null
@@ -2020,7 +1705,7 @@
       "kind": "signal",
       "name": "BT_UART_RX",
       "pins": [
-        "U5.3",
+        "J12.2",
         "J9.3"
       ],
       "voltage": null
@@ -2029,7 +1714,7 @@
       "kind": "signal",
       "name": "BT_RST",
       "pins": [
-        "U5.4",
+        "J12.4",
         "J8.2"
       ],
       "voltage": null
@@ -2038,7 +1723,7 @@
       "kind": "signal",
       "name": "BT_MFB",
       "pins": [
-        "U5.5",
+        "J12.5",
         "J9.1"
       ],
       "voltage": null
@@ -2047,8 +1732,8 @@
       "kind": "signal",
       "name": "I2C_SDA",
       "pins": [
-        "U5.6",
-        "R14.2",
+        "J12.6",
+        "R6.2",
         "J4.5",
         "U9.27",
         "U10.15"
@@ -2059,8 +1744,8 @@
       "kind": "signal",
       "name": "I2C_SCL",
       "pins": [
-        "U5.7",
-        "R15.2",
+        "J12.7",
+        "R7.2",
         "J4.6",
         "U9.29",
         "U10.16"
@@ -2071,7 +1756,7 @@
       "kind": "signal",
       "name": "ENC1_A",
       "pins": [
-        "U5.8",
+        "J12.9",
         "J4.7"
       ],
       "voltage": null
@@ -2080,7 +1765,7 @@
       "kind": "signal",
       "name": "ENC1_B",
       "pins": [
-        "U5.9",
+        "J12.10",
         "J4.8"
       ],
       "voltage": null
@@ -2089,7 +1774,7 @@
       "kind": "signal",
       "name": "ENC1_SW",
       "pins": [
-        "U5.11",
+        "J12.11",
         "J4.9"
       ],
       "voltage": null
@@ -2098,7 +1783,7 @@
       "kind": "signal",
       "name": "ENC2_A",
       "pins": [
-        "U5.12",
+        "J12.12",
         "J4.10"
       ],
       "voltage": null
@@ -2107,8 +1792,8 @@
       "kind": "signal",
       "name": "SPI_SCK",
       "pins": [
-        "U5.13",
-        "R16.1",
+        "J12.14",
+        "R8.1",
         "U8.13",
         "U15.2"
       ],
@@ -2118,8 +1803,8 @@
       "kind": "signal",
       "name": "SPI_MOSI",
       "pins": [
-        "U5.14",
-        "R17.1",
+        "J12.15",
+        "R9.1",
         "U8.11",
         "U16.2"
       ],
@@ -2129,7 +1814,7 @@
       "kind": "signal",
       "name": "SPI_MISO",
       "pins": [
-        "U5.15",
+        "J12.16",
         "U19.4",
         "U8.12"
       ],
@@ -2139,10 +1824,10 @@
       "kind": "signal",
       "name": "LCD_CS",
       "pins": [
-        "U5.16",
+        "J12.17",
         "J3.6",
         "U19.1",
-        "R18.2"
+        "R10.2"
       ],
       "voltage": null
     },
@@ -2150,7 +1835,7 @@
       "kind": "signal",
       "name": "LCD_RST",
       "pins": [
-        "U5.17",
+        "J12.19",
         "J3.7"
       ],
       "voltage": null
@@ -2159,83 +1844,37 @@
       "kind": "signal",
       "name": "PGA_CS",
       "pins": [
-        "U5.18",
+        "J12.20",
         "U17.2",
-        "R52.2"
+        "R43.2"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "ENC2_B",
+      "name": "PICO_VBUS",
       "pins": [
-        "U5.27",
-        "J4.11"
+        "J13.1",
+        "C23.1"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "ENC2_SW",
+      "name": "PICO_3V3",
       "pins": [
-        "U5.28",
-        "J4.12"
+        "J13.5",
+        "R5.1"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "KEY_MENU",
+      "name": "PICO_VREF",
       "pins": [
-        "U5.29",
-        "J4.13"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "KEY_BACK",
-      "pins": [
-        "U5.30",
-        "J4.14"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "AMP_FAULT",
-      "pins": [
-        "U5.31",
-        "U10.11",
-        "R73.2"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "KEY_HOME",
-      "pins": [
-        "U5.32",
-        "J4.15"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "AMP_PDN",
-      "pins": [
-        "U5.34",
-        "U10.17",
-        "R72.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "KEY_POWER",
-      "pins": [
-        "U5.35",
-        "J4.16"
+        "J13.6",
+        "C22.1",
+        "R5.2"
       ],
       "voltage": null
     },
@@ -2243,28 +1882,9 @@
       "kind": "signal",
       "name": "ADC_CS",
       "pins": [
-        "U5.36",
+        "J13.7",
         "U8.10",
-        "R20.2"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "LED_STATUS",
-      "pins": [
-        "U5.37",
-        "R9.1"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "BT_MOD",
-      "pins": [
-        "U5.38",
-        "J9.2",
-        "R74.1"
+        "R11.2"
       ],
       "voltage": null
     },
@@ -2272,98 +1892,93 @@
       "kind": "signal",
       "name": "BT_MUTE",
       "pins": [
-        "U5.39",
+        "J13.9",
         "J8.1",
-        "R75.1"
+        "R66.1"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "LCD_INT",
+      "name": "KEY_POWER",
       "pins": [
-        "U5.40",
-        "J3.8",
-        "R19.2"
+        "J13.10",
+        "J4.16"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "GP29_SPARE",
+      "name": "RUN",
       "pins": [
-        "U5.41",
-        "TP6.1"
+        "J13.11",
+        "SW2.1",
+        "C24.1"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "XOUT",
+      "name": "AMP_PDN",
       "pins": [
-        "Y1.3",
-        "R5.2",
-        "C32.1"
+        "J13.12",
+        "U10.17",
+        "R63.1"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "BOOT_R",
+      "name": "KEY_HOME",
       "pins": [
-        "SW1.1",
-        "R7.2"
+        "J13.14",
+        "J4.15"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "LED_STATUS_A",
+      "name": "AMP_FAULT",
       "pins": [
-        "R9.2",
-        "D3.2"
+        "J13.15",
+        "U10.11",
+        "R64.2"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "USB_CC1",
+      "name": "KEY_BACK",
       "pins": [
-        "J2.A5",
-        "R10.1"
+        "J13.16",
+        "J4.14"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "USB_CC2",
+      "name": "KEY_MENU",
       "pins": [
-        "J2.B5",
-        "R11.1"
+        "J13.17",
+        "J4.13"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "USB_CONN_DP",
+      "name": "ENC2_SW",
       "pins": [
-        "J2.A6",
-        "J2.B6",
-        "U7.1",
-        "U7.6",
-        "R12.1"
+        "J13.19",
+        "J4.12"
       ],
       "voltage": null
     },
     {
       "kind": "signal",
-      "name": "USB_CONN_DM",
+      "name": "ENC2_B",
       "pins": [
-        "J2.A7",
-        "J2.B7",
-        "U7.3",
-        "U7.4",
-        "R13.1"
+        "J13.20",
+        "J4.11"
       ],
       "voltage": null
     },
@@ -2372,7 +1987,7 @@
       "name": "LCD_SCK",
       "pins": [
         "J3.3",
-        "R16.2"
+        "R8.2"
       ],
       "voltage": null
     },
@@ -2390,7 +2005,7 @@
       "name": "LCD_MOSI",
       "pins": [
         "J3.5",
-        "R17.2"
+        "R9.2"
       ],
       "voltage": null
     },
@@ -2399,9 +2014,9 @@
       "name": "MTR_IN1",
       "pins": [
         "U8.1",
-        "R29.2",
-        "R30.1",
-        "C43.1"
+        "R20.2",
+        "R21.1",
+        "C33.1"
       ],
       "voltage": null
     },
@@ -2410,9 +2025,9 @@
       "name": "MTR_IN2",
       "pins": [
         "U8.2",
-        "R33.2",
-        "R34.1",
-        "C46.1"
+        "R24.2",
+        "R25.1",
+        "C36.1"
       ],
       "voltage": null
     },
@@ -2421,9 +2036,9 @@
       "name": "MTR_IN3",
       "pins": [
         "U8.3",
-        "R37.2",
-        "R38.1",
-        "C49.1"
+        "R28.2",
+        "R29.1",
+        "C39.1"
       ],
       "voltage": null
     },
@@ -2432,9 +2047,9 @@
       "name": "MTR_IN4",
       "pins": [
         "U8.4",
-        "R41.2",
-        "R42.1",
-        "C52.1"
+        "R32.2",
+        "R33.1",
+        "C42.1"
       ],
       "voltage": null
     },
@@ -2443,9 +2058,9 @@
       "name": "MTR_SUML",
       "pins": [
         "U8.5",
-        "R58.2",
-        "R59.1",
-        "C74.1"
+        "R49.2",
+        "R50.1",
+        "C64.1"
       ],
       "voltage": null
     },
@@ -2454,9 +2069,9 @@
       "name": "MTR_SUMR",
       "pins": [
         "U8.6",
-        "R65.2",
-        "R66.1",
-        "C79.1"
+        "R56.2",
+        "R57.1",
+        "C69.1"
       ],
       "voltage": null
     },
@@ -2465,9 +2080,9 @@
       "name": "SNS_PVDD",
       "pins": [
         "U8.7",
-        "R24.2",
-        "R25.1",
-        "C39.1"
+        "R15.2",
+        "R16.1",
+        "C29.1"
       ],
       "voltage": null
     },
@@ -2476,9 +2091,9 @@
       "name": "SNS_TEMP",
       "pins": [
         "U8.8",
-        "R26.2",
+        "R17.2",
         "TH1.1",
-        "C40.1"
+        "C30.1"
       ],
       "voltage": null
     },
@@ -2486,15 +2101,15 @@
       "kind": "signal",
       "name": "MTR_MID",
       "pins": [
-        "R22.2",
-        "R23.1",
-        "C38.1",
-        "R30.2",
-        "R34.2",
-        "R38.2",
-        "R42.2",
-        "R59.2",
-        "R66.2"
+        "R13.2",
+        "R14.1",
+        "C28.1",
+        "R21.2",
+        "R25.2",
+        "R29.2",
+        "R33.2",
+        "R50.2",
+        "R57.2"
       ],
       "voltage": null
     },
@@ -2503,7 +2118,7 @@
       "name": "IN1",
       "pins": [
         "J6.1",
-        "R27.1"
+        "R18.1"
       ],
       "voltage": null
     },
@@ -2512,7 +2127,7 @@
       "name": "IN2",
       "pins": [
         "J6.3",
-        "R31.1"
+        "R22.1"
       ],
       "voltage": null
     },
@@ -2521,7 +2136,7 @@
       "name": "IN3",
       "pins": [
         "J6.5",
-        "R35.1"
+        "R26.1"
       ],
       "voltage": null
     },
@@ -2530,7 +2145,7 @@
       "name": "IN4",
       "pins": [
         "J6.7",
-        "R39.1"
+        "R30.1"
       ],
       "voltage": null
     },
@@ -2538,9 +2153,9 @@
       "kind": "signal",
       "name": "IN1_F",
       "pins": [
-        "R27.2",
-        "C41.1",
-        "R28.1",
+        "R18.2",
+        "C31.1",
+        "R19.1",
         "U11.3"
       ],
       "voltage": null
@@ -2549,7 +2164,7 @@
       "kind": "signal",
       "name": "BUF1",
       "pins": [
-        "C42.1",
+        "C32.1",
         "U11.1",
         "U11.2",
         "U13.3",
@@ -2561,8 +2176,8 @@
       "kind": "signal",
       "name": "MTR1_AC",
       "pins": [
-        "C42.2",
-        "R29.1"
+        "C32.2",
+        "R20.1"
       ],
       "voltage": null
     },
@@ -2570,9 +2185,9 @@
       "kind": "signal",
       "name": "IN2_F",
       "pins": [
-        "R31.2",
-        "C44.1",
-        "R32.1",
+        "R22.2",
+        "C34.1",
+        "R23.1",
         "U11.5"
       ],
       "voltage": null
@@ -2581,7 +2196,7 @@
       "kind": "signal",
       "name": "BUF2",
       "pins": [
-        "C45.1",
+        "C35.1",
         "U11.6",
         "U11.7",
         "U13.26",
@@ -2593,8 +2208,8 @@
       "kind": "signal",
       "name": "MTR2_AC",
       "pins": [
-        "C45.2",
-        "R33.1"
+        "C35.2",
+        "R24.1"
       ],
       "voltage": null
     },
@@ -2602,9 +2217,9 @@
       "kind": "signal",
       "name": "IN3_F",
       "pins": [
-        "R35.2",
-        "C47.1",
-        "R36.1",
+        "R26.2",
+        "C37.1",
+        "R27.1",
         "U12.3"
       ],
       "voltage": null
@@ -2613,7 +2228,7 @@
       "kind": "signal",
       "name": "BUF3",
       "pins": [
-        "C48.1",
+        "C38.1",
         "U12.1",
         "U12.2",
         "U13.10",
@@ -2625,8 +2240,8 @@
       "kind": "signal",
       "name": "MTR3_AC",
       "pins": [
-        "C48.2",
-        "R37.1"
+        "C38.2",
+        "R28.1"
       ],
       "voltage": null
     },
@@ -2634,9 +2249,9 @@
       "kind": "signal",
       "name": "IN4_F",
       "pins": [
-        "R39.2",
-        "C50.1",
-        "R40.1",
+        "R30.2",
+        "C40.1",
+        "R31.1",
         "U12.5"
       ],
       "voltage": null
@@ -2645,7 +2260,7 @@
       "kind": "signal",
       "name": "BUF4",
       "pins": [
-        "C51.1",
+        "C41.1",
         "U12.6",
         "U12.7",
         "U13.19",
@@ -2657,8 +2272,8 @@
       "kind": "signal",
       "name": "MTR4_AC",
       "pins": [
-        "C51.2",
-        "R41.1"
+        "C41.2",
+        "R32.1"
       ],
       "voltage": null
     },
@@ -2668,7 +2283,7 @@
       "pins": [
         "U13.1",
         "U14.1",
-        "R51.2"
+        "R42.2"
       ],
       "voltage": null
     },
@@ -2677,7 +2292,7 @@
       "name": "PGAL_OUT1",
       "pins": [
         "U13.5",
-        "R43.1"
+        "R34.1"
       ],
       "voltage": null
     },
@@ -2686,7 +2301,7 @@
       "name": "PGAL_OUT2",
       "pins": [
         "U13.24",
-        "R44.1"
+        "R35.1"
       ],
       "voltage": null
     },
@@ -2695,7 +2310,7 @@
       "name": "PGAL_OUT3",
       "pins": [
         "U13.8",
-        "R45.1"
+        "R36.1"
       ],
       "voltage": null
     },
@@ -2704,7 +2319,7 @@
       "name": "PGAL_OUT4",
       "pins": [
         "U13.21",
-        "R46.1"
+        "R37.1"
       ],
       "voltage": null
     },
@@ -2750,13 +2365,13 @@
       "kind": "signal",
       "name": "SUML_INV",
       "pins": [
-        "R43.2",
+        "R34.2",
+        "R35.2",
+        "R36.2",
+        "R37.2",
         "R44.2",
+        "C60.2",
         "R45.2",
-        "R46.2",
-        "R53.2",
-        "C70.2",
-        "R54.2",
         "U18.2"
       ],
       "voltage": null
@@ -2766,7 +2381,7 @@
       "name": "PGAR_OUT1",
       "pins": [
         "U14.5",
-        "R47.1"
+        "R38.1"
       ],
       "voltage": null
     },
@@ -2775,7 +2390,7 @@
       "name": "PGAR_OUT2",
       "pins": [
         "U14.24",
-        "R48.1"
+        "R39.1"
       ],
       "voltage": null
     },
@@ -2784,7 +2399,7 @@
       "name": "PGAR_OUT3",
       "pins": [
         "U14.8",
-        "R49.1"
+        "R40.1"
       ],
       "voltage": null
     },
@@ -2793,7 +2408,7 @@
       "name": "PGAR_OUT4",
       "pins": [
         "U14.21",
-        "R50.1"
+        "R41.1"
       ],
       "voltage": null
     },
@@ -2802,7 +2417,7 @@
       "name": "PGA_SDO_NC",
       "pins": [
         "U14.16",
-        "TP7.1"
+        "TP6.1"
       ],
       "voltage": null
     },
@@ -2810,13 +2425,13 @@
       "kind": "signal",
       "name": "SUMR_INV",
       "pins": [
-        "R47.2",
-        "R48.2",
-        "R49.2",
-        "R50.2",
-        "R60.2",
-        "C75.2",
-        "R61.2",
+        "R38.2",
+        "R39.2",
+        "R40.2",
+        "R41.2",
+        "R51.2",
+        "C65.2",
+        "R52.2",
         "U18.6"
       ],
       "voltage": null
@@ -2825,10 +2440,10 @@
       "kind": "signal",
       "name": "SUML",
       "pins": [
-        "R53.1",
-        "C70.1",
-        "R56.1",
-        "C73.1",
+        "R44.1",
+        "C60.1",
+        "R47.1",
+        "C63.1",
         "U18.1"
       ],
       "voltage": null
@@ -2837,8 +2452,8 @@
       "kind": "signal",
       "name": "BT_L",
       "pins": [
-        "C71.1",
-        "R55.1",
+        "C61.1",
+        "R46.1",
         "J7.T"
       ],
       "voltage": null
@@ -2847,8 +2462,8 @@
       "kind": "signal",
       "name": "BT_L_AC",
       "pins": [
-        "C71.2",
-        "R54.1"
+        "C61.2",
+        "R45.1"
       ],
       "voltage": null
     },
@@ -2856,9 +2471,9 @@
       "kind": "signal",
       "name": "SUML_DIV",
       "pins": [
-        "R56.2",
-        "R57.1",
-        "C72.1"
+        "R47.2",
+        "R48.1",
+        "C62.1"
       ],
       "voltage": null
     },
@@ -2866,7 +2481,7 @@
       "kind": "signal",
       "name": "LINEIN_L",
       "pins": [
-        "C72.2",
+        "C62.2",
         "U9.14"
       ],
       "voltage": null
@@ -2875,8 +2490,8 @@
       "kind": "signal",
       "name": "MTR_SUML_AC",
       "pins": [
-        "C73.2",
-        "R58.1"
+        "C63.2",
+        "R49.1"
       ],
       "voltage": null
     },
@@ -2884,10 +2499,10 @@
       "kind": "signal",
       "name": "SUMR",
       "pins": [
-        "R60.1",
-        "C75.1",
-        "R63.1",
-        "C78.1",
+        "R51.1",
+        "C65.1",
+        "R54.1",
+        "C68.1",
         "U18.7"
       ],
       "voltage": null
@@ -2896,8 +2511,8 @@
       "kind": "signal",
       "name": "BT_R",
       "pins": [
-        "C76.1",
-        "R62.1",
+        "C66.1",
+        "R53.1",
         "J7.R"
       ],
       "voltage": null
@@ -2906,8 +2521,8 @@
       "kind": "signal",
       "name": "BT_R_AC",
       "pins": [
-        "C76.2",
-        "R61.1"
+        "C66.2",
+        "R52.1"
       ],
       "voltage": null
     },
@@ -2915,9 +2530,9 @@
       "kind": "signal",
       "name": "SUMR_DIV",
       "pins": [
-        "R63.2",
-        "R64.1",
-        "C77.1"
+        "R54.2",
+        "R55.1",
+        "C67.1"
       ],
       "voltage": null
     },
@@ -2925,7 +2540,7 @@
       "kind": "signal",
       "name": "LINEIN_R",
       "pins": [
-        "C77.2",
+        "C67.2",
         "U9.13"
       ],
       "voltage": null
@@ -2934,8 +2549,8 @@
       "kind": "signal",
       "name": "MTR_SUMR_AC",
       "pins": [
-        "C78.2",
-        "R65.1"
+        "C68.2",
+        "R56.1"
       ],
       "voltage": null
     },
@@ -2944,8 +2559,8 @@
       "name": "SGTL_VDDD",
       "pins": [
         "U9.30",
-        "C85.1",
-        "C86.1"
+        "C75.1",
+        "C76.1"
       ],
       "voltage": null
     },
@@ -2954,8 +2569,8 @@
       "name": "SGTL_VAG",
       "pins": [
         "U9.10",
-        "C87.1",
-        "C88.1"
+        "C77.1",
+        "C78.1"
       ],
       "voltage": null
     },
@@ -2964,7 +2579,7 @@
       "name": "SGTL_CPFILT",
       "pins": [
         "U9.18",
-        "C89.1"
+        "C79.1"
       ],
       "voltage": null
     },
@@ -2973,7 +2588,7 @@
       "name": "LINEOUT_L",
       "pins": [
         "U9.12",
-        "C91.1"
+        "C81.1"
       ],
       "voltage": null
     },
@@ -2982,7 +2597,7 @@
       "name": "LINEOUT_R",
       "pins": [
         "U9.11",
-        "TP8.1"
+        "TP7.1"
       ],
       "voltage": null
     },
@@ -2991,7 +2606,7 @@
       "name": "MCLK",
       "pins": [
         "U9.21",
-        "R67.2"
+        "R58.2"
       ],
       "voltage": null
     },
@@ -3027,7 +2642,7 @@
       "name": "MCLK_OSC",
       "pins": [
         "X1.3",
-        "R67.1"
+        "R58.1"
       ],
       "voltage": null
     },
@@ -3035,9 +2650,9 @@
       "kind": "signal",
       "name": "LINEOUT_AC",
       "pins": [
-        "C91.2",
-        "R68.1",
-        "R69.1"
+        "C81.2",
+        "R59.1",
+        "R60.1"
       ],
       "voltage": null
     },
@@ -3045,7 +2660,7 @@
       "kind": "signal",
       "name": "LINE_HOT",
       "pins": [
-        "R68.2",
+        "R59.2",
         "J10.1"
       ],
       "voltage": null
@@ -3054,7 +2669,7 @@
       "kind": "signal",
       "name": "LINE_COLD",
       "pins": [
-        "R70.1",
+        "R61.1",
         "J10.2"
       ],
       "voltage": null
@@ -3063,8 +2678,8 @@
       "kind": "signal",
       "name": "LINE_COLD_AC",
       "pins": [
-        "R70.2",
-        "C92.1"
+        "R61.2",
+        "C82.1"
       ],
       "voltage": null
     },
@@ -3073,7 +2688,7 @@
       "name": "BST_AP",
       "pins": [
         "U10.1",
-        "C106.1"
+        "C96.1"
       ],
       "voltage": null
     },
@@ -3082,7 +2697,7 @@
       "name": "OUT_AP",
       "pins": [
         "U10.2",
-        "C106.2",
+        "C96.2",
         "L2.1"
       ],
       "voltage": null
@@ -3092,7 +2707,7 @@
       "name": "AMP_VRDIG",
       "pins": [
         "U10.7",
-        "C103.1"
+        "C93.1"
       ],
       "voltage": null
     },
@@ -3101,7 +2716,7 @@
       "name": "AMP_ADR",
       "pins": [
         "U10.8",
-        "R71.1"
+        "R62.1"
       ],
       "voltage": null
     },
@@ -3110,7 +2725,7 @@
       "name": "AMP_GVDD",
       "pins": [
         "U10.18",
-        "C104.1"
+        "C94.1"
       ],
       "voltage": null
     },
@@ -3119,7 +2734,7 @@
       "name": "AMP_AVDD",
       "pins": [
         "U10.19",
-        "C105.1"
+        "C95.1"
       ],
       "voltage": null
     },
@@ -3128,8 +2743,8 @@
       "name": "OUT_BP",
       "pins": [
         "U10.23",
-        "C108.2",
-        "L4.1"
+        "C98.2",
+        "L5.1"
       ],
       "voltage": null
     },
@@ -3138,7 +2753,7 @@
       "name": "BST_BP",
       "pins": [
         "U10.24",
-        "C108.1"
+        "C98.1"
       ],
       "voltage": null
     },
@@ -3147,8 +2762,8 @@
       "name": "OUT_BN",
       "pins": [
         "U10.27",
-        "C109.2",
-        "L5.1"
+        "C99.2",
+        "L4.1"
       ],
       "voltage": null
     },
@@ -3157,7 +2772,7 @@
       "name": "BST_BN",
       "pins": [
         "U10.28",
-        "C109.1"
+        "C99.1"
       ],
       "voltage": null
     },
@@ -3166,7 +2781,7 @@
       "name": "BST_AN",
       "pins": [
         "U10.29",
-        "C107.1"
+        "C97.1"
       ],
       "voltage": null
     },
@@ -3175,7 +2790,7 @@
       "name": "OUT_AN",
       "pins": [
         "U10.30",
-        "C107.2",
+        "C97.2",
         "L3.1"
       ],
       "voltage": null
@@ -3185,7 +2800,7 @@
       "name": "SPK_AP",
       "pins": [
         "L2.2",
-        "C110.1",
+        "C100.1",
         "J5.4"
       ],
       "voltage": null
@@ -3195,18 +2810,8 @@
       "name": "SPK_AN",
       "pins": [
         "L3.2",
-        "C111.1",
+        "C101.1",
         "J5.3"
-      ],
-      "voltage": null
-    },
-    {
-      "kind": "signal",
-      "name": "SPK_BP",
-      "pins": [
-        "L4.2",
-        "C112.1",
-        "J5.1"
       ],
       "voltage": null
     },
@@ -3214,9 +2819,28 @@
       "kind": "signal",
       "name": "SPK_BN",
       "pins": [
-        "L5.2",
-        "C113.1",
+        "L4.2",
+        "C102.1",
         "J5.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "SPK_BP",
+      "pins": [
+        "L5.2",
+        "C103.1",
+        "J5.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "BT_MOD",
+      "pins": [
+        "J9.2",
+        "R65.1"
       ],
       "voltage": null
     }
@@ -3608,26 +3232,6 @@
       "value": "+5V"
     },
     {
-      "cost": 0.25,
-      "draw_w": 0.0,
-      "footprint": "Fuse:Fuse_1812_4532Metric",
-      "kind": "Polyfuse",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "VBUS"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "VBUS_F"
-        }
-      ],
-      "ref": "F2",
-      "value": "500mA"
-    },
-    {
       "cost": 0.05,
       "draw_w": 0.0,
       "footprint": "Diode_SMD:D_SOD-123",
@@ -3636,12 +3240,12 @@
         {
           "kind": "passive",
           "name": "1",
-          "net": "+5V"
+          "net": "PICO_VSYS"
         },
         {
           "kind": "passive",
           "name": "2",
-          "net": "VBUS_F"
+          "net": "+5V"
         }
       ],
       "ref": "D2",
@@ -4083,155 +3687,25 @@
       "value": "-5VA"
     },
     {
-      "cost": 0.8,
-      "draw_w": 0.15,
-      "footprint": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
-      "kind": "RP2040",
+      "cost": 0.9,
+      "draw_w": 0.0,
+      "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      "kind": "Conn_01x20",
       "pins": [
         {
-          "kind": "power_in",
+          "kind": "passive",
           "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "10",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "22",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "33",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "42",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "49",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "23",
-          "net": "+1V1"
-        },
-        {
-          "kind": "passive",
-          "name": "50",
-          "net": "+1V1"
-        },
-        {
-          "kind": "power_in",
-          "name": "44",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "45",
-          "net": "+1V1"
-        },
-        {
-          "kind": "passive",
-          "name": "48",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "43",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "57",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "19",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "20",
-          "net": "XIN"
-        },
-        {
-          "kind": "passive",
-          "name": "21",
-          "net": "XOUT_R"
-        },
-        {
-          "kind": "passive",
-          "name": "24",
-          "net": "SWCLK"
-        },
-        {
-          "kind": "passive",
-          "name": "25",
-          "net": "SWDIO"
-        },
-        {
-          "kind": "passive",
-          "name": "26",
-          "net": "RUN"
-        },
-        {
-          "kind": "passive",
-          "name": "46",
-          "net": "USB_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "47",
-          "net": "USB_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "51",
-          "net": "QSPI_SD3"
-        },
-        {
-          "kind": "passive",
-          "name": "52",
-          "net": "QSPI_SCLK"
-        },
-        {
-          "kind": "passive",
-          "name": "53",
-          "net": "QSPI_SD0"
-        },
-        {
-          "kind": "passive",
-          "name": "54",
-          "net": "QSPI_SD2"
-        },
-        {
-          "kind": "passive",
-          "name": "55",
-          "net": "QSPI_SD1"
-        },
-        {
-          "kind": "passive",
-          "name": "56",
-          "net": "QSPI_SS"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
           "net": "BT_UART_TX"
         },
         {
           "kind": "passive",
-          "name": "3",
+          "name": "2",
           "net": "BT_UART_RX"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "GND"
         },
         {
           "kind": "passive",
@@ -4256,11 +3730,16 @@
         {
           "kind": "passive",
           "name": "8",
-          "net": "ENC1_A"
+          "net": "GND"
         },
         {
           "kind": "passive",
           "name": "9",
+          "net": "ENC1_A"
+        },
+        {
+          "kind": "passive",
+          "name": "10",
           "net": "ENC1_B"
         },
         {
@@ -4276,132 +3755,167 @@
         {
           "kind": "passive",
           "name": "13",
-          "net": "SPI_SCK"
+          "net": "GND"
         },
         {
           "kind": "passive",
           "name": "14",
-          "net": "SPI_MOSI"
+          "net": "SPI_SCK"
         },
         {
           "kind": "passive",
           "name": "15",
-          "net": "SPI_MISO"
+          "net": "SPI_MOSI"
         },
         {
           "kind": "passive",
           "name": "16",
-          "net": "LCD_CS"
+          "net": "SPI_MISO"
         },
         {
           "kind": "passive",
           "name": "17",
-          "net": "LCD_RST"
+          "net": "LCD_CS"
         },
         {
           "kind": "passive",
           "name": "18",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "19",
+          "net": "LCD_RST"
+        },
+        {
+          "kind": "passive",
+          "name": "20",
           "net": "PGA_CS"
-        },
-        {
-          "kind": "passive",
-          "name": "27",
-          "net": "ENC2_B"
-        },
-        {
-          "kind": "passive",
-          "name": "28",
-          "net": "ENC2_SW"
-        },
-        {
-          "kind": "passive",
-          "name": "29",
-          "net": "KEY_MENU"
-        },
-        {
-          "kind": "passive",
-          "name": "30",
-          "net": "KEY_BACK"
-        },
-        {
-          "kind": "passive",
-          "name": "31",
-          "net": "AMP_FAULT"
-        },
-        {
-          "kind": "passive",
-          "name": "32",
-          "net": "KEY_HOME"
-        },
-        {
-          "kind": "passive",
-          "name": "34",
-          "net": "AMP_PDN"
-        },
-        {
-          "kind": "passive",
-          "name": "35",
-          "net": "KEY_POWER"
-        },
-        {
-          "kind": "passive",
-          "name": "36",
-          "net": "ADC_CS"
-        },
-        {
-          "kind": "passive",
-          "name": "37",
-          "net": "LED_STATUS"
-        },
-        {
-          "kind": "passive",
-          "name": "38",
-          "net": "BT_MOD"
-        },
-        {
-          "kind": "passive",
-          "name": "39",
-          "net": "BT_MUTE"
-        },
-        {
-          "kind": "passive",
-          "name": "40",
-          "net": "LCD_INT"
-        },
-        {
-          "kind": "passive",
-          "name": "41",
-          "net": "GP29_SPARE"
         }
       ],
-      "ref": "U5",
-      "value": "RP2040"
+      "ref": "J12",
+      "value": "PICO L"
     },
     {
-      "cost": 0.0,
+      "cost": 0.9,
       "draw_w": 0.0,
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
-      "kind": "TestPoint",
+      "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      "kind": "Conn_01x20",
       "pins": [
         {
           "kind": "passive",
           "name": "1",
-          "net": "GP29_SPARE"
+          "net": "PICO_VBUS"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PICO_VSYS"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "5",
+          "net": "PICO_3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "6",
+          "net": "PICO_VREF"
+        },
+        {
+          "kind": "passive",
+          "name": "7",
+          "net": "ADC_CS"
+        },
+        {
+          "kind": "passive",
+          "name": "8",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "9",
+          "net": "BT_MUTE"
+        },
+        {
+          "kind": "passive",
+          "name": "10",
+          "net": "KEY_POWER"
+        },
+        {
+          "kind": "passive",
+          "name": "11",
+          "net": "RUN"
+        },
+        {
+          "kind": "passive",
+          "name": "12",
+          "net": "AMP_PDN"
+        },
+        {
+          "kind": "passive",
+          "name": "13",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "14",
+          "net": "KEY_HOME"
+        },
+        {
+          "kind": "passive",
+          "name": "15",
+          "net": "AMP_FAULT"
+        },
+        {
+          "kind": "passive",
+          "name": "16",
+          "net": "KEY_BACK"
+        },
+        {
+          "kind": "passive",
+          "name": "17",
+          "net": "KEY_MENU"
+        },
+        {
+          "kind": "passive",
+          "name": "18",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "19",
+          "net": "ENC2_SW"
+        },
+        {
+          "kind": "passive",
+          "name": "20",
+          "net": "ENC2_B"
+        },
+        {
+          "kind": "nc",
+          "name": "4",
+          "net": null
         }
       ],
-      "ref": "TP6",
-      "value": "GP29_SPARE"
+      "ref": "J13",
+      "value": "PICO R"
     },
     {
-      "cost": 0.01,
+      "cost": 0.04,
       "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "kind": "C",
       "pins": [
         {
           "kind": "passive",
           "name": "1",
-          "net": "+3V3"
+          "net": "PICO_VSYS"
         },
         {
           "kind": "passive",
@@ -4410,7 +3924,7 @@
         }
       ],
       "ref": "C21",
-      "value": "100nF"
+      "value": "10uF"
     },
     {
       "cost": 0.01,
@@ -4421,7 +3935,7 @@
         {
           "kind": "passive",
           "name": "1",
-          "net": "+3V3"
+          "net": "PICO_VREF"
         },
         {
           "kind": "passive",
@@ -4435,13 +3949,33 @@
     {
       "cost": 0.01,
       "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "PICO_3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PICO_VREF"
+        }
+      ],
+      "ref": "R5",
+      "value": "0"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "kind": "C",
       "pins": [
         {
           "kind": "passive",
           "name": "1",
-          "net": "+3V3"
+          "net": "PICO_VBUS"
         },
         {
           "kind": "passive",
@@ -4451,366 +3985,6 @@
       ],
       "ref": "C23",
       "value": "100nF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C24",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C25",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C26",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.02,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C27",
-      "value": "1uF"
-    },
-    {
-      "cost": 0.02,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+1V1"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C28",
-      "value": "1uF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+1V1"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C29",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+1V1"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C30",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.35,
-      "draw_w": 0.0,
-      "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-      "kind": "Crystal_GND24",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "XIN"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "3",
-          "net": "XOUT"
-        },
-        {
-          "kind": "passive",
-          "name": "4",
-          "net": "GND"
-        }
-      ],
-      "ref": "Y1",
-      "value": "12MHz"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "XOUT_R"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "XOUT"
-        }
-      ],
-      "ref": "R5",
-      "value": "1k"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "XIN"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C31",
-      "value": "15pF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "XOUT"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C32",
-      "value": "15pF"
-    },
-    {
-      "cost": 1.1,
-      "draw_w": 0.05,
-      "footprint": "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm",
-      "kind": "W25Q128JVS",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "QSPI_SS"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "QSPI_SD1"
-        },
-        {
-          "kind": "passive",
-          "name": "3",
-          "net": "QSPI_SD2"
-        },
-        {
-          "kind": "passive",
-          "name": "4",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "5",
-          "net": "QSPI_SD0"
-        },
-        {
-          "kind": "passive",
-          "name": "6",
-          "net": "QSPI_SCLK"
-        },
-        {
-          "kind": "passive",
-          "name": "7",
-          "net": "QSPI_SD3"
-        },
-        {
-          "kind": "power_in",
-          "name": "8",
-          "net": "+3V3"
-        }
-      ],
-      "ref": "U6",
-      "value": "W25Q128JV"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C33",
-      "value": "100nF"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "QSPI_SS"
-        }
-      ],
-      "ref": "R6",
-      "value": "10k"
-    },
-    {
-      "cost": 0.2,
-      "draw_w": 0.0,
-      "footprint": "Button_Switch_SMD:SW_SPST_PTS810",
-      "kind": "SW_Push",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "BOOT_R"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "SW1",
-      "value": "BOOTSEL"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "QSPI_SS"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "BOOT_R"
-        }
-      ],
-      "ref": "R7",
-      "value": "1k"
     },
     {
       "cost": 0.2,
@@ -4835,26 +4009,6 @@
     {
       "cost": 0.01,
       "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "RUN"
-        }
-      ],
-      "ref": "R8",
-      "value": "10k"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "kind": "C",
       "pins": [
@@ -4869,278 +4023,8 @@
           "net": "GND"
         }
       ],
-      "ref": "C34",
+      "ref": "C24",
       "value": "100nF"
-    },
-    {
-      "cost": 0.1,
-      "draw_w": 0.0,
-      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-      "kind": "Conn_01x03",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "SWCLK"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "3",
-          "net": "SWDIO"
-        }
-      ],
-      "ref": "J11",
-      "value": "SWD"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "LED_STATUS"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "LED_STATUS_A"
-        }
-      ],
-      "ref": "R9",
-      "value": "1k"
-    },
-    {
-      "cost": 0.05,
-      "draw_w": 0.0,
-      "footprint": "LED_SMD:LED_0603_1608Metric",
-      "kind": "LED",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "LED_STATUS_A"
-        }
-      ],
-      "ref": "D3",
-      "value": "green"
-    },
-    {
-      "cost": 0.7,
-      "draw_w": 0.0,
-      "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-      "kind": "USB_C_Receptacle_USB2.0_14P",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "A1",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "A12",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "B1",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "B12",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "A4",
-          "net": "VBUS"
-        },
-        {
-          "kind": "passive",
-          "name": "A9",
-          "net": "VBUS"
-        },
-        {
-          "kind": "passive",
-          "name": "B4",
-          "net": "VBUS"
-        },
-        {
-          "kind": "passive",
-          "name": "B9",
-          "net": "VBUS"
-        },
-        {
-          "kind": "passive",
-          "name": "A5",
-          "net": "USB_CC1"
-        },
-        {
-          "kind": "passive",
-          "name": "B5",
-          "net": "USB_CC2"
-        },
-        {
-          "kind": "passive",
-          "name": "A6",
-          "net": "USB_CONN_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "B6",
-          "net": "USB_CONN_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "A7",
-          "net": "USB_CONN_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "B7",
-          "net": "USB_CONN_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "S1",
-          "net": "GND"
-        }
-      ],
-      "ref": "J2",
-      "value": "USB-C"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "USB_CC1"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "R10",
-      "value": "5.1k"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "USB_CC2"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "R11",
-      "value": "5.1k"
-    },
-    {
-      "cost": 0.25,
-      "draw_w": 0.0,
-      "footprint": "Package_TO_SOT_SMD:SOT-666",
-      "kind": "USBLC6-2P6",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "USB_CONN_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "6",
-          "net": "USB_CONN_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "3",
-          "net": "USB_CONN_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "4",
-          "net": "USB_CONN_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        },
-        {
-          "kind": "passive",
-          "name": "5",
-          "net": "VBUS"
-        }
-      ],
-      "ref": "U7",
-      "value": "USBLC6-2P6"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "USB_CONN_DP"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "USB_DP"
-        }
-      ],
-      "ref": "R12",
-      "value": "27"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "USB_CONN_DM"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "USB_DM"
-        }
-      ],
-      "ref": "R13",
-      "value": "27"
     },
     {
       "cost": 0.01,
@@ -5159,7 +4043,7 @@
           "net": "I2C_SDA"
         }
       ],
-      "ref": "R14",
+      "ref": "R6",
       "value": "2.2k"
     },
     {
@@ -5179,7 +4063,7 @@
           "net": "I2C_SCL"
         }
       ],
-      "ref": "R15",
+      "ref": "R7",
       "value": "2.2k"
     },
     {
@@ -5224,9 +4108,9 @@
           "net": "LCD_RST"
         },
         {
-          "kind": "passive",
+          "kind": "nc",
           "name": "8",
-          "net": "LCD_INT"
+          "net": null
         }
       ],
       "ref": "J3",
@@ -5249,7 +4133,7 @@
           "net": "LCD_SCK"
         }
       ],
-      "ref": "R16",
+      "ref": "R8",
       "value": "33"
     },
     {
@@ -5269,7 +4153,7 @@
           "net": "LCD_MOSI"
         }
       ],
-      "ref": "R17",
+      "ref": "R9",
       "value": "33"
     },
     {
@@ -5324,7 +4208,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C35",
+      "ref": "C25",
       "value": "100nF"
     },
     {
@@ -5344,27 +4228,7 @@
           "net": "LCD_CS"
         }
       ],
-      "ref": "R18",
-      "value": "10k"
-    },
-    {
-      "cost": 0.01,
-      "draw_w": 0.0,
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "kind": "R",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "+3V3"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "LCD_INT"
-        }
-      ],
-      "ref": "R19",
+      "ref": "R10",
       "value": "10k"
     },
     {
@@ -5564,7 +4428,7 @@
           "net": "ADC_CS"
         }
       ],
-      "ref": "R20",
+      "ref": "R11",
       "value": "10k"
     },
     {
@@ -5584,7 +4448,7 @@
           "net": "+3V3_ADC"
         }
       ],
-      "ref": "R21",
+      "ref": "R12",
       "value": "10"
     },
     {
@@ -5604,7 +4468,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C36",
+      "ref": "C26",
       "value": "10uF"
     },
     {
@@ -5624,7 +4488,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C37",
+      "ref": "C27",
       "value": "100nF"
     },
     {
@@ -5644,7 +4508,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R22",
+      "ref": "R13",
       "value": "10k"
     },
     {
@@ -5664,7 +4528,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R23",
+      "ref": "R14",
       "value": "10k"
     },
     {
@@ -5684,7 +4548,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C38",
+      "ref": "C28",
       "value": "1uF"
     },
     {
@@ -5704,7 +4568,7 @@
           "net": "SNS_PVDD"
         }
       ],
-      "ref": "R24",
+      "ref": "R15",
       "value": "100k"
     },
     {
@@ -5724,7 +4588,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R25",
+      "ref": "R16",
       "value": "10k"
     },
     {
@@ -5744,7 +4608,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C39",
+      "ref": "C29",
       "value": "100nF"
     },
     {
@@ -5764,7 +4628,7 @@
           "net": "SNS_TEMP"
         }
       ],
-      "ref": "R26",
+      "ref": "R17",
       "value": "10k"
     },
     {
@@ -5804,7 +4668,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C40",
+      "ref": "C30",
       "value": "100nF"
     },
     {
@@ -5874,7 +4738,7 @@
           "net": "IN1_F"
         }
       ],
-      "ref": "R27",
+      "ref": "R18",
       "value": "1k"
     },
     {
@@ -5894,7 +4758,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C41",
+      "ref": "C31",
       "value": "100pF"
     },
     {
@@ -5914,7 +4778,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R28",
+      "ref": "R19",
       "value": "1M"
     },
     {
@@ -5934,7 +4798,7 @@
           "net": "MTR1_AC"
         }
       ],
-      "ref": "C42",
+      "ref": "C32",
       "value": "1uF"
     },
     {
@@ -5954,7 +4818,7 @@
           "net": "MTR_IN1"
         }
       ],
-      "ref": "R29",
+      "ref": "R20",
       "value": "22k"
     },
     {
@@ -5974,7 +4838,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R30",
+      "ref": "R21",
       "value": "10k"
     },
     {
@@ -5994,7 +4858,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C43",
+      "ref": "C33",
       "value": "1nF"
     },
     {
@@ -6014,7 +4878,7 @@
           "net": "IN2_F"
         }
       ],
-      "ref": "R31",
+      "ref": "R22",
       "value": "1k"
     },
     {
@@ -6034,7 +4898,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C44",
+      "ref": "C34",
       "value": "100pF"
     },
     {
@@ -6054,7 +4918,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R32",
+      "ref": "R23",
       "value": "1M"
     },
     {
@@ -6074,7 +4938,7 @@
           "net": "MTR2_AC"
         }
       ],
-      "ref": "C45",
+      "ref": "C35",
       "value": "1uF"
     },
     {
@@ -6094,7 +4958,7 @@
           "net": "MTR_IN2"
         }
       ],
-      "ref": "R33",
+      "ref": "R24",
       "value": "22k"
     },
     {
@@ -6114,7 +4978,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R34",
+      "ref": "R25",
       "value": "10k"
     },
     {
@@ -6134,7 +4998,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C46",
+      "ref": "C36",
       "value": "1nF"
     },
     {
@@ -6154,7 +5018,7 @@
           "net": "IN3_F"
         }
       ],
-      "ref": "R35",
+      "ref": "R26",
       "value": "1k"
     },
     {
@@ -6174,7 +5038,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C47",
+      "ref": "C37",
       "value": "100pF"
     },
     {
@@ -6194,7 +5058,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R36",
+      "ref": "R27",
       "value": "1M"
     },
     {
@@ -6214,7 +5078,7 @@
           "net": "MTR3_AC"
         }
       ],
-      "ref": "C48",
+      "ref": "C38",
       "value": "1uF"
     },
     {
@@ -6234,7 +5098,7 @@
           "net": "MTR_IN3"
         }
       ],
-      "ref": "R37",
+      "ref": "R28",
       "value": "22k"
     },
     {
@@ -6254,7 +5118,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R38",
+      "ref": "R29",
       "value": "10k"
     },
     {
@@ -6274,7 +5138,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C49",
+      "ref": "C39",
       "value": "1nF"
     },
     {
@@ -6294,7 +5158,7 @@
           "net": "IN4_F"
         }
       ],
-      "ref": "R39",
+      "ref": "R30",
       "value": "1k"
     },
     {
@@ -6314,7 +5178,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C50",
+      "ref": "C40",
       "value": "100pF"
     },
     {
@@ -6334,7 +5198,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R40",
+      "ref": "R31",
       "value": "1M"
     },
     {
@@ -6354,7 +5218,7 @@
           "net": "MTR4_AC"
         }
       ],
-      "ref": "C51",
+      "ref": "C41",
       "value": "1uF"
     },
     {
@@ -6374,7 +5238,7 @@
           "net": "MTR_IN4"
         }
       ],
-      "ref": "R41",
+      "ref": "R32",
       "value": "22k"
     },
     {
@@ -6394,7 +5258,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R42",
+      "ref": "R33",
       "value": "10k"
     },
     {
@@ -6414,7 +5278,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C52",
+      "ref": "C42",
       "value": "1nF"
     },
     {
@@ -6484,7 +5348,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C53",
+      "ref": "C43",
       "value": "100nF"
     },
     {
@@ -6504,7 +5368,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C54",
+      "ref": "C44",
       "value": "100nF"
     },
     {
@@ -6574,7 +5438,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C55",
+      "ref": "C45",
       "value": "100nF"
     },
     {
@@ -6594,7 +5458,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C56",
+      "ref": "C46",
       "value": "100nF"
     },
     {
@@ -6764,7 +5628,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C57",
+      "ref": "C47",
       "value": "10uF"
     },
     {
@@ -6784,7 +5648,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C58",
+      "ref": "C48",
       "value": "100nF"
     },
     {
@@ -6804,7 +5668,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C59",
+      "ref": "C49",
       "value": "10uF"
     },
     {
@@ -6824,7 +5688,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C60",
+      "ref": "C50",
       "value": "100nF"
     },
     {
@@ -6844,7 +5708,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C61",
+      "ref": "C51",
       "value": "100nF"
     },
     {
@@ -6864,7 +5728,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R43",
+      "ref": "R34",
       "value": "10k"
     },
     {
@@ -6884,7 +5748,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R44",
+      "ref": "R35",
       "value": "10k"
     },
     {
@@ -6904,7 +5768,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R45",
+      "ref": "R36",
       "value": "10k"
     },
     {
@@ -6924,7 +5788,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R46",
+      "ref": "R37",
       "value": "10k"
     },
     {
@@ -7094,7 +5958,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C62",
+      "ref": "C52",
       "value": "10uF"
     },
     {
@@ -7114,7 +5978,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C63",
+      "ref": "C53",
       "value": "100nF"
     },
     {
@@ -7134,7 +5998,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C64",
+      "ref": "C54",
       "value": "10uF"
     },
     {
@@ -7154,7 +6018,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C65",
+      "ref": "C55",
       "value": "100nF"
     },
     {
@@ -7174,7 +6038,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C66",
+      "ref": "C56",
       "value": "100nF"
     },
     {
@@ -7194,7 +6058,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R47",
+      "ref": "R38",
       "value": "10k"
     },
     {
@@ -7214,7 +6078,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R48",
+      "ref": "R39",
       "value": "10k"
     },
     {
@@ -7234,7 +6098,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R49",
+      "ref": "R40",
       "value": "10k"
     },
     {
@@ -7254,7 +6118,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R50",
+      "ref": "R41",
       "value": "10k"
     },
     {
@@ -7274,7 +6138,7 @@
           "net": "PGA_MUTE"
         }
       ],
-      "ref": "R51",
+      "ref": "R42",
       "value": "10k"
     },
     {
@@ -7289,7 +6153,7 @@
           "net": "PGA_SDO_NC"
         }
       ],
-      "ref": "TP7",
+      "ref": "TP6",
       "value": "PGA_SDO_NC"
     },
     {
@@ -7344,7 +6208,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C67",
+      "ref": "C57",
       "value": "100nF"
     },
     {
@@ -7399,7 +6263,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C68",
+      "ref": "C58",
       "value": "100nF"
     },
     {
@@ -7454,7 +6318,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C69",
+      "ref": "C59",
       "value": "100nF"
     },
     {
@@ -7474,7 +6338,7 @@
           "net": "PGA_CS"
         }
       ],
-      "ref": "R52",
+      "ref": "R43",
       "value": "10k"
     },
     {
@@ -7494,7 +6358,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R53",
+      "ref": "R44",
       "value": "10k"
     },
     {
@@ -7514,7 +6378,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "C70",
+      "ref": "C60",
       "value": "100pF"
     },
     {
@@ -7534,7 +6398,7 @@
           "net": "BT_L_AC"
         }
       ],
-      "ref": "C71",
+      "ref": "C61",
       "value": "1uF"
     },
     {
@@ -7554,7 +6418,7 @@
           "net": "SUML_INV"
         }
       ],
-      "ref": "R54",
+      "ref": "R45",
       "value": "10k"
     },
     {
@@ -7574,7 +6438,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R55",
+      "ref": "R46",
       "value": "47k"
     },
     {
@@ -7594,7 +6458,7 @@
           "net": "SUML_DIV"
         }
       ],
-      "ref": "R56",
+      "ref": "R47",
       "value": "22k"
     },
     {
@@ -7614,7 +6478,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R57",
+      "ref": "R48",
       "value": "10k"
     },
     {
@@ -7634,7 +6498,7 @@
           "net": "LINEIN_L"
         }
       ],
-      "ref": "C72",
+      "ref": "C62",
       "value": "2.2uF"
     },
     {
@@ -7654,7 +6518,7 @@
           "net": "MTR_SUML_AC"
         }
       ],
-      "ref": "C73",
+      "ref": "C63",
       "value": "1uF"
     },
     {
@@ -7674,7 +6538,7 @@
           "net": "MTR_SUML"
         }
       ],
-      "ref": "R58",
+      "ref": "R49",
       "value": "22k"
     },
     {
@@ -7694,7 +6558,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R59",
+      "ref": "R50",
       "value": "10k"
     },
     {
@@ -7714,7 +6578,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C74",
+      "ref": "C64",
       "value": "1nF"
     },
     {
@@ -7734,7 +6598,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R60",
+      "ref": "R51",
       "value": "10k"
     },
     {
@@ -7754,7 +6618,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "C75",
+      "ref": "C65",
       "value": "100pF"
     },
     {
@@ -7774,7 +6638,7 @@
           "net": "BT_R_AC"
         }
       ],
-      "ref": "C76",
+      "ref": "C66",
       "value": "1uF"
     },
     {
@@ -7794,7 +6658,7 @@
           "net": "SUMR_INV"
         }
       ],
-      "ref": "R61",
+      "ref": "R52",
       "value": "10k"
     },
     {
@@ -7814,7 +6678,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R62",
+      "ref": "R53",
       "value": "47k"
     },
     {
@@ -7834,7 +6698,7 @@
           "net": "SUMR_DIV"
         }
       ],
-      "ref": "R63",
+      "ref": "R54",
       "value": "22k"
     },
     {
@@ -7854,7 +6718,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R64",
+      "ref": "R55",
       "value": "10k"
     },
     {
@@ -7874,7 +6738,7 @@
           "net": "LINEIN_R"
         }
       ],
-      "ref": "C77",
+      "ref": "C67",
       "value": "2.2uF"
     },
     {
@@ -7894,7 +6758,7 @@
           "net": "MTR_SUMR_AC"
         }
       ],
-      "ref": "C78",
+      "ref": "C68",
       "value": "1uF"
     },
     {
@@ -7914,7 +6778,7 @@
           "net": "MTR_SUMR"
         }
       ],
-      "ref": "R65",
+      "ref": "R56",
       "value": "22k"
     },
     {
@@ -7934,7 +6798,7 @@
           "net": "MTR_MID"
         }
       ],
-      "ref": "R66",
+      "ref": "R57",
       "value": "10k"
     },
     {
@@ -7954,7 +6818,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C79",
+      "ref": "C69",
       "value": "1nF"
     },
     {
@@ -8024,7 +6888,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C80",
+      "ref": "C70",
       "value": "100nF"
     },
     {
@@ -8044,7 +6908,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C81",
+      "ref": "C71",
       "value": "100nF"
     },
     {
@@ -8259,7 +7123,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C82",
+      "ref": "C72",
       "value": "10uF"
     },
     {
@@ -8279,7 +7143,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C83",
+      "ref": "C73",
       "value": "100nF"
     },
     {
@@ -8299,7 +7163,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C84",
+      "ref": "C74",
       "value": "100nF"
     },
     {
@@ -8319,7 +7183,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C85",
+      "ref": "C75",
       "value": "1uF"
     },
     {
@@ -8339,7 +7203,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C86",
+      "ref": "C76",
       "value": "100nF"
     },
     {
@@ -8359,7 +7223,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C87",
+      "ref": "C77",
       "value": "1uF"
     },
     {
@@ -8379,7 +7243,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C88",
+      "ref": "C78",
       "value": "100nF"
     },
     {
@@ -8399,7 +7263,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C89",
+      "ref": "C79",
       "value": "1uF"
     },
     {
@@ -8449,7 +7313,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C90",
+      "ref": "C80",
       "value": "100nF"
     },
     {
@@ -8469,7 +7333,7 @@
           "net": "MCLK"
         }
       ],
-      "ref": "R67",
+      "ref": "R58",
       "value": "33"
     },
     {
@@ -8489,7 +7353,7 @@
           "net": "LINEOUT_AC"
         }
       ],
-      "ref": "C91",
+      "ref": "C81",
       "value": "2.2uF"
     },
     {
@@ -8509,7 +7373,7 @@
           "net": "LINE_HOT"
         }
       ],
-      "ref": "R68",
+      "ref": "R59",
       "value": "100"
     },
     {
@@ -8529,7 +7393,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R69",
+      "ref": "R60",
       "value": "47k"
     },
     {
@@ -8549,7 +7413,7 @@
           "net": "LINE_COLD_AC"
         }
       ],
-      "ref": "R70",
+      "ref": "R61",
       "value": "100"
     },
     {
@@ -8569,7 +7433,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C92",
+      "ref": "C82",
       "value": "2.2uF"
     },
     {
@@ -8584,7 +7448,7 @@
           "net": "LINEOUT_R"
         }
       ],
-      "ref": "TP8",
+      "ref": "TP7",
       "value": "LINEOUT_R"
     },
     {
@@ -8804,7 +7668,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C93",
+      "ref": "C83",
       "value": "10uF"
     },
     {
@@ -8824,7 +7688,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C94",
+      "ref": "C84",
       "value": "10uF"
     },
     {
@@ -8844,7 +7708,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C95",
+      "ref": "C85",
       "value": "10uF"
     },
     {
@@ -8864,7 +7728,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C96",
+      "ref": "C86",
       "value": "10uF"
     },
     {
@@ -8884,7 +7748,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C97",
+      "ref": "C87",
       "value": "100nF"
     },
     {
@@ -8904,7 +7768,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C98",
+      "ref": "C88",
       "value": "100nF"
     },
     {
@@ -8924,7 +7788,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C99",
+      "ref": "C89",
       "value": "100nF"
     },
     {
@@ -8944,7 +7808,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C100",
+      "ref": "C90",
       "value": "100nF"
     },
     {
@@ -8964,7 +7828,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C101",
+      "ref": "C91",
       "value": "1uF"
     },
     {
@@ -8984,7 +7848,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C102",
+      "ref": "C92",
       "value": "100nF"
     },
     {
@@ -9004,7 +7868,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C103",
+      "ref": "C93",
       "value": "1uF"
     },
     {
@@ -9024,7 +7888,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C104",
+      "ref": "C94",
       "value": "1uF"
     },
     {
@@ -9044,7 +7908,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C105",
+      "ref": "C95",
       "value": "1uF"
     },
     {
@@ -9064,7 +7928,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R71",
+      "ref": "R62",
       "value": "0"
     },
     {
@@ -9084,7 +7948,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R72",
+      "ref": "R63",
       "value": "10k"
     },
     {
@@ -9104,7 +7968,7 @@
           "net": "AMP_FAULT"
         }
       ],
-      "ref": "R73",
+      "ref": "R64",
       "value": "10k"
     },
     {
@@ -9124,7 +7988,7 @@
           "net": "OUT_AP"
         }
       ],
-      "ref": "C106",
+      "ref": "C96",
       "value": "220nF"
     },
     {
@@ -9144,7 +8008,7 @@
           "net": "OUT_AN"
         }
       ],
-      "ref": "C107",
+      "ref": "C97",
       "value": "220nF"
     },
     {
@@ -9164,7 +8028,7 @@
           "net": "OUT_BP"
         }
       ],
-      "ref": "C108",
+      "ref": "C98",
       "value": "220nF"
     },
     {
@@ -9184,7 +8048,7 @@
           "net": "OUT_BN"
         }
       ],
-      "ref": "C109",
+      "ref": "C99",
       "value": "220nF"
     },
     {
@@ -9224,7 +8088,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C110",
+      "ref": "C100",
       "value": "680nF"
     },
     {
@@ -9264,47 +8128,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C111",
-      "value": "680nF"
-    },
-    {
-      "cost": 1.1,
-      "draw_w": 0.0,
-      "footprint": "Inductor_SMD:L_Bourns_SRP1245A",
-      "kind": "L",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "OUT_BP"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "SPK_BP"
-        }
-      ],
-      "ref": "L4",
-      "value": "10uH"
-    },
-    {
-      "cost": 0.2,
-      "draw_w": 0.0,
-      "footprint": "Capacitor_SMD:C_1206_3216Metric",
-      "kind": "C",
-      "pins": [
-        {
-          "kind": "passive",
-          "name": "1",
-          "net": "SPK_BP"
-        },
-        {
-          "kind": "passive",
-          "name": "2",
-          "net": "GND"
-        }
-      ],
-      "ref": "C112",
+      "ref": "C101",
       "value": "680nF"
     },
     {
@@ -9324,7 +8148,7 @@
           "net": "SPK_BN"
         }
       ],
-      "ref": "L5",
+      "ref": "L4",
       "value": "10uH"
     },
     {
@@ -9344,7 +8168,47 @@
           "net": "GND"
         }
       ],
-      "ref": "C113",
+      "ref": "C102",
+      "value": "680nF"
+    },
+    {
+      "cost": 1.1,
+      "draw_w": 0.0,
+      "footprint": "Inductor_SMD:L_Bourns_SRP1245A",
+      "kind": "L",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "OUT_BP"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "SPK_BP"
+        }
+      ],
+      "ref": "L5",
+      "value": "10uH"
+    },
+    {
+      "cost": 0.2,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "SPK_BP"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C103",
       "value": "680nF"
     },
     {
@@ -9494,7 +8358,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R74",
+      "ref": "R65",
       "value": "10k"
     },
     {
@@ -9514,7 +8378,7 @@
           "net": "GND"
         }
       ],
-      "ref": "R75",
+      "ref": "R66",
       "value": "10k"
     },
     {
@@ -9534,7 +8398,7 @@
           "net": "GND"
         }
       ],
-      "ref": "C114",
+      "ref": "C104",
       "value": "10uF"
     },
     {
@@ -9646,17 +8510,7 @@
     "C102": "Device:C",
     "C103": "Device:C",
     "C104": "Device:C",
-    "C105": "Device:C",
-    "C106": "Device:C",
-    "C107": "Device:C",
-    "C108": "Device:C",
-    "C109": "Device:C",
     "C11": "Device:C",
-    "C110": "Device:C",
-    "C111": "Device:C",
-    "C112": "Device:C",
-    "C113": "Device:C",
-    "C114": "Device:C",
     "C12": "Device:C",
     "C13": "Device:C",
     "C14": "Device:C",
@@ -9755,9 +8609,7 @@
     "C99": "Device:C",
     "D1": "Device:D",
     "D2": "Device:D_Schottky",
-    "D3": "Device:LED",
     "F1": "Device:Fuse",
-    "F2": "Device:Polyfuse",
     "FB1": "Device:FerriteBead_Small",
     "FB2": "Device:FerriteBead_Small",
     "FB3": "Device:FerriteBead_Small",
@@ -9768,8 +8620,8 @@
     "H5": "Mechanical:MountingHole_Pad",
     "J1": "Connector:Screw_Terminal_01x02",
     "J10": "Connector_Generic:Conn_01x03",
-    "J11": "Connector_Generic:Conn_01x03",
-    "J2": "Connector:USB_C_Receptacle_USB2.0_14P",
+    "J12": "Connector_Generic:Conn_01x20",
+    "J13": "Connector_Generic:Conn_01x20",
     "J3": "Connector_Generic:Conn_01x08",
     "J4": "Connector_Generic:Conn_02x08_Odd_Even",
     "J5": "Connector:Screw_Terminal_01x04",
@@ -9845,19 +8697,9 @@
     "R64": "Device:R",
     "R65": "Device:R",
     "R66": "Device:R",
-    "R67": "Device:R",
-    "R68": "Device:R",
-    "R69": "Device:R",
     "R7": "Device:R",
-    "R70": "Device:R",
-    "R71": "Device:R",
-    "R72": "Device:R",
-    "R73": "Device:R",
-    "R74": "Device:R",
-    "R75": "Device:R",
     "R8": "Device:R",
     "R9": "Device:R",
-    "SW1": "Switch:SW_Push",
     "SW2": "Switch:SW_Push",
     "TH1": "Device:Thermistor_NTC",
     "TP1": "Connector:TestPoint",
@@ -9867,7 +8709,6 @@
     "TP5": "Connector:TestPoint",
     "TP6": "Connector:TestPoint",
     "TP7": "Connector:TestPoint",
-    "TP8": "Connector:TestPoint",
     "U1": "Regulator_Switching:TPS54308",
     "U10": "Amplifier_Audio:TAS5825MRHB",
     "U11": "Amplifier_Operational:OPA1678",
@@ -9882,12 +8723,8 @@
     "U2": "Regulator_Linear:TLV75733PDBV",
     "U3": "Regulator_SwitchedCapacitor:TPS60403DBV",
     "U4": "Regulator_SwitchedCapacitor:TPS60403DBV",
-    "U5": "MCU_RaspberryPi:RP2040",
-    "U6": "Memory_Flash:W25Q128JVS",
-    "U7": "Power_Protection:USBLC6-2P6",
     "U8": "Analog_ADC:MCP3008",
     "U9": "Audio:SGTL5000XNAA3",
-    "X1": "Oscillator:ASE-xxxMHz",
-    "Y1": "Device:Crystal_GND24"
+    "X1": "Oscillator:ASE-xxxMHz"
   }
 }

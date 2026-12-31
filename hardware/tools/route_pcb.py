@@ -117,7 +117,11 @@ def main():
             # only inner-layer planes stay: a pour on an outer layer would look to Freerouting
             # like copper that blocks the whole layer
             inner = z.GetLayer() not in (pcbnew.F_Cu, pcbnew.B_Cu)
-            if not z.GetIsRuleArea() and not (inner and z.GetNetname() in L.get('plane_nets', [])):
+            if 'dsn_planes' in L:
+                plane = [z.GetNetname(), board.GetLayerName(z.GetLayer())] in L['dsn_planes']
+            else:
+                plane = inner and z.GetNetname() in L.get('plane_nets', [])
+            if not z.GetIsRuleArea() and not plane:
                 keep.append(z); board.Remove(z)
         if not pcbnew.ExportSpecctraDSN(board, dsn):
             raise SystemExit('DSN export failed')
@@ -136,6 +140,11 @@ def main():
                 print('  ' + line[-160:])
         if not os.path.exists(ses):
             raise SystemExit('Freerouting wrote no session file')
+        if '--replace' in sys.argv:
+            # incremental run: the board's tracks went to Freerouting as wiring and come back in the session
+            for t in list(board.GetTracks()):
+                if not t.IsLocked():      # locked high-current copper stays (tools/power_tracks.py)
+                    board.Delete(t)
         import_ses(board, ses)
         for z in keep:
             board.Add(z)

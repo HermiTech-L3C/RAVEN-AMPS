@@ -80,7 +80,7 @@ fn off_board() {
         part(c, 2, "Speaker out", "NL4MP", "Neutrik", "speakON 4-pole chassis connector, D-size", 5.20),
         part(c, 1, "Line out", "NC3MD-LX", "Neutrik", "3-pole male XLR chassis connector, D-size, balanced line out", 4.60),
         part(c, 4, "Instrument in", "112BX", "Switchcraft", "1/4 inch mono jack, 3/8 inch bushing, 9.7 mm panel hole", 3.10),
-        part(c, 1, "USB-C service port", "USB-C panel extension, 30 cm", "any", "Panel-mount USB-C female to USB-C male extension; reaches the RP2040's USB-C port for flashing (drill its ears to the cable)", 9.00),
+        part(c, 1, "USB-C service port", "USB-C panel extension to micro-USB, 30 cm", "any", "Panel-mount USB-C female to micro-USB male; plugs into the Pico H's own USB port for flashing and the Tulpa console", 9.00),
         part(p, 1, "24 V 160 W supply", "GST160A24-R7B", "Mean Well", "24 V 6.67 A desktop adapter; refit its DC lead with the NC4FXX plug", 41.00),
         part(p, 1, "Power plug", "NC4FXX", "Neutrik", "4-pole female XLR cable connector for the supply lead (pins 1+2 = +24 V, 3+4 = 0 V)", 6.20),
         part(p, 1, "Spare fuse", "0217008.HXP", "Littelfuse", "8 A fast 5 x 20 mm fuse, spare", 0.60),
@@ -129,7 +129,7 @@ fn main() {
     let lines = []
     for l in board_lines("main_board", "Main board (assembled PCB)") { lines.push(l) }
     for l in board_lines("front_board", "Front board (assembled PCB)") { lines.push(l) }
-    lines.push(part("Bare PCBs", 1, "Main board PCB", "RAVEN-AMPS-MAIN rev A", "any PCB maker", "220 x 170 mm, 4 layers, 1.6 mm, 1 oz, ENIG; files in hardware/fab/main_board", 0.0))
+    lines.push(part("Bare PCBs", 1, "Main board PCB", "RAVEN-AMPS-MAIN rev A", "any PCB maker", "220 x 170 mm, 6 layers, 1.6 mm, 1 oz, ENIG; files in hardware/fab/main_board", 0.0))
     lines.push(part("Bare PCBs", 1, "Front board PCB", "RAVEN-AMPS-FRONT rev A", "any PCB maker", "104 x 96 mm, 2 layers, 1.6 mm, 1 oz, ENIG; files in hardware/fab/front_board", 0.0))
     for l in off_board() { lines.push(l) }
 

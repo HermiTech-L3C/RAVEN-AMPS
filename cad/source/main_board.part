@@ -3,7 +3,7 @@ part "Main board" {
   material "FR4 PCB" (density: 1850 kg/m3)
   color "#1f4d3a"
   bought
-  designation "RAVEN AMPS main board rev A, 220 x 170 mm, 4 layers (hardware/kicad/main_board)"
+  designation "RAVEN AMPS main board rev A, 220 x 170 mm, 6 layers (hardware/kicad/main_board)"
 
   param board_t = 1.6 mm "Board thickness"
   param standoff_h = 10 mm "Standoff height"
@@ -27,11 +27,11 @@ part "Main board" {
   fuse = extrude(fuse_plan, 11 mm)
   sketch cap_plan on board.end { cap = circle(d: 10 mm, center: [142.8 mm, 57.9 mm]) }
   bulk_cap = extrude(cap_plan, 10.5 mm)
-  // Processor, codec, routing matrix and the other chips
-  sketch chip_plan on board.end { chips = rect(7 mm, 7 mm, center: [50 mm, -18 mm]) + rect(5 mm, 5 mm, center: [40 mm, 10 mm]) + rect(18 mm, 10.5 mm, center: [-3 mm, 47 mm]) + rect(18 mm, 10.5 mm, center: [13 mm, 47 mm]) + rect(5 mm, 5 mm, center: [100 mm, 48 mm]) }
+  // Codec, routing matrix and the other chips
+  sketch chip_plan on board.end { chips = rect(5 mm, 5 mm, center: [40 mm, 10 mm]) + rect(18 mm, 10.5 mm, center: [-3 mm, 47 mm]) + rect(18 mm, 10.5 mm, center: [13 mm, 47 mm]) + rect(5 mm, 5 mm, center: [100 mm, 48 mm]) }
   chips = extrude(chip_plan, 1.2 mm)
-  // Harness headers: inputs, line out, display, front board ribbon, USB-C
-  sketch header_plan on board.end { hdr = rect(23.4 mm, 5.8 mm, center: [4.7 mm, 94 mm]) + rect(8.4 mm, 5.8 mm, center: [30.5 mm, 94 mm]) + rect(2.5 mm, 20.3 mm, center: [-22 mm, -55.5 mm]) + rect(25 mm, 9 mm, center: [135 mm, -61 mm]) + rect(7.4 mm, 9 mm, center: [-55 mm, 38 mm]) }
+  // Harness headers: inputs, line out, display, front board ribbon
+  sketch header_plan on board.end { hdr = rect(23.4 mm, 5.8 mm, center: [4.7 mm, 94 mm]) + rect(8.4 mm, 5.8 mm, center: [30.5 mm, 94 mm]) + rect(2.5 mm, 20.3 mm, center: [-22 mm, -55.5 mm]) + rect(25 mm, 9 mm, center: [135 mm, -61 mm]) }
   headers = extrude(header_plan, 9 mm)
   // mikroBUS sockets and the BT Audio 3 Click (BM83) on them, its end toward the rear window
   sketch socket_plan on board.end { sockets = repeat(rect(2.5 mm, 20.3 mm), at: [[-52 mm, 69.1 mm], [-29.14 mm, 69.1 mm]]) }
@@ -40,6 +40,16 @@ part "Main board" {
   click = extrude(click_plan, 1.6 mm)
   sketch jack_plan on board.end { jack = rect(12.5 mm, 14.5 mm, center: [-14 mm, 86 mm]) }
   bt_jack = extrude(jack_plan, 5 mm)
+
+  // Raspberry Pi Pico H (RP2040, runs the Tulpa firmware) plugged into two 1x20 sockets, USB end toward the rear
+  sketch pico_socket_plan on board.end { rows = repeat(rect(2.5 mm, 50.8 mm), at: [[40 mm, -20.13 mm], [57.78 mm, -20.13 mm]]) }
+  pico_sockets = extrude(pico_socket_plan, 8.5 mm)
+  sketch pico_header_plan on xy(21.5 mm) { rows = repeat(rect(2.5 mm, 50.8 mm), at: [[40 mm, -20.13 mm], [57.78 mm, -20.13 mm]]) }
+  pico_headers = extrude(pico_header_plan, 2.7 mm)
+  sketch pico_plan on xy(24.1 mm) { pico = rect(21 mm, 51 mm, center: [48.89 mm, -20.13 mm], corner: 1 mm) }
+  pico = extrude(pico_plan, 1 mm)
+  sketch pico_usb_plan on xy(25 mm) { usb = rect(8 mm, 5.5 mm, center: [48.89 mm, 3.5 mm]) }
+  pico_usb = extrude(pico_usb_plan, 2.9 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

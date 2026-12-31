@@ -1,4 +1,4 @@
-# RAVEN AMPS firmware: the Tulpa program (app.rav and its modules) on the main board's RP2040.
+# RAVEN AMPS firmware: the Tulpa program (app.rav and its modules) on the main board's Pico H (RP2040).
 #   export PICO_SDK_PATH=/path/to/pico-sdk        (Pico SDK 2.x)
 #   cmake -B build && cmake --build build         ->  build/raven.uf2
 # Needs `tulpa` (Tulpa 3.8 or later) and the Arm GNU toolchain on PATH.
@@ -6,6 +6,7 @@ cmake_minimum_required(VERSION 3.13)
 include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 project(raven C CXX ASM)
 set(CMAKE_C_STANDARD 11)
+set(PICO_BOARD pico CACHE STRING "Raspberry Pi Pico H on the main board")
 pico_sdk_init()
 
 find_program(TULPA tulpa REQUIRED)
@@ -29,7 +30,7 @@ target_compile_definitions(raven PRIVATE
     TULPA_I2C0_SDA=4 TULPA_I2C0_SCL=5
     TULPA_SPI1_SCK=10 TULPA_SPI1_TX=11 TULPA_SPI1_RX=12
     TULPA_UART0_TX=0 TULPA_UART0_RX=1
-    PICO_BOOT_STAGE2_CHOOSE_W25Q080=1 PICO_FLASH_SIZE_BYTES=16777216)
+    PICO_BOOT_STAGE2_CHOOSE_W25Q080=1 PICO_FLASH_SIZE_BYTES=2097152)   # Pico H: 2 MB W25Q16
 target_link_libraries(raven pico_stdlib pico_rand hardware_i2c hardware_spi hardware_pwm hardware_uart)
 pico_enable_stdio_usb(raven 1)
 pico_enable_stdio_uart(raven 0)

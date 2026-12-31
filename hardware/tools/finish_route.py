@@ -303,8 +303,8 @@ def stitch_ground(board, L, rules, pitch=7.0):
     x0, y0 = to_mm(edge.GetX()) + 2, to_mm(edge.GetY()) + 2
     x1, y1 = to_mm(edge.GetRight()) - 2, to_mm(edge.GetBottom()) - 2
     lids = layer_ids(board)
-    layers = [(n, lids[n]) for n in ('F.Cu', 'In2.Cu', 'B.Cu')]
-    win = Window(board, x0, y0, x1, y1, layers, gnd.GetNetCode(), 0.0, 0.2, [], rules, [('In1.Cu', lids['In1.Cu'])])
+    copper = [board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack()]
+    win = Window(board, x0, y0, x1, y1, [(n, lids[n]) for n in copper], gnd.GetNetCode(), 0.0, 0.2, [], rules)
     added = 0
     y = y0
     while y <= y1:
@@ -384,9 +384,13 @@ def main():
     keepouts = []
     sheet = L.get('sheet_offset', [30, 20])
     for z in L.get('zones', []):
-        if z['layer'] == 'In2.Cu' and z.get('poly'):
-            keepouts.append(('In2.Cu', [(x + sheet[0], y + sheet[1]) for x, y in z['poly']]))
-    layers = [(n, lids[n]) for n in ('F.Cu', 'In2.Cu', 'B.Cu')]
+        if z['layer'] not in ('F.Cu', 'B.Cu') and z.get('poly'):
+            keepouts.append((z['layer'], [(x + sheet[0], y + sheet[1]) for x, y in z['poly']]))
+    planes = {lay for (_, lay) in L.get('dsn_planes', [])} or {'In1.Cu'}
+    copper = [board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack()]
+    names = [n for n in copper if n not in planes or '--use-planes' in sys.argv]
+    layers = [(n, lids[n]) for n in names]
+    via_extra = [(n, lids[n]) for n in copper if n not in names]
     if '--clear' in sys.argv:
         # rip up every unlocked track and via (except ground) inside a box, to route it again cleanly
         x0, y0, x1, y1 = [float(v) for v in sys.argv[sys.argv.index('--clear') + 1].split(',')]
@@ -424,8 +428,9 @@ def main():
                 ex, ey = ends[0][0], ends[0][1]
                 box = (ex - 6, ey - 6, ex + 6, ey + 6)
             else:
-                box = (min(a[0], b[0]) - 8, min(a[1], b[1]) - 8, max(a[0], b[0]) + 8, max(a[1], b[1]) + 8)
-            win = Window(board, *box, layers, ni.GetNetCode(), width, clear, keepouts, rules, [('In1.Cu', lids['In1.Cu'])])
+                pad_ = float(sys.argv[sys.argv.index('--pad') + 1]) if '--pad' in sys.argv else 8
+                box = (min(a[0], b[0]) - pad_, min(a[1], b[1]) - pad_, max(a[0], b[0]) + pad_, max(a[1], b[1]) + pad_)
+            win = Window(board, *box, layers, ni.GetNetCode(), width, clear, keepouts, rules, via_extra)
             ia = find_item(board, ends[0][0], ends[0][1], ends[0][3], ends[0][2], lids)
             if ia is None:
                 failed += 1; continue
@@ -476,7 +481,7 @@ def main():
                 for t in uniq.values():
                     board.Delete(t)
                 print(f'    {net}: moved {len(uniq)} segments of {names[:5]} out of the way')
-                win = Window(board, *box, layers, ni.GetNetCode(), width, clear, keepouts, rules, [('In1.Cu', lids['In1.Cu'])])
+                win = Window(board, *box, layers, ni.GetNetCode(), width, clear, keepouts, rules, via_extra)
                 starts, goals = search()
             if not path:
                 failed += 1
