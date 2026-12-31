@@ -1,6 +1,6 @@
 # Hardware and PCB Requirements
 
-**Status:** Requirements baseline; component selection pending.
+**Status:** Requirements baseline. Rev A meets it with the boards in [`hardware/`](../hardware/README.md); parts are chosen and listed in the [BOM](../hardware/bom/RAVEN-AMPS_BOM.md).
 
 ## Design objective
 

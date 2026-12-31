@@ -59,13 +59,15 @@ assembly "RAVEN AMPS amplifier head" {
   joint pr = fixed(front_panel.key_power, power_ring.seat, same_way: true)
   joint pk = fixed(front_panel.key_power, power_key.seat, same_way: true)
 
-  // Electronics, as stand-ins until parts are chosen
+  // Electronics: Tulpa runs everything on the RP2040 main board
   use display = part("display.part")
+  use display_controller = part("display_controller.part")
   use control_board = part("control_board.part")
   use main_board = part("main_board.part")
-  use amp_module = part("amp_module.part")
+  use bt_window = part("bt_window.part")
   joint disp = fixed(tray.home, display.home, same_way: true)
+  joint dispc = fixed(tray.home, display_controller.home, same_way: true)
   joint ctrl = fixed(tray.home, control_board.home, same_way: true)
   joint mainb = fixed(tray.home, main_board.home, same_way: true)
-  joint ampm = fixed(tray.home, amp_module.home, same_way: true)
+  joint btw = fixed(tray.home, bt_window.home, same_way: true)
 }

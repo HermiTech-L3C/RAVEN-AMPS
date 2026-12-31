@@ -1,0 +1,3676 @@
+{
+  "board": "front_board",
+  "descriptions": {
+    "C1": "10 uF 25 V X5R 0805",
+    "C10": "10 nF 50 V X7R 0603",
+    "C11": "10 nF 50 V X7R 0603",
+    "C12": "10 nF 50 V X7R 0603",
+    "C13": "100 nF 50 V X7R 0603",
+    "C14": "1 uF 25 V X7R 0603",
+    "C2": "10 uF 25 V X5R 0805",
+    "C3": "10 nF 50 V X7R 0603",
+    "C4": "10 nF 50 V X7R 0603",
+    "C5": "10 nF 50 V X7R 0603",
+    "C6": "10 nF 50 V X7R 0603",
+    "C7": "10 nF 50 V X7R 0603",
+    "C8": "10 nF 50 V X7R 0603",
+    "C9": "10 nF 50 V X7R 0603",
+    "D1": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D10": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D11": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D12": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D2": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D3": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D4": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D5": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D6": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D7": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D8": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "D9": "RGB LED common anode, PLCC-4 3.2 x 2.8 mm",
+    "H1": "M3 mounting hole, plated, bonded to ground",
+    "H2": "M3 mounting hole, plated, bonded to ground",
+    "H3": "M3 mounting hole, plated, bonded to ground",
+    "H4": "M3 mounting hole, plated, bonded to ground",
+    "J1": "Shrouded box header 2x8 2.54 mm, fitted on the back",
+    "R1": "Resistor 10k 1% 0603",
+    "R10": "Resistor 10k 1% 0603",
+    "R11": "Resistor 10k 1% 0603",
+    "R12": "Resistor 10k 1% 0603",
+    "R13": "Resistor 10k 1% 0603",
+    "R14": "Resistor 10k 1% 0603",
+    "R15": "Resistor 10k 1% 0603",
+    "R16": "Resistor 10k 1% 0603",
+    "R17": "Resistor 10k 1% 0603",
+    "R18": "Resistor 10k 1% 0603",
+    "R19": "Resistor 10k 1% 0603",
+    "R2": "Resistor 10k 1% 0603",
+    "R20": "Resistor 10k 1% 0603",
+    "R21": "Resistor 680 1% 0603",
+    "R22": "Resistor 390 1% 0603",
+    "R23": "Resistor 390 1% 0603",
+    "R24": "Resistor 680 1% 0603",
+    "R25": "Resistor 390 1% 0603",
+    "R26": "Resistor 390 1% 0603",
+    "R27": "Resistor 680 1% 0603",
+    "R28": "Resistor 390 1% 0603",
+    "R29": "Resistor 390 1% 0603",
+    "R3": "Resistor 10k 1% 0603",
+    "R30": "Resistor 680 1% 0603",
+    "R31": "Resistor 390 1% 0603",
+    "R32": "Resistor 390 1% 0603",
+    "R33": "Resistor 680 1% 0603",
+    "R34": "Resistor 390 1% 0603",
+    "R35": "Resistor 390 1% 0603",
+    "R36": "Resistor 680 1% 0603",
+    "R37": "Resistor 390 1% 0603",
+    "R38": "Resistor 390 1% 0603",
+    "R39": "Resistor 680 1% 0603",
+    "R4": "Resistor 10k 1% 0603",
+    "R40": "Resistor 390 1% 0603",
+    "R41": "Resistor 390 1% 0603",
+    "R42": "Resistor 680 1% 0603",
+    "R43": "Resistor 390 1% 0603",
+    "R44": "Resistor 390 1% 0603",
+    "R45": "Resistor 680 1% 0603",
+    "R46": "Resistor 390 1% 0603",
+    "R47": "Resistor 390 1% 0603",
+    "R48": "Resistor 680 1% 0603",
+    "R49": "Resistor 390 1% 0603",
+    "R5": "Resistor 10k 1% 0603",
+    "R50": "Resistor 390 1% 0603",
+    "R51": "Resistor 680 1% 0603",
+    "R52": "Resistor 390 1% 0603",
+    "R53": "Resistor 390 1% 0603",
+    "R54": "Resistor 680 1% 0603",
+    "R55": "Resistor 390 1% 0603",
+    "R56": "Resistor 390 1% 0603",
+    "R6": "Resistor 10k 1% 0603",
+    "R7": "Resistor 10k 1% 0603",
+    "R8": "Resistor 10k 1% 0603",
+    "R9": "Resistor 10k 1% 0603",
+    "SW1": "Encoder 24 detents with push switch, 20 mm flatted shaft (EC11 footprint)",
+    "SW2": "Encoder 24 detents with push switch, 20 mm flatted shaft (EC11 footprint)",
+    "SW3": "Tactile switch 6 x 6 mm, 5.0 mm tall, SMD",
+    "SW4": "Tactile switch 6 x 6 mm, 5.0 mm tall, SMD",
+    "SW5": "Tactile switch 6 x 6 mm, 5.0 mm tall, SMD",
+    "SW6": "Tactile switch 6 x 6 mm, 5.0 mm tall, SMD",
+    "U1": "16-channel 12-bit PWM LED driver, I2C 0x40, HVQFN-28"
+  },
+  "fixed": {
+    "D1": [
+      40.8,
+      34.8,
+      0,
+      "F"
+    ],
+    "D10": [
+      66.6,
+      83.4,
+      0,
+      "F"
+    ],
+    "D11": [
+      66.6,
+      68.6,
+      0,
+      "F"
+    ],
+    "D12": [
+      81.4,
+      68.6,
+      0,
+      "F"
+    ],
+    "D2": [
+      23.2,
+      34.8,
+      0,
+      "F"
+    ],
+    "D3": [
+      23.2,
+      17.2,
+      0,
+      "F"
+    ],
+    "D4": [
+      40.8,
+      17.2,
+      0,
+      "F"
+    ],
+    "D5": [
+      40.8,
+      82.8,
+      0,
+      "F"
+    ],
+    "D6": [
+      23.2,
+      82.8,
+      0,
+      "F"
+    ],
+    "D7": [
+      23.2,
+      65.2,
+      0,
+      "F"
+    ],
+    "D8": [
+      40.8,
+      65.2,
+      0,
+      "F"
+    ],
+    "D9": [
+      81.4,
+      83.4,
+      0,
+      "F"
+    ],
+    "H1": [
+      4,
+      4,
+      0,
+      "F"
+    ],
+    "H2": [
+      100,
+      4,
+      0,
+      "F"
+    ],
+    "H3": [
+      4,
+      92,
+      0,
+      "F"
+    ],
+    "H4": [
+      100,
+      92,
+      0,
+      "F"
+    ],
+    "J1": [
+      58,
+      88,
+      90,
+      "B"
+    ],
+    "SW1": [
+      32,
+      26,
+      0,
+      "F"
+    ],
+    "SW2": [
+      32,
+      74,
+      0,
+      "F"
+    ],
+    "SW3": [
+      74,
+      14,
+      0,
+      "F"
+    ],
+    "SW4": [
+      74,
+      32,
+      0,
+      "F"
+    ],
+    "SW5": [
+      74,
+      50,
+      0,
+      "F"
+    ],
+    "SW6": [
+      74,
+      76,
+      0,
+      "F"
+    ]
+  },
+  "footprints": {
+    "C1": "Capacitor_SMD:C_0805_2012Metric",
+    "C10": "Capacitor_SMD:C_0603_1608Metric",
+    "C11": "Capacitor_SMD:C_0603_1608Metric",
+    "C12": "Capacitor_SMD:C_0603_1608Metric",
+    "C13": "Capacitor_SMD:C_0603_1608Metric",
+    "C14": "Capacitor_SMD:C_0603_1608Metric",
+    "C2": "Capacitor_SMD:C_0805_2012Metric",
+    "C3": "Capacitor_SMD:C_0603_1608Metric",
+    "C4": "Capacitor_SMD:C_0603_1608Metric",
+    "C5": "Capacitor_SMD:C_0603_1608Metric",
+    "C6": "Capacitor_SMD:C_0603_1608Metric",
+    "C7": "Capacitor_SMD:C_0603_1608Metric",
+    "C8": "Capacitor_SMD:C_0603_1608Metric",
+    "C9": "Capacitor_SMD:C_0603_1608Metric",
+    "D1": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D10": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D11": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D12": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D2": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D3": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D4": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D5": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D6": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D7": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D8": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "D9": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+    "H1": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+    "H2": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+    "H3": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+    "H4": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+    "J1": "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
+    "R1": "Resistor_SMD:R_0603_1608Metric",
+    "R10": "Resistor_SMD:R_0603_1608Metric",
+    "R11": "Resistor_SMD:R_0603_1608Metric",
+    "R12": "Resistor_SMD:R_0603_1608Metric",
+    "R13": "Resistor_SMD:R_0603_1608Metric",
+    "R14": "Resistor_SMD:R_0603_1608Metric",
+    "R15": "Resistor_SMD:R_0603_1608Metric",
+    "R16": "Resistor_SMD:R_0603_1608Metric",
+    "R17": "Resistor_SMD:R_0603_1608Metric",
+    "R18": "Resistor_SMD:R_0603_1608Metric",
+    "R19": "Resistor_SMD:R_0603_1608Metric",
+    "R2": "Resistor_SMD:R_0603_1608Metric",
+    "R20": "Resistor_SMD:R_0603_1608Metric",
+    "R21": "Resistor_SMD:R_0603_1608Metric",
+    "R22": "Resistor_SMD:R_0603_1608Metric",
+    "R23": "Resistor_SMD:R_0603_1608Metric",
+    "R24": "Resistor_SMD:R_0603_1608Metric",
+    "R25": "Resistor_SMD:R_0603_1608Metric",
+    "R26": "Resistor_SMD:R_0603_1608Metric",
+    "R27": "Resistor_SMD:R_0603_1608Metric",
+    "R28": "Resistor_SMD:R_0603_1608Metric",
+    "R29": "Resistor_SMD:R_0603_1608Metric",
+    "R3": "Resistor_SMD:R_0603_1608Metric",
+    "R30": "Resistor_SMD:R_0603_1608Metric",
+    "R31": "Resistor_SMD:R_0603_1608Metric",
+    "R32": "Resistor_SMD:R_0603_1608Metric",
+    "R33": "Resistor_SMD:R_0603_1608Metric",
+    "R34": "Resistor_SMD:R_0603_1608Metric",
+    "R35": "Resistor_SMD:R_0603_1608Metric",
+    "R36": "Resistor_SMD:R_0603_1608Metric",
+    "R37": "Resistor_SMD:R_0603_1608Metric",
+    "R38": "Resistor_SMD:R_0603_1608Metric",
+    "R39": "Resistor_SMD:R_0603_1608Metric",
+    "R4": "Resistor_SMD:R_0603_1608Metric",
+    "R40": "Resistor_SMD:R_0603_1608Metric",
+    "R41": "Resistor_SMD:R_0603_1608Metric",
+    "R42": "Resistor_SMD:R_0603_1608Metric",
+    "R43": "Resistor_SMD:R_0603_1608Metric",
+    "R44": "Resistor_SMD:R_0603_1608Metric",
+    "R45": "Resistor_SMD:R_0603_1608Metric",
+    "R46": "Resistor_SMD:R_0603_1608Metric",
+    "R47": "Resistor_SMD:R_0603_1608Metric",
+    "R48": "Resistor_SMD:R_0603_1608Metric",
+    "R49": "Resistor_SMD:R_0603_1608Metric",
+    "R5": "Resistor_SMD:R_0603_1608Metric",
+    "R50": "Resistor_SMD:R_0603_1608Metric",
+    "R51": "Resistor_SMD:R_0603_1608Metric",
+    "R52": "Resistor_SMD:R_0603_1608Metric",
+    "R53": "Resistor_SMD:R_0603_1608Metric",
+    "R54": "Resistor_SMD:R_0603_1608Metric",
+    "R55": "Resistor_SMD:R_0603_1608Metric",
+    "R56": "Resistor_SMD:R_0603_1608Metric",
+    "R6": "Resistor_SMD:R_0603_1608Metric",
+    "R7": "Resistor_SMD:R_0603_1608Metric",
+    "R8": "Resistor_SMD:R_0603_1608Metric",
+    "R9": "Resistor_SMD:R_0603_1608Metric",
+    "SW1": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+    "SW2": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+    "SW3": "Button_Switch_SMD:SW_SPST_PTS645",
+    "SW4": "Button_Switch_SMD:SW_SPST_PTS645",
+    "SW5": "Button_Switch_SMD:SW_SPST_PTS645",
+    "SW6": "Button_Switch_SMD:SW_SPST_PTS645",
+    "U1": "Package_DFN_QFN:QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm"
+  },
+  "groups": {
+    "C1": "header",
+    "C10": "keys",
+    "C11": "keys",
+    "C12": "keys",
+    "C13": "pwm",
+    "C14": "pwm",
+    "C2": "header",
+    "C3": "enc1",
+    "C4": "enc1",
+    "C5": "enc1",
+    "C6": "enc2",
+    "C7": "enc2",
+    "C8": "enc2",
+    "C9": "keys",
+    "D1": "ring1",
+    "D10": "ring_power",
+    "D11": "ring_power",
+    "D12": "ring_power",
+    "D2": "ring1",
+    "D3": "ring1",
+    "D4": "ring1",
+    "D5": "ring2",
+    "D6": "ring2",
+    "D7": "ring2",
+    "D8": "ring2",
+    "D9": "ring_power",
+    "H1": "mech",
+    "H2": "mech",
+    "H3": "mech",
+    "H4": "mech",
+    "J1": "header",
+    "R1": "enc1",
+    "R10": "enc2",
+    "R11": "enc2",
+    "R12": "enc2",
+    "R13": "keys",
+    "R14": "keys",
+    "R15": "keys",
+    "R16": "keys",
+    "R17": "keys",
+    "R18": "keys",
+    "R19": "keys",
+    "R2": "enc1",
+    "R20": "keys",
+    "R21": "ring1",
+    "R22": "ring1",
+    "R23": "ring1",
+    "R24": "ring1",
+    "R25": "ring1",
+    "R26": "ring1",
+    "R27": "ring1",
+    "R28": "ring1",
+    "R29": "ring1",
+    "R3": "enc1",
+    "R30": "ring1",
+    "R31": "ring1",
+    "R32": "ring1",
+    "R33": "ring2",
+    "R34": "ring2",
+    "R35": "ring2",
+    "R36": "ring2",
+    "R37": "ring2",
+    "R38": "ring2",
+    "R39": "ring2",
+    "R4": "enc1",
+    "R40": "ring2",
+    "R41": "ring2",
+    "R42": "ring2",
+    "R43": "ring2",
+    "R44": "ring2",
+    "R45": "ring_power",
+    "R46": "ring_power",
+    "R47": "ring_power",
+    "R48": "ring_power",
+    "R49": "ring_power",
+    "R5": "enc1",
+    "R50": "ring_power",
+    "R51": "ring_power",
+    "R52": "ring_power",
+    "R53": "ring_power",
+    "R54": "ring_power",
+    "R55": "ring_power",
+    "R56": "ring_power",
+    "R6": "enc1",
+    "R7": "enc2",
+    "R8": "enc2",
+    "R9": "enc2",
+    "SW1": "enc1",
+    "SW2": "enc2",
+    "SW3": "keys",
+    "SW4": "keys",
+    "SW5": "keys",
+    "SW6": "keys",
+    "U1": "pwm"
+  },
+  "manufacturers": {
+    "C1": "Samsung",
+    "C10": "Samsung",
+    "C11": "Samsung",
+    "C12": "Samsung",
+    "C13": "Samsung",
+    "C14": "Samsung",
+    "C2": "Samsung",
+    "C3": "Samsung",
+    "C4": "Samsung",
+    "C5": "Samsung",
+    "C6": "Samsung",
+    "C7": "Samsung",
+    "C8": "Samsung",
+    "C9": "Samsung",
+    "D1": "Broadcom",
+    "D10": "Broadcom",
+    "D11": "Broadcom",
+    "D12": "Broadcom",
+    "D2": "Broadcom",
+    "D3": "Broadcom",
+    "D4": "Broadcom",
+    "D5": "Broadcom",
+    "D6": "Broadcom",
+    "D7": "Broadcom",
+    "D8": "Broadcom",
+    "D9": "Broadcom",
+    "H1": "",
+    "H2": "",
+    "H3": "",
+    "H4": "",
+    "J1": "Wurth",
+    "R1": "Yageo",
+    "R10": "Yageo",
+    "R11": "Yageo",
+    "R12": "Yageo",
+    "R13": "Yageo",
+    "R14": "Yageo",
+    "R15": "Yageo",
+    "R16": "Yageo",
+    "R17": "Yageo",
+    "R18": "Yageo",
+    "R19": "Yageo",
+    "R2": "Yageo",
+    "R20": "Yageo",
+    "R21": "Yageo",
+    "R22": "Yageo",
+    "R23": "Yageo",
+    "R24": "Yageo",
+    "R25": "Yageo",
+    "R26": "Yageo",
+    "R27": "Yageo",
+    "R28": "Yageo",
+    "R29": "Yageo",
+    "R3": "Yageo",
+    "R30": "Yageo",
+    "R31": "Yageo",
+    "R32": "Yageo",
+    "R33": "Yageo",
+    "R34": "Yageo",
+    "R35": "Yageo",
+    "R36": "Yageo",
+    "R37": "Yageo",
+    "R38": "Yageo",
+    "R39": "Yageo",
+    "R4": "Yageo",
+    "R40": "Yageo",
+    "R41": "Yageo",
+    "R42": "Yageo",
+    "R43": "Yageo",
+    "R44": "Yageo",
+    "R45": "Yageo",
+    "R46": "Yageo",
+    "R47": "Yageo",
+    "R48": "Yageo",
+    "R49": "Yageo",
+    "R5": "Yageo",
+    "R50": "Yageo",
+    "R51": "Yageo",
+    "R52": "Yageo",
+    "R53": "Yageo",
+    "R54": "Yageo",
+    "R55": "Yageo",
+    "R56": "Yageo",
+    "R6": "Yageo",
+    "R7": "Yageo",
+    "R8": "Yageo",
+    "R9": "Yageo",
+    "SW1": "Bourns",
+    "SW2": "Bourns",
+    "SW3": "C&K",
+    "SW4": "C&K",
+    "SW5": "C&K",
+    "SW6": "C&K",
+    "U1": "NXP"
+  },
+  "mpns": {
+    "C1": "CL21A106KAYNNNE",
+    "C10": "CL10B103KB8NNNC",
+    "C11": "CL10B103KB8NNNC",
+    "C12": "CL10B103KB8NNNC",
+    "C13": "CL10B104KB8NNNC",
+    "C14": "CL10B105KA8NNNC",
+    "C2": "CL21A106KAYNNNE",
+    "C3": "CL10B103KB8NNNC",
+    "C4": "CL10B103KB8NNNC",
+    "C5": "CL10B103KB8NNNC",
+    "C6": "CL10B103KB8NNNC",
+    "C7": "CL10B103KB8NNNC",
+    "C8": "CL10B103KB8NNNC",
+    "C9": "CL10B103KB8NNNC",
+    "D1": "ASMB-MTB1-0A3A2",
+    "D10": "ASMB-MTB1-0A3A2",
+    "D11": "ASMB-MTB1-0A3A2",
+    "D12": "ASMB-MTB1-0A3A2",
+    "D2": "ASMB-MTB1-0A3A2",
+    "D3": "ASMB-MTB1-0A3A2",
+    "D4": "ASMB-MTB1-0A3A2",
+    "D5": "ASMB-MTB1-0A3A2",
+    "D6": "ASMB-MTB1-0A3A2",
+    "D7": "ASMB-MTB1-0A3A2",
+    "D8": "ASMB-MTB1-0A3A2",
+    "D9": "ASMB-MTB1-0A3A2",
+    "H1": "",
+    "H2": "",
+    "H3": "",
+    "H4": "",
+    "J1": "61201621621",
+    "R1": "RC0603FR-0710KL",
+    "R10": "RC0603FR-0710KL",
+    "R11": "RC0603FR-0710KL",
+    "R12": "RC0603FR-0710KL",
+    "R13": "RC0603FR-0710KL",
+    "R14": "RC0603FR-0710KL",
+    "R15": "RC0603FR-0710KL",
+    "R16": "RC0603FR-0710KL",
+    "R17": "RC0603FR-0710KL",
+    "R18": "RC0603FR-0710KL",
+    "R19": "RC0603FR-0710KL",
+    "R2": "RC0603FR-0710KL",
+    "R20": "RC0603FR-0710KL",
+    "R21": "RC0603FR-07680RL",
+    "R22": "RC0603FR-07390RL",
+    "R23": "RC0603FR-07390RL",
+    "R24": "RC0603FR-07680RL",
+    "R25": "RC0603FR-07390RL",
+    "R26": "RC0603FR-07390RL",
+    "R27": "RC0603FR-07680RL",
+    "R28": "RC0603FR-07390RL",
+    "R29": "RC0603FR-07390RL",
+    "R3": "RC0603FR-0710KL",
+    "R30": "RC0603FR-07680RL",
+    "R31": "RC0603FR-07390RL",
+    "R32": "RC0603FR-07390RL",
+    "R33": "RC0603FR-07680RL",
+    "R34": "RC0603FR-07390RL",
+    "R35": "RC0603FR-07390RL",
+    "R36": "RC0603FR-07680RL",
+    "R37": "RC0603FR-07390RL",
+    "R38": "RC0603FR-07390RL",
+    "R39": "RC0603FR-07680RL",
+    "R4": "RC0603FR-0710KL",
+    "R40": "RC0603FR-07390RL",
+    "R41": "RC0603FR-07390RL",
+    "R42": "RC0603FR-07680RL",
+    "R43": "RC0603FR-07390RL",
+    "R44": "RC0603FR-07390RL",
+    "R45": "RC0603FR-07680RL",
+    "R46": "RC0603FR-07390RL",
+    "R47": "RC0603FR-07390RL",
+    "R48": "RC0603FR-07680RL",
+    "R49": "RC0603FR-07390RL",
+    "R5": "RC0603FR-0710KL",
+    "R50": "RC0603FR-07390RL",
+    "R51": "RC0603FR-07680RL",
+    "R52": "RC0603FR-07390RL",
+    "R53": "RC0603FR-07390RL",
+    "R54": "RC0603FR-07680RL",
+    "R55": "RC0603FR-07390RL",
+    "R56": "RC0603FR-07390RL",
+    "R6": "RC0603FR-0710KL",
+    "R7": "RC0603FR-0710KL",
+    "R8": "RC0603FR-0710KL",
+    "R9": "RC0603FR-0710KL",
+    "SW1": "PEC11R-4220F-S0024",
+    "SW2": "PEC11R-4220F-S0024",
+    "SW3": "PTS645SM50SMTR92 LFS",
+    "SW4": "PTS645SM50SMTR92 LFS",
+    "SW5": "PTS645SM50SMTR92 LFS",
+    "SW6": "PTS645SM50SMTR92 LFS",
+    "U1": "PCA9685BS,118"
+  },
+  "nets": [
+    {
+      "kind": "power",
+      "name": "+3V3",
+      "pins": [
+        "J1.1",
+        "C2.1",
+        "R1.1",
+        "R3.1",
+        "R5.1",
+        "R7.1",
+        "R9.1",
+        "R11.1",
+        "R13.1",
+        "R15.1",
+        "R17.1",
+        "R19.1",
+        "U1.25",
+        "C13.1",
+        "C14.1"
+      ],
+      "voltage": 3.3
+    },
+    {
+      "kind": "power",
+      "name": "+5V",
+      "pins": [
+        "J1.2",
+        "C1.1",
+        "D1.4",
+        "D2.4",
+        "D3.4",
+        "D4.4",
+        "D5.4",
+        "D6.4",
+        "D7.4",
+        "D8.4",
+        "D9.4",
+        "D10.4",
+        "D11.4",
+        "D12.4"
+      ],
+      "voltage": 5.0
+    },
+    {
+      "kind": "ground",
+      "name": "GND",
+      "pins": [
+        "J1.3",
+        "J1.4",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "C5.2",
+        "SW1.C",
+        "SW1.S1",
+        "C6.2",
+        "C7.2",
+        "C8.2",
+        "SW2.C",
+        "SW2.S1",
+        "C9.2",
+        "SW3.2",
+        "C10.2",
+        "SW4.2",
+        "C11.2",
+        "SW5.2",
+        "C12.2",
+        "SW6.2",
+        "U1.11",
+        "U1.29",
+        "U1.20",
+        "U1.22",
+        "U1.26",
+        "U1.27",
+        "U1.28",
+        "U1.1",
+        "U1.2",
+        "U1.21",
+        "C13.2",
+        "C14.2",
+        "H1.1",
+        "H2.1",
+        "H3.1",
+        "H4.1"
+      ],
+      "voltage": 0.0
+    },
+    {
+      "kind": "signal",
+      "name": "I2C_SDA",
+      "pins": [
+        "J1.5",
+        "U1.24"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "I2C_SCL",
+      "pins": [
+        "J1.6",
+        "U1.23"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_A",
+      "pins": [
+        "J1.7",
+        "R2.2",
+        "C3.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_B",
+      "pins": [
+        "J1.8",
+        "R4.2",
+        "C4.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_SW",
+      "pins": [
+        "J1.9",
+        "R6.2",
+        "C5.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_A",
+      "pins": [
+        "J1.10",
+        "R8.2",
+        "C6.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_B",
+      "pins": [
+        "J1.11",
+        "R10.2",
+        "C7.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_SW",
+      "pins": [
+        "J1.12",
+        "R12.2",
+        "C8.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_MENU",
+      "pins": [
+        "J1.13",
+        "R14.2",
+        "C9.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_BACK",
+      "pins": [
+        "J1.14",
+        "R16.2",
+        "C10.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_HOME",
+      "pins": [
+        "J1.15",
+        "R18.2",
+        "C11.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_POWER",
+      "pins": [
+        "J1.16",
+        "R20.2",
+        "C12.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_A_RAW",
+      "pins": [
+        "R1.2",
+        "R2.1",
+        "SW1.A"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_B_RAW",
+      "pins": [
+        "R3.2",
+        "R4.1",
+        "SW1.B"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC1_SW_RAW",
+      "pins": [
+        "R5.2",
+        "R6.1",
+        "SW1.S2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_A_RAW",
+      "pins": [
+        "R7.2",
+        "R8.1",
+        "SW2.A"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_B_RAW",
+      "pins": [
+        "R9.2",
+        "R10.1",
+        "SW2.B"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "ENC2_SW_RAW",
+      "pins": [
+        "R11.2",
+        "R12.1",
+        "SW2.S2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_MENU_RAW",
+      "pins": [
+        "R13.2",
+        "R14.1",
+        "SW3.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_BACK_RAW",
+      "pins": [
+        "R15.2",
+        "R16.1",
+        "SW4.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_HOME_RAW",
+      "pins": [
+        "R17.2",
+        "R18.1",
+        "SW5.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "KEY_POWER_RAW",
+      "pins": [
+        "R19.2",
+        "R20.1",
+        "SW6.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM0",
+      "pins": [
+        "U1.3",
+        "R21.2",
+        "R24.2",
+        "R27.2",
+        "R30.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM1",
+      "pins": [
+        "U1.4",
+        "R22.2",
+        "R25.2",
+        "R28.2",
+        "R31.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM2",
+      "pins": [
+        "U1.5",
+        "R23.2",
+        "R26.2",
+        "R29.2",
+        "R32.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM3",
+      "pins": [
+        "U1.6",
+        "R33.2",
+        "R36.2",
+        "R39.2",
+        "R42.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM4",
+      "pins": [
+        "U1.7",
+        "R34.2",
+        "R37.2",
+        "R40.2",
+        "R43.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM5",
+      "pins": [
+        "U1.8",
+        "R35.2",
+        "R38.2",
+        "R41.2",
+        "R44.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM6",
+      "pins": [
+        "U1.9",
+        "R45.2",
+        "R48.2",
+        "R51.2",
+        "R54.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM7",
+      "pins": [
+        "U1.10",
+        "R46.2",
+        "R49.2",
+        "R52.2",
+        "R55.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "PWM8",
+      "pins": [
+        "U1.12",
+        "R47.2",
+        "R50.2",
+        "R53.2",
+        "R56.2"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D1_RK",
+      "pins": [
+        "D1.1",
+        "R21.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D1_GK",
+      "pins": [
+        "D1.2",
+        "R22.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D1_BK",
+      "pins": [
+        "D1.3",
+        "R23.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D2_RK",
+      "pins": [
+        "D2.1",
+        "R24.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D2_GK",
+      "pins": [
+        "D2.2",
+        "R25.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D2_BK",
+      "pins": [
+        "D2.3",
+        "R26.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D3_RK",
+      "pins": [
+        "D3.1",
+        "R27.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D3_GK",
+      "pins": [
+        "D3.2",
+        "R28.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D3_BK",
+      "pins": [
+        "D3.3",
+        "R29.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D4_RK",
+      "pins": [
+        "D4.1",
+        "R30.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D4_GK",
+      "pins": [
+        "D4.2",
+        "R31.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D4_BK",
+      "pins": [
+        "D4.3",
+        "R32.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D5_RK",
+      "pins": [
+        "D5.1",
+        "R33.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D5_GK",
+      "pins": [
+        "D5.2",
+        "R34.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D5_BK",
+      "pins": [
+        "D5.3",
+        "R35.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D6_RK",
+      "pins": [
+        "D6.1",
+        "R36.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D6_GK",
+      "pins": [
+        "D6.2",
+        "R37.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D6_BK",
+      "pins": [
+        "D6.3",
+        "R38.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D7_RK",
+      "pins": [
+        "D7.1",
+        "R39.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D7_GK",
+      "pins": [
+        "D7.2",
+        "R40.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D7_BK",
+      "pins": [
+        "D7.3",
+        "R41.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D8_RK",
+      "pins": [
+        "D8.1",
+        "R42.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D8_GK",
+      "pins": [
+        "D8.2",
+        "R43.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D8_BK",
+      "pins": [
+        "D8.3",
+        "R44.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D9_RK",
+      "pins": [
+        "D9.1",
+        "R45.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D9_GK",
+      "pins": [
+        "D9.2",
+        "R46.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D9_BK",
+      "pins": [
+        "D9.3",
+        "R47.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D10_RK",
+      "pins": [
+        "D10.1",
+        "R48.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D10_GK",
+      "pins": [
+        "D10.2",
+        "R49.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D10_BK",
+      "pins": [
+        "D10.3",
+        "R50.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D11_RK",
+      "pins": [
+        "D11.1",
+        "R51.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D11_GK",
+      "pins": [
+        "D11.2",
+        "R52.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D11_BK",
+      "pins": [
+        "D11.3",
+        "R53.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D12_RK",
+      "pins": [
+        "D12.1",
+        "R54.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D12_GK",
+      "pins": [
+        "D12.2",
+        "R55.1"
+      ],
+      "voltage": null
+    },
+    {
+      "kind": "signal",
+      "name": "D12_BK",
+      "pins": [
+        "D12.3",
+        "R56.1"
+      ],
+      "voltage": null
+    }
+  ],
+  "parts": [
+    {
+      "cost": 0.45,
+      "draw_w": 0.0,
+      "footprint": "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
+      "kind": "Conn_02x08_Odd_Even",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "+5V"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "5",
+          "net": "I2C_SDA"
+        },
+        {
+          "kind": "passive",
+          "name": "6",
+          "net": "I2C_SCL"
+        },
+        {
+          "kind": "passive",
+          "name": "7",
+          "net": "ENC1_A"
+        },
+        {
+          "kind": "passive",
+          "name": "8",
+          "net": "ENC1_B"
+        },
+        {
+          "kind": "passive",
+          "name": "9",
+          "net": "ENC1_SW"
+        },
+        {
+          "kind": "passive",
+          "name": "10",
+          "net": "ENC2_A"
+        },
+        {
+          "kind": "passive",
+          "name": "11",
+          "net": "ENC2_B"
+        },
+        {
+          "kind": "passive",
+          "name": "12",
+          "net": "ENC2_SW"
+        },
+        {
+          "kind": "passive",
+          "name": "13",
+          "net": "KEY_MENU"
+        },
+        {
+          "kind": "passive",
+          "name": "14",
+          "net": "KEY_BACK"
+        },
+        {
+          "kind": "passive",
+          "name": "15",
+          "net": "KEY_HOME"
+        },
+        {
+          "kind": "passive",
+          "name": "16",
+          "net": "KEY_POWER"
+        }
+      ],
+      "ref": "J1",
+      "value": "MAIN"
+    },
+    {
+      "cost": 0.04,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+5V"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C1",
+      "value": "10uF"
+    },
+    {
+      "cost": 0.04,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C2",
+      "value": "10uF"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_A_RAW"
+        }
+      ],
+      "ref": "R1",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_A_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_A"
+        }
+      ],
+      "ref": "R2",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_A"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C3",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_B_RAW"
+        }
+      ],
+      "ref": "R3",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_B_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_B"
+        }
+      ],
+      "ref": "R4",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_B"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C4",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_SW_RAW"
+        }
+      ],
+      "ref": "R5",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_SW_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC1_SW"
+        }
+      ],
+      "ref": "R6",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC1_SW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C5",
+      "value": "10nF"
+    },
+    {
+      "cost": 1.8,
+      "draw_w": 0.0,
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "kind": "RotaryEncoder_Switch",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "A",
+          "net": "ENC1_A_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "B",
+          "net": "ENC1_B_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "C",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "S1",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "S2",
+          "net": "ENC1_SW_RAW"
+        }
+      ],
+      "ref": "SW1",
+      "value": "Encoder 1"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_A_RAW"
+        }
+      ],
+      "ref": "R7",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_A_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_A"
+        }
+      ],
+      "ref": "R8",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_A"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C6",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_B_RAW"
+        }
+      ],
+      "ref": "R9",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_B_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_B"
+        }
+      ],
+      "ref": "R10",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_B"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C7",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_SW_RAW"
+        }
+      ],
+      "ref": "R11",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_SW_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "ENC2_SW"
+        }
+      ],
+      "ref": "R12",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "ENC2_SW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C8",
+      "value": "10nF"
+    },
+    {
+      "cost": 1.8,
+      "draw_w": 0.0,
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "kind": "RotaryEncoder_Switch",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "A",
+          "net": "ENC2_A_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "B",
+          "net": "ENC2_B_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "C",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "S1",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "S2",
+          "net": "ENC2_SW_RAW"
+        }
+      ],
+      "ref": "SW2",
+      "value": "Encoder 2"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_MENU_RAW"
+        }
+      ],
+      "ref": "R13",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_MENU_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_MENU"
+        }
+      ],
+      "ref": "R14",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_MENU"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C9",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.25,
+      "draw_w": 0.0,
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+      "kind": "SW_Push",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_MENU_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "SW3",
+      "value": "KEY_MENU"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_BACK_RAW"
+        }
+      ],
+      "ref": "R15",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_BACK_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_BACK"
+        }
+      ],
+      "ref": "R16",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_BACK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C10",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.25,
+      "draw_w": 0.0,
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+      "kind": "SW_Push",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_BACK_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "SW4",
+      "value": "KEY_BACK"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_HOME_RAW"
+        }
+      ],
+      "ref": "R17",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_HOME_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_HOME"
+        }
+      ],
+      "ref": "R18",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_HOME"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C11",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.25,
+      "draw_w": 0.0,
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+      "kind": "SW_Push",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_HOME_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "SW5",
+      "value": "KEY_HOME"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_POWER_RAW"
+        }
+      ],
+      "ref": "R19",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_POWER_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "KEY_POWER"
+        }
+      ],
+      "ref": "R20",
+      "value": "10k"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_POWER"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C12",
+      "value": "10nF"
+    },
+    {
+      "cost": 0.25,
+      "draw_w": 0.0,
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+      "kind": "SW_Push",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "KEY_POWER_RAW"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "SW6",
+      "value": "KEY_POWER"
+    },
+    {
+      "cost": 2.3,
+      "draw_w": 0.01,
+      "footprint": "Package_DFN_QFN:QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm",
+      "kind": "PCA9685BS",
+      "pins": [
+        {
+          "kind": "power_in",
+          "name": "25",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "11",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "29",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "23",
+          "net": "I2C_SCL"
+        },
+        {
+          "kind": "passive",
+          "name": "24",
+          "net": "I2C_SDA"
+        },
+        {
+          "kind": "passive",
+          "name": "20",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "22",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "26",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "27",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "28",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "21",
+          "net": "GND"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "PWM0"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "PWM1"
+        },
+        {
+          "kind": "passive",
+          "name": "5",
+          "net": "PWM2"
+        },
+        {
+          "kind": "passive",
+          "name": "6",
+          "net": "PWM3"
+        },
+        {
+          "kind": "passive",
+          "name": "7",
+          "net": "PWM4"
+        },
+        {
+          "kind": "passive",
+          "name": "8",
+          "net": "PWM5"
+        },
+        {
+          "kind": "passive",
+          "name": "9",
+          "net": "PWM6"
+        },
+        {
+          "kind": "passive",
+          "name": "10",
+          "net": "PWM7"
+        },
+        {
+          "kind": "passive",
+          "name": "12",
+          "net": "PWM8"
+        },
+        {
+          "kind": "nc",
+          "name": "13",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "14",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "15",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "16",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "17",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "18",
+          "net": null
+        },
+        {
+          "kind": "nc",
+          "name": "19",
+          "net": null
+        }
+      ],
+      "ref": "U1",
+      "value": "PCA9685"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C13",
+      "value": "100nF"
+    },
+    {
+      "cost": 0.02,
+      "draw_w": 0.0,
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kind": "C",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "+3V3"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "ref": "C14",
+      "value": "1uF"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D1_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D1_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D1_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D1",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D1_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM0"
+        }
+      ],
+      "ref": "R21",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D1_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM1"
+        }
+      ],
+      "ref": "R22",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D1_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM2"
+        }
+      ],
+      "ref": "R23",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D2_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D2_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D2_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D2",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D2_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM0"
+        }
+      ],
+      "ref": "R24",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D2_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM1"
+        }
+      ],
+      "ref": "R25",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D2_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM2"
+        }
+      ],
+      "ref": "R26",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D3_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D3_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D3_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D3",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D3_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM0"
+        }
+      ],
+      "ref": "R27",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D3_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM1"
+        }
+      ],
+      "ref": "R28",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D3_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM2"
+        }
+      ],
+      "ref": "R29",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D4_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D4_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D4_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D4",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D4_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM0"
+        }
+      ],
+      "ref": "R30",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D4_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM1"
+        }
+      ],
+      "ref": "R31",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D4_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM2"
+        }
+      ],
+      "ref": "R32",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D5_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D5_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D5_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D5",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D5_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM3"
+        }
+      ],
+      "ref": "R33",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D5_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM4"
+        }
+      ],
+      "ref": "R34",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D5_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM5"
+        }
+      ],
+      "ref": "R35",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D6_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D6_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D6_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D6",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D6_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM3"
+        }
+      ],
+      "ref": "R36",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D6_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM4"
+        }
+      ],
+      "ref": "R37",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D6_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM5"
+        }
+      ],
+      "ref": "R38",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D7_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D7_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D7_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D7",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D7_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM3"
+        }
+      ],
+      "ref": "R39",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D7_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM4"
+        }
+      ],
+      "ref": "R40",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D7_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM5"
+        }
+      ],
+      "ref": "R41",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D8_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D8_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D8_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D8",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D8_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM3"
+        }
+      ],
+      "ref": "R42",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D8_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM4"
+        }
+      ],
+      "ref": "R43",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D8_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM5"
+        }
+      ],
+      "ref": "R44",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D9_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D9_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D9_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D9",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D9_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM6"
+        }
+      ],
+      "ref": "R45",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D9_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM7"
+        }
+      ],
+      "ref": "R46",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D9_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM8"
+        }
+      ],
+      "ref": "R47",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D10_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D10_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D10_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D10",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D10_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM6"
+        }
+      ],
+      "ref": "R48",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D10_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM7"
+        }
+      ],
+      "ref": "R49",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D10_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM8"
+        }
+      ],
+      "ref": "R50",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D11_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D11_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D11_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D11",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D11_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM6"
+        }
+      ],
+      "ref": "R51",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D11_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM7"
+        }
+      ],
+      "ref": "R52",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D11_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM8"
+        }
+      ],
+      "ref": "R53",
+      "value": "390"
+    },
+    {
+      "cost": 0.3,
+      "draw_w": 0.07,
+      "footprint": "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+      "kind": "ASMB-MTB1-0A3A2",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D12_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "D12_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "3",
+          "net": "D12_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "4",
+          "net": "+5V"
+        }
+      ],
+      "ref": "D12",
+      "value": "RGB"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D12_RK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM6"
+        }
+      ],
+      "ref": "R54",
+      "value": "680"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D12_GK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM7"
+        }
+      ],
+      "ref": "R55",
+      "value": "390"
+    },
+    {
+      "cost": 0.01,
+      "draw_w": 0.0,
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kind": "R",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "D12_BK"
+        },
+        {
+          "kind": "passive",
+          "name": "2",
+          "net": "PWM8"
+        }
+      ],
+      "ref": "R56",
+      "value": "390"
+    },
+    {
+      "cost": 0.0,
+      "draw_w": 0.0,
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+      "kind": "MountingHole_Pad",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "GND"
+        }
+      ],
+      "ref": "H1",
+      "value": "M3"
+    },
+    {
+      "cost": 0.0,
+      "draw_w": 0.0,
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+      "kind": "MountingHole_Pad",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "GND"
+        }
+      ],
+      "ref": "H2",
+      "value": "M3"
+    },
+    {
+      "cost": 0.0,
+      "draw_w": 0.0,
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+      "kind": "MountingHole_Pad",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "GND"
+        }
+      ],
+      "ref": "H3",
+      "value": "M3"
+    },
+    {
+      "cost": 0.0,
+      "draw_w": 0.0,
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+      "kind": "MountingHole_Pad",
+      "pins": [
+        {
+          "kind": "passive",
+          "name": "1",
+          "net": "GND"
+        }
+      ],
+      "ref": "H4",
+      "value": "M3"
+    }
+  ],
+  "symbols": {
+    "C1": "Device:C",
+    "C10": "Device:C",
+    "C11": "Device:C",
+    "C12": "Device:C",
+    "C13": "Device:C",
+    "C14": "Device:C",
+    "C2": "Device:C",
+    "C3": "Device:C",
+    "C4": "Device:C",
+    "C5": "Device:C",
+    "C6": "Device:C",
+    "C7": "Device:C",
+    "C8": "Device:C",
+    "C9": "Device:C",
+    "D1": "LED:ASMB-MTB1-0A3A2",
+    "D10": "LED:ASMB-MTB1-0A3A2",
+    "D11": "LED:ASMB-MTB1-0A3A2",
+    "D12": "LED:ASMB-MTB1-0A3A2",
+    "D2": "LED:ASMB-MTB1-0A3A2",
+    "D3": "LED:ASMB-MTB1-0A3A2",
+    "D4": "LED:ASMB-MTB1-0A3A2",
+    "D5": "LED:ASMB-MTB1-0A3A2",
+    "D6": "LED:ASMB-MTB1-0A3A2",
+    "D7": "LED:ASMB-MTB1-0A3A2",
+    "D8": "LED:ASMB-MTB1-0A3A2",
+    "D9": "LED:ASMB-MTB1-0A3A2",
+    "H1": "Mechanical:MountingHole_Pad",
+    "H2": "Mechanical:MountingHole_Pad",
+    "H3": "Mechanical:MountingHole_Pad",
+    "H4": "Mechanical:MountingHole_Pad",
+    "J1": "Connector_Generic:Conn_02x08_Odd_Even",
+    "R1": "Device:R",
+    "R10": "Device:R",
+    "R11": "Device:R",
+    "R12": "Device:R",
+    "R13": "Device:R",
+    "R14": "Device:R",
+    "R15": "Device:R",
+    "R16": "Device:R",
+    "R17": "Device:R",
+    "R18": "Device:R",
+    "R19": "Device:R",
+    "R2": "Device:R",
+    "R20": "Device:R",
+    "R21": "Device:R",
+    "R22": "Device:R",
+    "R23": "Device:R",
+    "R24": "Device:R",
+    "R25": "Device:R",
+    "R26": "Device:R",
+    "R27": "Device:R",
+    "R28": "Device:R",
+    "R29": "Device:R",
+    "R3": "Device:R",
+    "R30": "Device:R",
+    "R31": "Device:R",
+    "R32": "Device:R",
+    "R33": "Device:R",
+    "R34": "Device:R",
+    "R35": "Device:R",
+    "R36": "Device:R",
+    "R37": "Device:R",
+    "R38": "Device:R",
+    "R39": "Device:R",
+    "R4": "Device:R",
+    "R40": "Device:R",
+    "R41": "Device:R",
+    "R42": "Device:R",
+    "R43": "Device:R",
+    "R44": "Device:R",
+    "R45": "Device:R",
+    "R46": "Device:R",
+    "R47": "Device:R",
+    "R48": "Device:R",
+    "R49": "Device:R",
+    "R5": "Device:R",
+    "R50": "Device:R",
+    "R51": "Device:R",
+    "R52": "Device:R",
+    "R53": "Device:R",
+    "R54": "Device:R",
+    "R55": "Device:R",
+    "R56": "Device:R",
+    "R6": "Device:R",
+    "R7": "Device:R",
+    "R8": "Device:R",
+    "R9": "Device:R",
+    "SW1": "Device:RotaryEncoder_Switch",
+    "SW2": "Device:RotaryEncoder_Switch",
+    "SW3": "Switch:SW_Push",
+    "SW4": "Switch:SW_Push",
+    "SW5": "Switch:SW_Push",
+    "SW6": "Switch:SW_Push",
+    "U1": "Driver_LED:PCA9685BS"
+  }
+}

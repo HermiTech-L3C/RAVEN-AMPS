@@ -1,0 +1,77 @@
+# Microchip BM83 Bluetooth audio module (MikroE BT Audio 3 Click) in its UART host mode,
+# 115200 8N1. Tulpa only sends commands; the module keeps Microchip's certified radio firmware.
+#
+# Packet: 0xAA, length (2 bytes, opcode + parameters), opcode, parameters, checksum, where the
+# checksum makes the sum of length, opcode, parameters and checksum 0 modulo 256. Every event
+# the module sends is acknowledged with Event_ACK (0x14).
+# Opcodes and action codes follow the BM83 UART command set; check them against Microchip's
+# current document for the module's firmware version before relying on more than play/pause.
+
+const OP_MMI_ACTION = 0x02
+const OP_MUSIC_CONTROL = 0x04
+const OP_EVENT_ACK = 0x14
+const OP_SET_OVERALL_GAIN = 0x23
+
+const MMI_PAIRING = 0x5D          # enter pairing mode
+const MMI_POWER_ON = 0x51
+const MMI_POWER_OFF = 0x52
+const MUSIC_PLAY_PAUSE = 0x07
+const MUSIC_NEXT = 0x09
+const MUSIC_PREV = 0x0A
+
+struct Bm83 {
+    uart: UART
+    rst: GPIO
+    mfb: GPIO
+    mute_pin: GPIO
+    connected: bool = false
+    last_event: int = -1
+
+    fn packet(op: int, params) {
+        let n = 1 + len(params)
+        let body = [(n >> 8) & 0xFF, n & 0xFF, op] + params
+        let sum = 0
+        for b in body { sum += b }
+        [0xAA] + body + [(0x100 - (sum & 0xFF)) & 0xFF]
+    }
+
+    fn send(self, op: int, params) { self.uart.write(Bm83.packet(op, params)) }
+
+    # Reset, then hold MFB high to power the module on.
+    fn begin(self) {
+        self.mute_pin.write(0)
+        self.mfb.write(0)
+        self.rst.write(0); time::sleep(20[ms]); self.rst.write(1)
+        time::sleep(50[ms])
+        self.mfb.write(1); time::sleep(1200[ms])
+        self.send(OP_MMI_ACTION, [0x00, MMI_POWER_ON])
+    }
+
+    fn pair(self) { self.send(OP_MMI_ACTION, [0x00, MMI_PAIRING]) }
+    fn play_pause(self) { self.send(OP_MUSIC_CONTROL, [0x00, MUSIC_PLAY_PAUSE]) }
+    fn next(self) { self.send(OP_MUSIC_CONTROL, [0x00, MUSIC_NEXT]) }
+    fn previous(self) { self.send(OP_MUSIC_CONTROL, [0x00, MUSIC_PREV]) }
+    fn mute(self, on: bool) { self.mute_pin.write(if on { 1 } else { 0 }) }
+
+    # Reads whatever events have arrived, acknowledges them, and tracks the A2DP link.
+    fn poll(self) {
+        while self.uart.available() > 0 {
+            let head = self.uart.read(1)
+            if len(head) == 0 or head[0] != 0xAA { continue }
+            let lh = self.uart.read(2)
+            if len(lh) < 2 { return nil }
+            let n = (lh[0] << 8) | lh[1]
+            let rest = self.uart.read(n + 1)
+            if len(rest) < n + 1 or n < 1 { return nil }
+            let ev = rest[0]
+            self.last_event = ev
+            if ev == 0x01 and n >= 2 {
+                # BTM status: link events report connected / disconnected states
+                let st = rest[1]
+                if st == 0x06 or st == 0x0B { self.connected = true }
+                if st == 0x07 or st == 0x08 or st == 0x0C { self.connected = false }
+            }
+            self.send(OP_EVENT_ACK, [ev])
+        }
+    }
+}

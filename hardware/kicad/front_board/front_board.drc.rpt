@@ -1,0 +1,146 @@
+** Drc report for kicad/front_board/front_board.kicad_pcb **
+** Created on 2026-12-31 14:38:48 **
+
+** Found 40 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(76.1279 mm, 56.3850 mm): Reference 'R31'
+    @(75.8059 mm, 56.7737 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.6402 mm, 60.1475 mm): Line on F.Silkscreen
+    @(75.2313 mm, 60.2700 mm): Reference 'R21'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(96.6000 mm, 85.9500 mm): Reference 'D11'
+    @(95.9361 mm, 85.7695 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(64.1302 mm, 60.1475 mm): Line on F.Silkscreen
+    @(65.3517 mm, 60.3267 mm): Reference 'R29'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(101.6300 mm, 78.7150 mm): Reference 'R16'
+    @(101.3477 mm, 78.5310 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(71.7152 mm, 64.3456 mm): Line on F.Silkscreen
+    @(72.0167 mm, 64.6542 mm): Reference 'R32'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(64.5246 mm, 103.7065 mm): Reference 'R9'
+    @(64.8913 mm, 103.2813 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(76.3012 mm, 87.0000 mm): Reference 'R34'
+    @(75.7537 mm, 86.9123 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(105.7011 mm, 99.6827 mm): Reference 'C11'
+    @(100.7700 mm, 99.2300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(87.3308 mm, 100.0043 mm): Line on F.Silkscreen
+    @(87.3728 mm, 100.3529 mm): Reference 'C2'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.6452 mm, 87.8376 mm): Reference 'R49'
+    @(91.3622 mm, 87.4340 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.8775 mm, 58.1950 mm): Reference 'R5'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(68.6720 mm, 79.8290 mm): Reference 'R39'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(76.3234 mm, 88.5734 mm): Reference 'R35'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(76.3047 mm, 83.1470 mm): Reference 'R43'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(96.6000 mm, 85.9500 mm): Reference 'D11'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(92.8148 mm, 92.8055 mm): Reference 'R50'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(76.1279 mm, 56.3850 mm): Reference 'R31'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(64.3675 mm, 62.5800 mm): Reference 'R3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(101.7200 mm, 87.4420 mm): Reference 'R18'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(78.1000 mm, 101.6860 mm): Reference 'R10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(64.5246 mm, 103.7065 mm): Reference 'R9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(89.2880 mm, 101.8261 mm): Reference 'C6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.6452 mm, 87.8376 mm): Reference 'R49'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(95.7967 mm, 81.2815 mm): Reference 'R54'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2313 mm, 60.2700 mm): Reference 'R21'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(73.0026 mm, 90.9863 mm): Reference 'R38'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(76.7108 mm, 62.5380 mm): Reference 'R22'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(65.3517 mm, 60.3267 mm): Reference 'R29'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(101.6300 mm, 78.7150 mm): Reference 'R16'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(87.3728 mm, 100.3529 mm): Reference 'C2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(74.0476 mm, 82.8147 mm): Reference 'R40'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(72.0167 mm, 64.6542 mm): Reference 'R32'
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(30.3000 mm, 20.3000 mm): Zone [GND] on B.Cu
+    @(90.5400 mm, 110.5400 mm): PTH pad 4 [GND] of J1
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(30.3000 mm, 20.3000 mm): Zone [GND] on F.Cu
+    @(85.9500 mm, 67.1625 mm): Pad 22 [GND] of U1 on F.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(30.3000 mm, 20.3000 mm): Zone [GND] on F.Cu
+    @(90.5400 mm, 110.5400 mm): PTH pad 4 [GND] of J1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(30.0000 mm, 20.0000 mm): Line on Edge.Cuts
+    @(34.0000 mm, 19.8000 mm): Reference 'H1'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(30.0000 mm, 20.0000 mm): Line on Edge.Cuts
+    @(130.0000 mm, 19.8000 mm): Reference 'H2'
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(85.5121 mm, 88.2471 mm): Track [PWM6] on B.Cu, length 0.6217 mm
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(85.5121 mm, 88.2471 mm): Track [PWM6] on F.Cu, length 0.6217 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

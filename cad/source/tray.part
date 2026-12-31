@@ -25,7 +25,8 @@ part "Chassis tray" {
   right_wall = flange(base.right, side_h, flush: true, inset: 14 mm)
 
   // Opening behind the front panel for the display and control board
-  sketch front_window_plan on front_wall.start { win = rect(304 mm, 91 mm, center: [18 mm, 61.5 mm], corner: 4 mm) }
+  // Round notches let the front board's four standoffs pass to the panel
+  sketch front_window_plan on xz(111 mm) { win = rect(304 mm, 91 mm, center: [18 mm, 61.5 mm], corner: 4 mm) + repeat(circle(d: 7.5 mm), at: [[76 mm, 106 mm], [172 mm, 106 mm], [76 mm, 18 mm], [172 mm, 18 mm]]) }
   front_window = cut(front_window_plan)
   // Opening behind the rear panel for the jack and connector bodies
   sketch rear_window_plan on rear_wall.start { win = rect(320 mm, 72 mm, center: [0, 62 mm], corner: 4 mm) }
@@ -39,15 +40,13 @@ part "Chassis tray" {
   cover_nuts = cut(cover_nut_plan)
 
   // why: bare chassis bonding point near the power inlet, so the case ties to the supply's ground; keep paint and anodize off it
-  ground_stud = hole(base.top, at: [-150 mm, 95 mm], d: 4.3 mm)
+  ground_stud = hole(base.top, at: [168 mm, 95 mm], d: 4.3 mm)
   // Holes for M4 self-clinching nuts that take the feet's screws
   foot_holes = hole(base.bottom, at: [[-138 mm, -80 mm], [138 mm, -80 mm], [-138 mm, 80 mm], [138 mm, 80 mm]], d: 5.4 mm)
-  // Standoff holes for the main audio and processor board (200 x 140 mm)
-  main_pcb_holes = hole(base.top, at: grid(center: [-55 mm, 10 mm], count: [2, 2], step: [190 mm, 130 mm]), d: 3.5 mm)
-  // Mounting holes for the power amplifier module and its heatsink
-  amp_holes = hole(base.top, at: grid(center: [125 mm, 10 mm], count: [2, 2], step: [70 mm, 120 mm]), d: 3.5 mm)
-  // Intake slots under the amplifier heatsink
-  sketch vent_plan on base.top { slots = repeat(slot(from: [100 mm, -45 mm], to: [100 mm, 65 mm], width: 5 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0], [50 mm, 0]]) }
+  // Holes for M3 self-clinching standoffs (10 mm) that carry the 220 x 170 mm main board
+  main_pcb_holes = hole(base.top, at: [[-55 mm, 95 mm], [155 mm, 95 mm], [-55 mm, -65 mm], [155 mm, -65 mm], [50 mm, 15 mm]], d: 4.2 mm)
+  // Intake slots under the amplifier and its output inductors
+  sketch vent_plan on base.top { slots = repeat(slot(from: [80 mm, 30 mm], to: [80 mm, 78 mm], width: 5 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0]]) }
   vents = cut(vent_plan)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,0 +1,88 @@
+# RAVEN AMPS front control board, rev A: two push encoders with RGB light rings, the MENU,
+# BACK and HOME keys, the power key with its RGB ring, and a PCA9685 that drives the lights.
+#
+#   tulpa front_board.rav
+#
+# Board: 104 x 96 mm, 2 layers, mounted behind the front panel on four M3 x 10 mm standoffs.
+# Coordinates are board millimetres, KiCad axes, seen from the front of the amplifier
+# (x = case x - 72, y = 110 mm - case height).
+
+import "lib/kit"
+
+let k = kit.new_kit("front_board")
+let b = k.b
+b.power("+3V3", 3.3[V]); b.power("+5V", 5[V]); b.ground("GND")
+
+# ---------------------------------------------------------------- ribbon to the main board (J4 there)
+k.block("header")
+k.add("J1", "Connector_Generic:Conn_02x08_Odd_Even", "MAIN", "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
+      {"1": "+3V3", "2": "+5V", "3": "GND", "4": "GND", "5": "I2C_SDA", "6": "I2C_SCL", "7": "ENC1_A", "8": "ENC1_B",
+       "9": "ENC1_SW", "10": "ENC2_A", "11": "ENC2_B", "12": "ENC2_SW", "13": "KEY_MENU", "14": "KEY_BACK",
+       "15": "KEY_HOME", "16": "KEY_POWER"},
+      mpn: "61201621621", mfr: "Wurth", desc: "Shrouded box header 2x8 2.54 mm, fitted on the back", cost: 0.45)
+k.at("J1", 58, 88, 90, side: "B")
+k.c("10uF", "+5V", "GND", size: "0805")
+k.c("10uF", "+3V3", "GND", size: "0805")
+
+# ---------------------------------------------------------------- inputs: pull-up plus RC debounce for each
+fn debounced(sig) {
+    let raw = sig + "_RAW"
+    k.r("10k", "+3V3", raw)
+    k.r("10k", raw, sig)
+    k.c("10nF", sig, "GND")
+    raw
+}
+k.block("enc1")
+k.add("SW1", "Device:RotaryEncoder_Switch", "Encoder 1", "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      {"A": debounced("ENC1_A"), "B": debounced("ENC1_B"), "C": "GND", "S1": "GND", "S2": debounced("ENC1_SW")},
+      mpn: "PEC11R-4220F-S0024", mfr: "Bourns", desc: "Encoder 24 detents with push switch, 20 mm flatted shaft (EC11 footprint)", cost: 1.80)
+k.at("SW1", 32, 26, 0)
+k.block("enc2")
+k.add("SW2", "Device:RotaryEncoder_Switch", "Encoder 2", "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      {"A": debounced("ENC2_A"), "B": debounced("ENC2_B"), "C": "GND", "S1": "GND", "S2": debounced("ENC2_SW")},
+      mpn: "PEC11R-4220F-S0024", mfr: "Bourns", desc: "Encoder 24 detents with push switch, 20 mm flatted shaft (EC11 footprint)", cost: 1.80)
+k.at("SW2", 32, 74, 0)
+k.block("keys")
+let keys = [["SW3", "KEY_MENU", 14], ["SW4", "KEY_BACK", 32], ["SW5", "KEY_HOME", 50], ["SW6", "KEY_POWER", 76]]
+for kk in keys {
+    k.add(kk[0], "Switch:SW_Push", kk[1], "Button_Switch_SMD:SW_SPST_PTS645", {"1": debounced(kk[1]), "2": "GND"},
+          mpn: "PTS645SM50SMTR92 LFS", mfr: "C&K", desc: "Tactile switch 6 x 6 mm, 5.0 mm tall, SMD", cost: 0.25)
+    k.at(kk[0], 74, kk[2], 0)
+}
+
+# ---------------------------------------------------------------- light driver
+k.block("pwm")
+let pca = {"25": "+3V3", "11": "GND", "29": "GND", "23": "I2C_SCL", "24": "I2C_SDA", "20": "GND", "22": "GND",
+           "26": "GND", "27": "GND", "28": "GND", "1": "GND", "2": "GND", "21": "GND"}
+let chpin = ["3", "4", "5", "6", "7", "8", "9", "10", "12", "13", "14", "15", "16", "17", "18", "19"]
+for ch in 0..9 { pca[chpin[ch]] = "PWM" + str(ch) }
+k.add("U1", "Driver_LED:PCA9685BS", "PCA9685", "Package_DFN_QFN:QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm", pca,
+      nc: chpin[9..16], mpn: "PCA9685BS,118", mfr: "NXP", desc: "16-channel 12-bit PWM LED driver, I2C 0x40, HVQFN-28", cost: 2.30,
+      pwr: ["25"], draw: 0.01[W])
+k.c("100nF", "+3V3", "GND")
+k.c("1uF", "+3V3", "GND")
+
+# ---------------------------------------------------------------- RGB rings: 4 LEDs per ring, common anode on +5 V
+# channels: ring 1 = PWM0-2, ring 2 = PWM3-5, power ring = PWM6-8 (red, green, blue)
+fn ring(group, base, cx, cy, r) {
+    k.block(group)
+    let offs = [[r, r], [0 - r, r], [0 - r, 0 - r], [r, 0 - r]]
+    for o in offs {
+        let ref = k.next_ref("D")
+        k.add(ref, "LED:ASMB-MTB1-0A3A2", "RGB", "LED_SMD:LED_Avago_PLCC4_3.2x2.8mm_CW",
+              {"1": ref + "_RK", "2": ref + "_GK", "3": ref + "_BK", "4": "+5V"},
+              mpn: "ASMB-MTB1-0A3A2", mfr: "Broadcom", desc: "RGB LED common anode, PLCC-4 3.2 x 2.8 mm", cost: 0.30, draw: 0.07[W])
+        k.at(ref, cx + o[0], cy + o[1], 0)
+        k.r("680", ref + "_RK", "PWM" + str(base))
+        k.r("390", ref + "_GK", "PWM" + str(base + 1))
+        k.r("390", ref + "_BK", "PWM" + str(base + 2))
+    }
+}
+ring("ring1", 0, 32, 26, 8.8)
+ring("ring2", 3, 32, 74, 8.8)
+ring("ring_power", 6, 74, 76, 7.4)
+
+k.block("mech")
+k.hole("GND", 4, 4); k.hole("GND", 100, 4); k.hole("GND", 4, 92); k.hole("GND", 100, 92)
+
+k.save()

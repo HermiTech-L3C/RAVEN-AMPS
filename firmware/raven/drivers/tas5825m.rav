@@ -1,0 +1,101 @@
+# TI TAS5825M stereo class D amplifier, I2C control (address 0x4C-0x4F set by the ADR resistor;
+# RAVEN AMPS fits 0 ohm to ground and the firmware finds whichever answers).
+#
+# Register map is paged: write 0x00 = page, 0x7F = book. Everything here lives in book 0, page 0.
+# ~PDN is held low by a pull-down until the firmware has the SGTL5000's clocks running.
+
+const PAGE = 0x00
+const RESET_CTRL = 0x01
+const DEVICE_CTRL1 = 0x02
+const DEVICE_CTRL2 = 0x03
+const SAP_CTRL1 = 0x33
+const DIG_VOL = 0x4C
+const AGAIN = 0x54
+const GPIO_CTRL = 0x60
+const GPIO2_SEL = 0x63
+const CHAN_FAULT = 0x70
+const GLOBAL_FAULT1 = 0x71
+const GLOBAL_FAULT2 = 0x72
+const OT_WARNING = 0x73
+const FAULT_CLEAR = 0x78
+const BOOK = 0x7F
+
+# DEVICE_CTRL2 states
+const DEEP_SLEEP = 0x00
+const SLEEP = 0x01
+const HIZ = 0x02
+const PLAY = 0x03
+const MUTE_BIT = 0x08
+
+struct Tas5825m {
+    bus: I2C
+    pdn: GPIO
+    fault_pin: GPIO
+    ok: bool = false
+    muted: bool = true
+
+    fn select_book0(self) {
+        self.bus.write_reg(PAGE, 0x00)
+        self.bus.write_reg(BOOK, 0x00)
+        self.bus.write_reg(PAGE, 0x00)
+    }
+
+    # Brings the amplifier out of power-down into Hi-Z, then muted play.
+    fn begin(self) -> bool {
+        self.pdn.write(1)
+        time::sleep(10[ms])
+        self.select_book0()
+        self.bus.write_reg(DEVICE_CTRL2, HIZ)
+        time::sleep(5[ms])
+        self.bus.write_reg(DEVICE_CTRL1, 0x00)        # BD modulation, BTL, 768 kHz switching
+        self.bus.write_reg(SAP_CTRL1, 0x02)           # I2S, 24-bit words
+        self.bus.write_reg(AGAIN, 0x00)               # analog gain 0 dB (full scale at PVDD)
+        self.bus.write_reg(GPIO_CTRL, 0x04)           # GPIO2 is an output
+        self.bus.write_reg(GPIO2_SEL, 0x0B)           # GPIO2 = FAULTZ (open drain, pulled up on the board)
+        self.set_volume(-30.0)
+        self.clear_faults()
+        self.bus.write_reg(DEVICE_CTRL2, PLAY | MUTE_BIT)
+        self.ok = true
+        self.muted = true
+        true
+    }
+
+    # Digital volume, 0 dB down to -103 dB in 0.5 dB steps (0x30 = 0 dB, 0xFF = mute).
+    fn set_volume(self, db: float) {
+        let code = clamp(round(0x30 - db * 2.0), 0x30, 0xFF)
+        self.bus.write_reg(DIG_VOL, code)
+    }
+
+    fn mute(self, on: bool) {
+        self.bus.write_reg(DEVICE_CTRL2, PLAY | (if on { MUTE_BIT } else { 0 }))
+        self.muted = on
+    }
+
+    fn standby(self) {
+        self.bus.write_reg(DEVICE_CTRL2, HIZ)
+        self.pdn.write(0)
+        self.ok = false
+        self.muted = true
+    }
+
+    fn faulted(self) -> bool { self.fault_pin.read() == 0 }
+
+    # [channel faults, global 1, global 2, over-temperature warning]
+    fn faults(self) {
+        [self.bus.read_reg(CHAN_FAULT), self.bus.read_reg(GLOBAL_FAULT1),
+         self.bus.read_reg(GLOBAL_FAULT2), self.bus.read_reg(OT_WARNING)]
+    }
+
+    fn clear_faults(self) { self.bus.write_reg(FAULT_CLEAR, 0x80) }
+}
+
+# Finds the amplifier on the bus; returns its address or 0.
+fn find_tas5825m(bus_no: int) -> int {
+    for addr in [0x4C, 0x4D, 0x4E, 0x4F] {
+        let probe = I2C::new(bus_no, addr)
+        let found = false
+        try { probe.read_reg(DEVICE_CTRL2); found = true } catch e { found = false }
+        if found { return addr }
+    }
+    0
+}

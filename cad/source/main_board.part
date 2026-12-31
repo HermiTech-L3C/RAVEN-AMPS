@@ -1,18 +1,45 @@
 partdown 3
-part "Main audio board" {
+part "Main board" {
   material "FR4 PCB" (density: 1850 kg/m3)
   color "#1f4d3a"
   bought
-  // rough: stand-in for the processor, codec and input board; parts not chosen yet
+  designation "RAVEN AMPS main board rev A, 220 x 170 mm, 4 layers (hardware/kicad/main_board)"
 
-  sketch board_plan on xy(11.5 mm) { outline = rect(200 mm, 140 mm, center: [-55 mm, 10 mm], corner: 2 mm) }
-  board = extrude(board_plan, 1.6 mm)
-  // Standoffs to the tray
-  sketch standoff_plan on xy(11.5 mm) { posts = repeat(circle(d: 5 mm), at: grid(center: [-55 mm, 10 mm], count: [2, 2], step: [190 mm, 130 mm])) }
-  standoffs = extrude(standoff_plan, 10 mm, down: true)
-  // rough: tallest parts kept under 25 mm
-  sketch parts_plan on board.end { codec = rect(40 mm, 30 mm, center: [-80 mm, 20 mm]) + rect(30 mm, 30 mm, center: [-20 mm, 30 mm]) + rect(60 mm, 20 mm, center: [-55 mm, -45 mm]) }
-  chips = extrude(parts_plan, 4 mm)
+  param board_t = 1.6 mm "Board thickness"
+  param standoff_h = 10 mm "Standoff height"
+
+  // Board on five M3 standoffs pressed into the tray
+  sketch board_plan on xy(11.5 mm) { outline = rect(220 mm, 170 mm, center: [50 mm, 15 mm], corner: 1 mm) }
+  board = extrude(board_plan, board_t)
+  sketch hole_plan on board.end { holes = repeat(circle(d: 3.2 mm), at: [[-55 mm, 95 mm], [155 mm, 95 mm], [-55 mm, -65 mm], [155 mm, -65 mm], [50 mm, 15 mm]]) }
+  mount_holes = cut(hole_plan)
+  sketch standoff_plan on xy(1.5 mm) { posts = repeat(circle(d: 5.5 mm) - circle(d: 3.2 mm), at: [[-55 mm, 95 mm], [155 mm, 95 mm], [-55 mm, -65 mm], [155 mm, -65 mm], [50 mm, 15 mm]]) }
+  standoffs = extrude(standoff_plan, standoff_h)
+
+  // Amplifier output filter: four 12.5 x 13.5 mm inductors beside the TAS5825M, and the 5 V buck inductor
+  sketch inductor_plan on board.end { coils = repeat(rect(12.5 mm, 13.5 mm, corner: 1 mm), at: [[84 mm, 54 mm], [116 mm, 54 mm]]) + repeat(rect(13.5 mm, 12.5 mm, corner: 1 mm), at: [[92 mm, 70 mm], [108 mm, 70 mm]]) + rect(12.5 mm, 13.5 mm, corner: 1 mm, center: [144.5 mm, 22.8 mm]) }
+  inductors = extrude(inductor_plan, 4.5 mm)
+  // Speaker and 24 V screw terminals at the rear edge, under their panel connectors
+  sketch terminal_plan on board.end { blocks = rect(21.3 mm, 11.2 mm, center: [98.4 mm, 92 mm]) + rect(11.2 mm, 11.2 mm, center: [137.5 mm, 92 mm]) }
+  terminals = extrude(terminal_plan, 13 mm)
+  // 8 A fuse in its clips, and the 220 uF supply capacitor
+  sketch fuse_plan on board.end { fuse = rect(7 mm, 26 mm, center: [154 mm, 70.5 mm]) }
+  fuse = extrude(fuse_plan, 11 mm)
+  sketch cap_plan on board.end { cap = circle(d: 10 mm, center: [142.8 mm, 57.9 mm]) }
+  bulk_cap = extrude(cap_plan, 10.5 mm)
+  // Processor, codec, routing matrix and the other chips
+  sketch chip_plan on board.end { chips = rect(7 mm, 7 mm, center: [50 mm, -18 mm]) + rect(5 mm, 5 mm, center: [40 mm, 10 mm]) + rect(18 mm, 10.5 mm, center: [-3 mm, 47 mm]) + rect(18 mm, 10.5 mm, center: [13 mm, 47 mm]) + rect(5 mm, 5 mm, center: [100 mm, 48 mm]) }
+  chips = extrude(chip_plan, 1.2 mm)
+  // Harness headers: inputs, line out, display, front board ribbon, USB-C
+  sketch header_plan on board.end { hdr = rect(23.4 mm, 5.8 mm, center: [4.7 mm, 94 mm]) + rect(8.4 mm, 5.8 mm, center: [30.5 mm, 94 mm]) + rect(2.5 mm, 20.3 mm, center: [-22 mm, -55.5 mm]) + rect(25 mm, 9 mm, center: [135 mm, -61 mm]) + rect(7.4 mm, 9 mm, center: [-55 mm, 38 mm]) }
+  headers = extrude(header_plan, 9 mm)
+  // mikroBUS sockets and the BT Audio 3 Click (BM83) on them, its end toward the rear window
+  sketch socket_plan on board.end { sockets = repeat(rect(2.5 mm, 20.3 mm), at: [[-52 mm, 69.1 mm], [-29.14 mm, 69.1 mm]]) }
+  sockets = extrude(socket_plan, 8.5 mm)
+  sketch click_plan on xy(21.6 mm) { click = rect(25.4 mm, 57.15 mm, center: [-40.57 mm, 52.4 mm], corner: 1 mm) }
+  click = extrude(click_plan, 1.6 mm)
+  sketch jack_plan on board.end { jack = rect(12.5 mm, 14.5 mm, center: [-14 mm, 86 mm]) }
+  bt_jack = extrude(jack_plan, 5 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

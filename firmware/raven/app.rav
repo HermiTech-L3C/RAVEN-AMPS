@@ -1,0 +1,305 @@
+# RAVEN AMPS head firmware, written in Tulpa for the main board's RP2040.
+#
+# Runs the whole amplifier: the four input channels' levels, pan and noise gates (PGA4311
+# matrix), the SGTL5000 DSP (five-band EQ and output limiter), the TAS5825M power stage with
+# its fault, temperature and supply protection, the Bluetooth module, the 7 inch screen, the
+# encoders, keys and light rings.
+#
+#   tulpa run --virtual-time app.rav           # on the simulator (devices read as idle)
+#   cmake -B build && cmake --build build      # firmware: build/raven.uf2 (see README.md)
+
+from "drivers/sgtl5000" import Sgtl5000, EQ_BANDS_HZ
+from "drivers/tas5825m" import Tas5825m, find_tas5825m
+from "drivers/pga4311" import Pga4311Pair
+from "drivers/ra8875" import Ra8875, BLACK, WHITE, GREY, DARK, RAVEN, GREEN, AMBER, RED, CYAN
+from "drivers/bm83" import Bm83
+from "drivers/front" import Encoder, Key, Lights
+from "std/drivers/pca9685" import Pca9685
+from "std/drivers/mcp3008" import Mcp3008
+import "ui"
+
+const VERSION = "1.0.0"
+
+# ---------------------------------------------------------------- pins (main board rev A)
+const PIN_BT_RST = 2
+const PIN_BT_MFB = 3
+const PIN_ENC1_A = 6
+const PIN_ENC1_B = 7
+const PIN_ENC1_SW = 8
+const PIN_ENC2_A = 9
+const PIN_LCD_CS = 13
+const PIN_LCD_RST = 14
+const PIN_PGA_CS = 15
+const PIN_ENC2_B = 16
+const PIN_ENC2_SW = 17
+const PIN_KEY_MENU = 18
+const PIN_KEY_BACK = 19
+const PIN_AMP_FAULT = 20
+const PIN_KEY_HOME = 21
+const PIN_AMP_PDN = 22
+const PIN_KEY_POWER = 23
+const PIN_ADC_CS = 24
+const PIN_LED = 25
+const PIN_BT_MOD = 26
+const PIN_BT_MUTE = 27
+
+# ---------------------------------------------------------------- limits
+const PVDD_MIN = 20.0       # V: below this the supply is sagging or wrong
+const PVDD_MAX = 26.0       # V: above this the TAS5825M is near its 26.4 V limit
+const TEMP_WARN = 75.0      # C at the NTC: volume backs off
+const TEMP_TRIP = 90.0      # C: amplifier mutes
+
+# ---------------------------------------------------------------- devices
+let i2c_codec = I2C::new(0, 0x0A)
+let codec = Sgtl5000(bus: i2c_codec)
+let amp_pdn = GPIO::new(PIN_AMP_PDN, "out")
+amp_pdn.write(0)
+let amp_fault = GPIO::new(PIN_AMP_FAULT, "in")
+let led = GPIO::new(PIN_LED, "out")
+let lcd = Ra8875(spi: SPI::new(1, PIN_LCD_CS), rst: GPIO::new(PIN_LCD_RST, "out"))
+let matrix = Pga4311Pair(spi: SPI::new(1, PIN_PGA_CS))
+let adc = Mcp3008(spi: SPI::new(1, PIN_ADC_CS), vref: 3.3[V])
+let bt = Bm83(uart: UART::new("uart0", 115200), rst: GPIO::new(PIN_BT_RST, "out"),
+              mfb: GPIO::new(PIN_BT_MFB, "out"), mute_pin: GPIO::new(PIN_BT_MUTE, "out"))
+let bt_mod = GPIO::new(PIN_BT_MOD, "out")
+bt_mod.write(0)
+let enc_sel = Encoder(a: GPIO::new(PIN_ENC1_A, "in"), b: GPIO::new(PIN_ENC1_B, "in"), sw: GPIO::new(PIN_ENC1_SW, "in"))
+let enc_val = Encoder(a: GPIO::new(PIN_ENC2_A, "in"), b: GPIO::new(PIN_ENC2_B, "in"), sw: GPIO::new(PIN_ENC2_SW, "in"))
+let key_menu = Key(pin: GPIO::new(PIN_KEY_MENU, "in"))
+let key_back = Key(pin: GPIO::new(PIN_KEY_BACK, "in"))
+let key_home = Key(pin: GPIO::new(PIN_KEY_HOME, "in"))
+let key_power = Key(pin: GPIO::new(PIN_KEY_POWER, "in"))
+let lights = Lights(pwm: Pca9685(I2C::new(0, 0x40)))
+
+# ---------------------------------------------------------------- the mix
+let s = ui.Settings()
+let meters = ui.Meters()
+let amp = nil
+
+machine Power {
+    state Booting {
+        on ready => Muted
+        on fail => Fault
+    }
+    state Muted {
+        on play => Playing
+        on fault => Fault
+        on sleep => Standby
+    }
+    state Playing {
+        on mute => Muted
+        on fault => Fault
+        on sleep => Standby
+    }
+    state Fault {
+        on clear => Muted
+        on sleep => Standby
+    }
+    state Standby {
+        on wake => Booting
+    }
+}
+let power = Power()
+let fault_text = ""
+
+# Speakers are only live while the machine says Playing.
+always not (power.state != "Playing" and amp != nil and amp.ok and not amp.muted) else {
+    amp.mute(true)
+}
+
+fn apply_matrix() {
+    for ch in 0..4 {
+        let c = s.channels[ch]
+        if c.muted or c.gated {
+            matrix.set(ch, -100.0, -100.0)
+        } else {
+            # constant-power pan: -3 dB each side at centre
+            let p = (c.pan + 1.0) / 2.0
+            let l = c.level + 20.0 * log10(max(0.001, cos(p * 1.5707963)))
+            let r = c.level + 20.0 * log10(max(0.001, sin(p * 1.5707963)))
+            matrix.set(ch, l, r)
+        }
+    }
+    matrix.flush()
+}
+
+fn apply_master() {
+    if amp != nil and amp.ok {
+        let back_off = if meters.temp_c > TEMP_WARN { (meters.temp_c - TEMP_WARN) * 1.0 } else { 0.0 }
+        amp.set_volume(s.master - back_off)
+    }
+}
+
+fn apply_eq() {
+    if codec.ok {
+        for i in 0..5 { codec.set_eq(i, s.eq[i]) }
+        codec.limiter(s.limiter, -3.0)
+    }
+}
+
+fn start_audio() -> bool {
+    let codec_ok = false
+    try { codec_ok = codec.begin() } catch e { codec_ok = false }
+    if not codec_ok { fault_text = "codec not answering"; return false }
+    let addr = find_tas5825m(0)
+    if addr == 0 { fault_text = "amplifier not answering"; return false }
+    amp = Tas5825m(bus: I2C::new(0, addr), pdn: amp_pdn, fault_pin: amp_fault)
+    amp.begin()
+    apply_eq()
+    apply_matrix()
+    apply_master()
+    true
+}
+
+# ---------------------------------------------------------------- protection
+fn check_protection() {
+    if amp == nil or not amp.ok { return nil }
+    if amp.faulted() {
+        let f = amp.faults()
+        fault_text = f"amp fault {hex(f[0])} {hex(f[1])} {hex(f[2])}"
+        amp.mute(true)
+        power.send("fault")
+        return nil
+    }
+    if meters.pvdd_v < PVDD_MIN or meters.pvdd_v > PVDD_MAX {
+        fault_text = f"supply {meters.pvdd_v:.1f} V out of range"
+        amp.mute(true)
+        power.send("fault")
+        return nil
+    }
+    if meters.temp_c > TEMP_TRIP {
+        fault_text = f"amp too hot {meters.temp_c:.0f} C"
+        amp.mute(true)
+        power.send("fault")
+    }
+}
+
+fn try_clear_fault() {
+    if amp == nil { return nil }
+    amp.clear_faults()
+    time::sleep(20[ms])
+    if not amp.faulted() and meters.pvdd_v >= PVDD_MIN and meters.pvdd_v <= PVDD_MAX and meters.temp_c < TEMP_WARN {
+        fault_text = ""
+        power.send("clear")
+    }
+}
+
+# ---------------------------------------------------------------- noise gates
+fn run_gates(dt: float) {
+    let changed = false
+    for ch in 0..4 {
+        let c = s.channels[ch]
+        if not c.gate_on {
+            if c.gated { c.gated = false; changed = true }
+            continue
+        }
+        let open = meters.level_db[ch] > c.gate_db
+        if open {
+            c.gate_hold = 0.25
+            if c.gated { c.gated = false; changed = true }
+        } else {
+            c.gate_hold -= dt
+            if c.gate_hold <= 0.0 and not c.gated { c.gated = true; changed = true }
+        }
+    }
+    if changed { apply_matrix() }
+}
+
+# ---------------------------------------------------------------- lights
+fn update_lights() {
+    if power.state == "Standby" {
+        lights.ring(0, 0, 0, 0); lights.ring(1, 0, 0, 0); lights.ring(2, 40, 0, 0)
+        return nil
+    }
+    let accent = if power.state == "Fault" { [255, 0, 0] } else if power.state == "Muted" { [255, 140, 0] } else { [138, 107, 255] }
+    let sel = if ui.editing(s) { [0, 255, 200] } else { accent }
+    lights.ring(0, accent[0], accent[1], accent[2])
+    lights.ring(1, sel[0], sel[1], sel[2])
+    lights.ring(2, accent[0], accent[1], accent[2])
+}
+
+# ---------------------------------------------------------------- boot
+print(f"RAVEN AMPS {VERSION} (Tulpa) starting")
+led.write(1)
+let screen_ok = false
+try { screen_ok = lcd.begin() } catch e { print("screen:", e) }
+if screen_ok { ui.splash(lcd, VERSION) }
+let lights_ok = false
+try { lights.begin(); lights_ok = true } catch e { print("lights:", e) }
+try { matrix.begin() } catch e { print("matrix:", e) }
+try { adc.init() } catch e { print("adc:", e) }
+try { bt.begin() } catch e { print("bluetooth:", e) }
+enc_sel.begin(); enc_val.begin()
+meters.read(adc)
+if start_audio() { power.send("ready") } else { power.send("fail") }
+print("state:", power.state, fault_text)
+if screen_ok { ui.draw_page(lcd, s, meters, power.state, fault_text, bt.connected) }
+if lights_ok { update_lights() }
+
+# ---------------------------------------------------------------- main loop, 2 ms tick
+let tick = 0
+let last_state = power.state
+every!(2[ms], {
+    tick += 1
+    # controls, every tick
+    let d_sel = enc_sel.poll()
+    let d_val = enc_val.poll()
+    let redraw = false
+    if d_sel != 0 { ui.move(s, d_sel); redraw = true }
+    if d_val != 0 {
+        let what = ui.adjust(s, d_val)
+        if what == "matrix" { apply_matrix() }
+        if what == "master" { apply_master() }
+        if what == "eq" { apply_eq() }
+        if what == "pair" { bt.pair() }
+        redraw = true
+    }
+    if enc_sel.pressed() {
+        let what = ui.press_select(s)
+        if what == "matrix" { apply_matrix() }
+        redraw = true
+    }
+    if enc_val.pressed() { s.fine = not s.fine; redraw = true }
+    if key_menu.pressed() { ui.next_page(s); redraw = true }
+    if key_back.pressed() { ui.prev_page(s); redraw = true }
+    if key_home.pressed() {
+        if power.state == "Fault" { try_clear_fault() }
+        else if power.state == "Muted" { amp.mute(false); power.send("play") }
+        else if power.state == "Playing" { amp.mute(true); power.send("mute") }
+        ui.home(s)
+        redraw = true
+    }
+    if key_power.pressed() {
+        if power.state == "Standby" {
+            power.send("wake")
+            lcd.backlight(255)
+            if start_audio() { power.send("ready") } else { power.send("fail") }
+        } else {
+            if amp != nil { amp.standby() }
+            matrix.mute_all()
+            power.send("sleep")
+            lcd.backlight(0)
+        }
+        redraw = true
+    }
+    # meters and protection, every 20 ms
+    if tick % 10 == 0 and power.state != "Standby" {
+        meters.read(adc)
+        check_protection()
+        run_gates(0.02)
+        bt.poll()
+    }
+    # screen, every 60 ms; lights when the state changes
+    if screen_ok and power.state != "Standby" {
+        if redraw or power.state != last_state {
+            ui.draw_page(lcd, s, meters, power.state, fault_text, bt.connected)
+        } else if tick % 30 == 0 {
+            ui.draw_meters(lcd, s, meters)
+        }
+    }
+    if power.state != last_state or redraw {
+        if lights_ok { update_lights() }
+        last_state = power.state
+    }
+    if tick % 250 == 0 { led.toggle() }
+})

@@ -1,0 +1,42 @@
+# Two TI PGA4311 four-channel volume controls in a daisy chain, the RAVEN AMPS routing matrix:
+# the left-send chip (U13) and the right-send chip (U14) each get the four buffered inputs, so a
+# channel's two gains are its level and its pan. The serial port runs at 5 V behind 74AHCT1G125
+# buffers; the chain shifts 64 bits per update, right chip first.
+#
+# Gain code N: 0 = mute, otherwise gain = 31.5 dB - 0.5 dB x (255 - N); 192 = 0 dB.
+
+struct Pga4311Pair {
+    spi: SPI
+    left = [0, 0, 0, 0]        # gain codes, channel 1-4
+    right = [0, 0, 0, 0]
+
+    fn begin(self) {
+        self.spi.set_mode(0)
+        self.spi.set_speed(1000000)
+        self.mute_all()
+    }
+
+    fn code_for(db: float) -> int {
+        if db <= -95.5 { return 0 }
+        clamp(round(255.0 - (31.5 - db) * 2.0), 1, 255)
+    }
+
+    fn set(self, channel: int, left_db: float, right_db: float)
+        require channel >= 0 and channel <= 3
+    {
+        self.left[channel] = Pga4311Pair.code_for(left_db)
+        self.right[channel] = Pga4311Pair.code_for(right_db)
+    }
+
+    fn mute_all(self) {
+        for i in 0..4 { self.left[i] = 0; self.right[i] = 0 }
+        self.flush()
+    }
+
+    # Each chip takes channel 4 first: [ch4, ch3, ch2, ch1]. The first word out ends up in the
+    # far chip (right send).
+    fn flush(self) {
+        return self.spi.transfer([self.right[3], self.right[2], self.right[1], self.right[0],
+                           self.left[3], self.left[2], self.left[1], self.left[0]])
+    }
+}

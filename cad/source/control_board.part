@@ -1,15 +1,24 @@
 partdown 3
-part "Control board" {
+part "Front control board" {
   material "FR4 PCB" (density: 1850 kg/m3)
   color "#1f4d3a"
   bought
-  // rough: stand-in for the board that carries the encoders, keys and LEDs
+  designation "RAVEN AMPS front board rev A, 104 x 96 mm, 2 layers (hardware/kicad/front_board)"
 
-  sketch board_plan on xz(102 mm) { outline = rect(104 mm, 96 mm, center: [124 mm, 62 mm], corner: 2 mm) }
+  // Board 10 mm behind the panel on four M3 standoffs; switches and encoders face the panel
+  sketch board_plan on xz(101 mm) { outline = rect(104 mm, 96 mm, center: [124 mm, 62 mm], corner: 2 mm) - repeat(circle(d: 3.2 mm), at: [[76 mm, 106 mm], [172 mm, 106 mm], [76 mm, 18 mm], [172 mm, 18 mm]]) }
   board = extrude(board_plan, 1.6 mm, down: true)
-  // Encoder bodies on the board, reaching the panel
-  sketch enc_plan on board.start { encoders = repeat(rect(12 mm, 13 mm), at: [[104 mm, 84 mm], [104 mm, 36 mm]]) }
-  encoders = extrude(enc_plan, 7.5 mm)
+  sketch standoff_plan on xz(101 mm) { posts = repeat(circle(d: 5.5 mm) - circle(d: 3.2 mm), at: [[76 mm, 106 mm], [172 mm, 106 mm], [76 mm, 18 mm], [172 mm, 18 mm]]) }
+  standoffs = extrude(standoff_plan, 10 mm)
+  // Encoder bodies under the knobs
+  sketch enc_plan on xz(101 mm) { encoders = repeat(rect(12 mm, 13 mm), at: [[104 mm, 84 mm], [104 mm, 36 mm]]) }
+  encoders = extrude(enc_plan, 6.5 mm)
+  // Tactile switches under the MENU, BACK, HOME and power keys (5 mm tall)
+  sketch switch_plan on xz(101 mm) { switches = repeat(rect(6 mm, 6 mm), at: [[146 mm, 96 mm], [146 mm, 78 mm], [146 mm, 60 mm], [146 mm, 34 mm]]) }
+  switches = extrude(switch_plan, 5 mm)
+  // Ribbon header on the back, toward the main board
+  sketch header_plan on xz(99.4 mm) { hdr = rect(9 mm, 25 mm, center: [130 mm, 22 mm]) }
+  header = extrude(header_plan, 9 mm, down: true)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

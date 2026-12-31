@@ -1,0 +1,110 @@
+# NXP SGTL5000 codec with audio DSP, over I2C (address 0x0A with CTRL_ADR0_CS low).
+# 16-bit register addresses and 16-bit values, most significant byte first.
+#
+# RAVEN AMPS wiring: 12.288 MHz oscillator on SYS_MCLK (256 x 48 kHz, no PLL), VDDA and VDDIO
+# at 3.3 V, VDDD from the chip's own regulator, LINEIN from the analog mixer, LINEOUT to the
+# rear XLR, I2S master into the TAS5825M. Signal path: ADC -> DAP (EQ + limiter) -> I2S out and
+# DAC (line out).
+
+const CHIP_ID = 0x0000
+const CHIP_DIG_POWER = 0x0002
+const CHIP_CLK_CTRL = 0x0004
+const CHIP_I2S_CTRL = 0x0006
+const CHIP_SSS_CTRL = 0x000A
+const CHIP_ADCDAC_CTRL = 0x000E
+const CHIP_DAC_VOL = 0x0010
+const CHIP_ANA_ADC_CTRL = 0x0020
+const CHIP_ANA_HP_CTRL = 0x0022
+const CHIP_ANA_CTRL = 0x0024
+const CHIP_LINREG_CTRL = 0x0026
+const CHIP_REF_CTRL = 0x0028
+const CHIP_LINE_OUT_CTRL = 0x002C
+const CHIP_LINE_OUT_VOL = 0x002E
+const CHIP_ANA_POWER = 0x0030
+const CHIP_SHORT_CTRL = 0x003C
+const DAP_CONTROL = 0x0100
+const DAP_AUDIO_EQ = 0x0108
+const DAP_EQ_BAND0 = 0x0116
+const DAP_MAIN_CHAN = 0x0120
+const DAP_AVC_CTRL = 0x0124
+const DAP_AVC_THRESHOLD = 0x0126
+const DAP_AVC_ATTACK = 0x0128
+const DAP_AVC_DECAY = 0x012A
+
+# Graphic EQ centre frequencies of the DAP's five bands
+const EQ_BANDS_HZ = [115, 330, 990, 3000, 9900]
+
+struct Sgtl5000 {
+    bus: I2C
+    ok: bool = false
+
+    fn write(self, reg: int, value: int) {
+        self.bus.write([(reg >> 8) & 0xFF, reg & 0xFF, (value >> 8) & 0xFF, value & 0xFF])
+    }
+
+    fn read(self, reg: int) -> int {
+        let r = self.bus.write_read([(reg >> 8) & 0xFF, reg & 0xFF], 2)
+        (r[0] << 8) | r[1]
+    }
+
+    fn modify(self, reg: int, mask: int, value: int) {
+        self.write(reg, (self.read(reg) & (0xFFFF ^ mask)) | (value & mask))
+    }
+
+    # CHIP_ID reads 0xA0nn (nn = revision).
+    fn probe(self) -> bool { (self.read(CHIP_ID) >> 8) == 0xA0 }
+
+    # Power-up sequence from the SGTL5000 data sheet, for an internal VDDD and 3.3 V VDDA/VDDIO.
+    fn begin(self) -> bool {
+        if not self.probe() { return false }
+        self.write(CHIP_LINREG_CTRL, 0x0008)      # VDDD = 1.2 V from the internal regulator
+        self.write(CHIP_ANA_POWER, 0x7260)        # internal regulator on, startup supplies on
+        self.write(CHIP_LINREG_CTRL, 0x006C)      # VDDA and VDDIO above 3.1 V: charge pump from VDDIO
+        self.write(CHIP_REF_CTRL, 0x01F2)         # VAG = 1.575 V (VDDA / 2), bias -12.5 %
+        self.write(CHIP_LINE_OUT_CTRL, 0x0322)    # line out reference 1.65 V, 0.36 mA bias
+        self.write(CHIP_REF_CTRL, 0x01F3)         # slow VAG ramp: no pop
+        self.write(CHIP_SHORT_CTRL, 0x1106)
+        self.write(CHIP_ANA_CTRL, 0x0137)         # everything muted while it powers up
+        self.write(CHIP_ANA_POWER, 0x6AFF)        # line out, ADC, DAC, VAG, reference on; startup supplies off
+        self.write(CHIP_DIG_POWER, 0x0073)        # I2S in/out, DAP, DAC, ADC
+        time::sleep(400[ms])
+        self.write(CHIP_LINE_OUT_VOL, 0x0E0E)     # 40 log(VAG / LO_VAG) + 15 for 1.575 / 1.65 V
+        self.write(CHIP_CLK_CTRL, 0x0008)         # 48 kHz, MCLK = 256 Fs
+        self.write(CHIP_I2S_CTRL, 0x0090)         # master, 64 Fs bit clock, 24-bit I2S
+        self.write(CHIP_SSS_CTRL, 0x0033)         # ADC -> DAP; DAP -> I2S out and DAC
+        self.write(CHIP_ANA_ADC_CTRL, 0x0000)     # line-in analog gain 0 dB
+        self.write(DAP_CONTROL, 0x0001)           # DAP on
+        self.write(DAP_AUDIO_EQ, 0x0003)          # five-band graphic EQ
+        for i in 0..5 { self.set_eq(i, 0.0) }
+        self.write(DAP_MAIN_CHAN, 0x8000)         # 100 %
+        self.limiter(true, -6.0)
+        self.write(CHIP_DAC_VOL, 0x3C3C)          # DAC 0 dB
+        self.write(CHIP_ADCDAC_CTRL, 0x0000)      # unmute the DAC
+        self.write(CHIP_ANA_CTRL, 0x0026)         # line in selected, zero-cross on, HP muted, line out on
+        self.ok = true
+        true
+    }
+
+    # Band 0-4 gain in dB, -11.75 to +12 in 0.25 dB steps (0x2F = 0 dB).
+    fn set_eq(self, band: int, db: float)
+        require band >= 0 and band <= 4
+    {
+        let code = clamp(round(db * 4.0) + 0x2F, 0, 0x5F)
+        self.write(DAP_EQ_BAND0 + 2 * band, code)
+    }
+
+    # Automatic volume control used as a peak limiter: threshold in dBFS (0 to -96).
+    fn limiter(self, on: bool, threshold_db: float) {
+        let t = clamp(threshold_db, -96.0, 0.0)
+        let code = clamp(round(20840.0 * 10.0 ** (t / 20.0)), 0, 0xFFFF)   # 0.636 x 2^15 x 10^(dB/20): 0x1473 = -12 dB
+        self.write(DAP_AVC_THRESHOLD, code)
+        self.write(DAP_AVC_ATTACK, 0x0028)        # 32 dB/s attack
+        self.write(DAP_AVC_DECAY, 0x0050)         # 4 dB/s decay
+        self.write(DAP_AVC_CTRL, if on { 0x0001 } else { 0x0000 })
+    }
+
+    # Line-out mute (the speakers are muted at the amplifier).
+    fn mute_line_out(self, muted: bool) {
+        self.modify(CHIP_ANA_CTRL, 0x0100, if muted { 0x0100 } else { 0 })
+    }
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Display controller" {
+  material "FR4 PCB" (density: 1850 kg/m3)
+  color "#2a3550"
+  bought
+  designation "Adafruit 1590 RA8875 driver board, taped to the back of the display"
+
+  sketch board_plan on xz(103.2 mm) { outline = rect(61 mm, 46 mm, center: [-22 mm, 62 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm, down: true)
+  sketch parts_plan on xz(101.6 mm) { chips = rect(30 mm, 20 mm, center: [-22 mm, 64 mm]) }
+  chips = extrude(parts_plan, 3 mm, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -15,7 +15,7 @@ part "Key cap" {
   flange = extrude(flange_plan, 1.4 mm, down: true)
   // Plunger that presses the tactile switch on the control board
   sketch plunger_plan on cap.start { stem = circle(d: 4 mm) }
-  plunger = extrude(plunger_plan, 2 mm)
+  plunger = extrude(plunger_plan, 3.3 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

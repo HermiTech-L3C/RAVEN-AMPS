@@ -1,0 +1,7 @@
+# Router and editor scratch files
+*.dsn
+*.ses
+*.freerouting.log
+*.kicad_prl
+fp-info-cache
+*-backups/

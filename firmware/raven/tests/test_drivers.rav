@@ -1,0 +1,94 @@
+# Driver and UI tests on Tulpa's simulated board:  tulpa test tests/test_drivers.rav
+from "../drivers/sgtl5000" import Sgtl5000
+from "../drivers/tas5825m" import Tas5825m
+from "../drivers/pga4311" import Pga4311Pair
+from "../drivers/bm83" import Bm83
+from "../drivers/front" import Encoder
+import "../ui"
+
+define_test!(pga_gain_codes, {
+    assert_eq!(Pga4311Pair.code_for(0.0), 192)
+    assert_eq!(Pga4311Pair.code_for(31.5), 255)
+    assert_eq!(Pga4311Pair.code_for(-6.0), 180)
+    assert_eq!(Pga4311Pair.code_for(-100.0), 0)
+})
+
+define_test!(pga_chain_order, {
+    let m = Pga4311Pair(spi: SPI::new(1, 15))
+    m.set(0, 0.0, -6.0)
+    m.set(3, -100.0, 12.0)
+    # right chip first, channel 4 first in each word
+    assert_eq!(m.flush(), [216, 0, 0, 180, 0, 0, 0, 192])
+})
+
+define_test!(bm83_packet_checksum, {
+    let p = Bm83.packet(0x02, [0x00, 0x5D])
+    assert_eq!(p, [0xAA, 0x00, 0x03, 0x02, 0x00, 0x5D, 0x9E])
+    let sum = 0
+    for b in p[1..len(p)] { sum += b }
+    assert_eq!(sum % 256, 0)
+})
+
+define_test!(sgtl5000_eq_register, {
+    let c = Sgtl5000(bus: I2C::new(0, 0x0A))
+    c.set_eq(0, 0.0)
+    # 16-bit register 0x0116 <- 0x002F (0 dB): the simulated bus files bytes after the first under it
+    assert_eq!(sim::i2c_get(0x0A, 0x01, 3, 0), [0x16, 0x00, 0x2F])
+    c.set_eq(4, 12.0)
+    assert_eq!(sim::i2c_get(0x0A, 0x01, 3, 0), [0x1E, 0x00, 0x5F])
+})
+
+define_test!(tas5825m_volume_and_mute, {
+    let a = Tas5825m(bus: I2C::new(0, 0x4C), pdn: GPIO::new(22, "out"), fault_pin: GPIO::new(20, "in"))
+    a.set_volume(-30.0)
+    assert_eq!(sim::i2c_get(0x4C, 0x4C, 1, 0), [0x6C])
+    a.set_volume(6.0)                       # clamps at 0 dB
+    assert_eq!(sim::i2c_get(0x4C, 0x4C, 1, 0), [0x30])
+    a.mute(true)
+    assert_eq!(sim::i2c_get(0x4C, 0x03, 1, 0), [0x0B])
+    a.mute(false)
+    assert_eq!(sim::i2c_get(0x4C, 0x03, 1, 0), [0x03])
+})
+
+define_test!(encoder_counts_detents, {
+    sim::gpio_input(6, 1); sim::gpio_input(7, 1)
+    let e = Encoder(a: GPIO::new(6, "in"), b: GPIO::new(7, "in"), sw: GPIO::new(8, "in"))
+    e.begin()
+    let total = 0
+    # one detent clockwise: 11 -> 10 -> 00 -> 01 -> 11
+    for ab in [[1, 0], [0, 0], [0, 1], [1, 1]] {
+        sim::gpio_input(6, ab[0]); sim::gpio_input(7, ab[1])
+        total += e.poll()
+    }
+    assert_eq!(abs(total), 1)
+})
+
+define_test!(ui_edits_and_wraps, {
+    let s = ui.Settings()
+    assert_eq!(ui.adjust(s, 1), "matrix")
+    assert_eq!(s.channels[0].level, 2.0)
+    ui.move(s, 1)
+    ui.adjust(s, -3)
+    assert!(s.channels[0].pan < -0.29 and s.channels[0].pan > -0.31)
+    ui.move(s, 7)
+    assert_eq!(s.sel, 8)
+    assert_eq!(ui.adjust(s, 50), "master")
+    assert_eq!(s.master, 0.0)
+    ui.move(s, 1)
+    assert_eq!(s.sel, 0)
+    ui.press_select(s)
+    assert!(s.channels[0].muted)
+    ui.next_page(s); ui.next_page(s); ui.next_page(s); ui.next_page(s)
+    assert_eq!(s.page, 0)
+})
+
+define_test!(meter_conversions, {
+    let m = ui.Meters()
+    assert_eq!(ui.Meters.peak_db(512), -90.0)
+    assert!(abs(ui.Meters.peak_db(0)) < 0.01)
+    assert!(abs(677.0 * 3.3 / 1023.0 * 11.0 - 24.02) < 0.01)
+    let raw = 512
+    let rn = 10000.0 * float(raw) / float(1023 - raw)
+    let t = 1.0 / (1.0 / 298.15 + log(rn / 10000.0) / 3380.0) - 273.15
+    assert!(abs(t - 25.0) < 0.2)
+})

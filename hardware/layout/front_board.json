@@ -1,0 +1,88 @@
+{
+  "size": [
+    104,
+    96
+  ],
+  "layers": 2,
+  "edge": 1.0,
+  "margin_ic": 1.0,
+  "margin_small": 0.3,
+  "anchors": {
+    "header": [
+      58,
+      82
+    ],
+    "enc1": [
+      32,
+      26
+    ],
+    "enc2": [
+      32,
+      74
+    ],
+    "keys": [
+      74,
+      40
+    ],
+    "pwm": [
+      54,
+      50
+    ],
+    "ring1": [
+      32,
+      26
+    ],
+    "ring2": [
+      32,
+      74
+    ],
+    "ring_power": [
+      74,
+      76
+    ],
+    "mech": [
+      50,
+      50
+    ]
+  },
+  "zones": [
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "priority": 0
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "priority": 0
+    }
+  ],
+  "offsets": {
+    "SW1": [
+      7.5,
+      2.5
+    ],
+    "SW2": [
+      7.5,
+      2.5
+    ]
+  },
+  "netclasses": {
+    "Default": {
+      "clearance": 0.2,
+      "track_width": 0.25,
+      "via_diameter": 0.6,
+      "via_drill": 0.3
+    },
+    "Power": {
+      "clearance": 0.2,
+      "track_width": 0.5,
+      "via_diameter": 0.7,
+      "via_drill": 0.35,
+      "nets": [
+        "+5V"
+      ]
+    }
+  },
+  "plane_nets": []
+}
