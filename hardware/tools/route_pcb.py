@@ -52,6 +52,17 @@ def import_ses(board, ses):
     scale = {'um': 1e-3, 'mm': 1.0, 'mil': 0.0254}[str(res[1])] / float(res[2])   # file unit -> mm
     to = lambda v: pcbnew.FromMM(float(v) * scale)
     layer_ids = {board.GetLayerName(l): l for l in range(pcbnew.PCB_LAYER_ID_COUNT)}
+    # Freerouting writes back every wire, including the ones already on the board (locked tracks,
+    # or an earlier pass when re-run to finish the last connections), so skip exact duplicates.
+    def tkey(a, b, layer, net):
+        return (min(a, b), max(a, b), layer, net)
+    have = set()
+    for t in board.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            p = t.GetPosition(); have.add(('via', p.x // 1000, p.y // 1000, t.GetNetname()))
+        else:
+            a, b = t.GetStart(), t.GetEnd()
+            have.add(tkey((a.x // 1000, a.y // 1000), (b.x // 1000, b.y // 1000), t.GetLayer(), t.GetNetname()))
     n_tr = n_via = 0
     for net in find(find1(routes, 'network_out'), 'net'):
         ni = board.FindNet(str(net[1]))
@@ -63,6 +74,10 @@ def import_ses(board, ses):
             width = to(path[2])
             pts = [(to(path[i]), -to(path[i + 1])) for i in range(3, len(path) - 1, 2)]
             for a, b in zip(pts, pts[1:]):
+                k = tkey((a[0] // 1000, a[1] // 1000), (b[0] // 1000, b[1] // 1000), layer, str(net[1]))
+                if k in have:
+                    continue
+                have.add(k)
                 t = pcbnew.PCB_TRACK(board)
                 t.SetStart(pcbnew.VECTOR2I(*a)); t.SetEnd(pcbnew.VECTOR2I(*b))
                 t.SetWidth(width); t.SetLayer(layer); t.SetNet(ni)
@@ -70,8 +85,12 @@ def import_ses(board, ses):
         for v in find(net, 'via'):
             m = re.search(r'_(\d+):(\d+)_um', str(v[1]))
             dia, drill = (int(m.group(1)) / 1000.0, int(m.group(2)) / 1000.0) if m else (0.6, 0.3)
+            vx, vy = to(v[2]), -to(v[3])
+            if ('via', vx // 1000, vy // 1000, str(net[1])) in have:
+                continue
+            have.add(('via', vx // 1000, vy // 1000, str(net[1])))
             via = pcbnew.PCB_VIA(board)
-            via.SetPosition(pcbnew.VECTOR2I(to(v[2]), -to(v[3])))
+            via.SetPosition(pcbnew.VECTOR2I(vx, vy))
             via.SetWidth(pcbnew.FromMM(dia)); via.SetDrill(pcbnew.FromMM(drill))
             via.SetViaType(pcbnew.VIATYPE_THROUGH)
             via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
@@ -84,6 +103,7 @@ def main():
     passes = int(sys.argv[sys.argv.index('--passes') + 1]) if '--passes' in sys.argv else 40
     # Freerouting 2.1 keeps going past -mp while it can still improve; its job timeout is what ends it
     minutes = int(sys.argv[sys.argv.index('--minutes') + 1]) if '--minutes' in sys.argv else 30
+    threads = sys.argv[sys.argv.index('--threads') + 1] if '--threads' in sys.argv else '1'
     L = json.load(open(layout))
     write_project(pcb, L)
     board = pcbnew.LoadBoard(pcb)
@@ -104,7 +124,7 @@ def main():
         ignore = ','.join(L.get('zone_classes', []))
         cmd = ['java', '-jar', FR, '--gui.enabled=false', '--usage_and_diagnostic_data.disable_analytics=true',
                f'--router.job_timeout={minutes // 60:02d}:{minutes % 60:02d}:00',
-               '-de', dsn, '-do', ses, '-mp', str(passes), '-mt', '4']
+               '-de', dsn, '-do', ses, '-mp', str(passes), '-mt', threads]
         if ignore:
             cmd += ['-inc', ignore]
         print('freerouting:', ' '.join(cmd[3:]))
