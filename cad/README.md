@@ -18,6 +18,7 @@ This folder holds the body and part designs for the RAVEN AMPS amplifier head, d
 | Path | What it is |
 |---|---|
 | `RAVEN-AMPS-head-assembly.step` | Whole head, every part in place (STEP AP242) |
+| `artwork/` | `hermitech-holdings-llc-logo-mark.svg`: the one-colour HermiTech Holdings LLC logo for the cover's laser marking, traced from the site's logo. Scale it to 120 mm wide |
 | `step/` | One STEP per part. The tray, cover, both panels, cover glass, Bluetooth window and both boards are in assembly coordinates (Z up, front toward -Y) and drop straight into place. The bumper, foot, knob, light ring, key cap, power key and power ring sit at their own origin and need placing; `source/main.asm` gives each one's position. The boards' full 3D models are in `hardware/fab/*/`*.step |
 | `print/` | STL of each printed part laid flat, plus ready 3MF plates: all eight bumpers, and three key caps |
 | `source/` | Partdown source for every part and the assembly (`main.asm`), the editable master |
@@ -28,7 +29,7 @@ This folder holds the body and part designs for the RAVEN AMPS amplifier head, d
 | Part | Qty | Material | How it's made |
 |---|---|---|---|
 | Chassis tray (`tray`) | 1 | 5052-H32 aluminum, 1.5 mm | Laser cut, bent, M3 self-clinching nuts pressed in |
-| Cover (`cover`) | 1 | 5052-H32 aluminum, 1.2 mm | Laser cut with hex vents, bent into a U, powder coated |
+| Cover (`cover`) | 1 | 5052-H32 aluminum, 1.2 mm | Laser cut with hex vents, bent into a U, powder coated, then the HermiTech Holdings LLC logo laser-marked through the coating on top (120 mm wide, centered, reading from the front; artwork in `artwork/`) |
 | Front panel (`front_panel`) | 1 | 6061-T6 aluminum, 4 mm | Machined, engraved, black anodized |
 | Rear panel (`rear_panel`) | 1 | 6061-T6 aluminum, 4 mm | Machined, engraved, black anodized |
 | Corner bumper (`bumper`) | 8 | TPU | Filament print, 3 walls, 40% infill |
