@@ -1,0 +1,17 @@
+partdown 3
+part "Bluetooth window" {
+  material "Polycarbonate, frosted" (density: 1200 kg/m3)
+  color "#5c5f66"
+  made by laser
+  or made by machine
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+
+  // why: radio passes through plastic, not the aluminium panel; the Bluetooth board sits just inside
+  sketch face_plan on xz(-111 mm) { face = rect(40 mm, 16 mm, center: [-40.6 mm, 38 mm], corner: 2 mm) }
+  face = extrude(face_plan, 4 mm, down: true)
+  // Lip behind the panel, inside the tray's rear opening; bonded to the panel's back face
+  sketch lip_plan on xz(-109.6 mm) { lip = rect(46 mm, 22 mm, center: [-40.6 mm, 38 mm], corner: 3 mm) }
+  lip = extrude(lip_plan, 1.4 mm, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

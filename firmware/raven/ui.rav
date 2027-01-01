@@ -1,0 +1,210 @@
+# RAVEN AMPS screen pages and the settings they edit.
+#
+# Upper knob picks a field, lower knob changes it (push the lower knob for fine steps).
+# Pushing the upper knob mutes the channel under it (Mixer) or switches its gate (Gates).
+# MENU / BACK step through the pages, HOME goes back to the Mixer and toggles the speaker mute.
+
+from "drivers/ra8875" import Ra8875, BLACK, WHITE, GREY, DARK, RAVEN, GREEN, AMBER, RED, CYAN
+from "drivers/sgtl5000" import EQ_BANDS_HZ
+
+const PAGES = ["MIXER", "EQ", "GATES", "SYSTEM"]
+const FIELDS = [9, 6, 4, 2]          # selectable fields per page
+const IN_FULL_SCALE = 5.28           # V peak at an input that reads full scale on the meter ADC
+
+struct Channel {
+    name: str
+    level: float = 0.0       # dB, -60 to +12
+    pan: float = 0.0         # -1 left to +1 right
+    muted: bool = false
+    gate_on: bool = false
+    gate_db: float = -55.0   # dBFS below which the gate closes
+    gated: bool = false
+    gate_hold: float = 0.0
+}
+
+struct Settings {
+    channels = [Channel(name: "IN 1"), Channel(name: "IN 2"), Channel(name: "IN 3"), Channel(name: "IN 4")]
+    master: float = -20.0    # dB at the amplifier, -80 to 0
+    eq = [0.0, 0.0, 0.0, 0.0, 0.0]
+    limiter: bool = true
+    light: float = 1.0
+    page: int = 0
+    sel: int = 0
+    fine: bool = false
+}
+
+struct Meters {
+    level_db = [-90.0, -90.0, -90.0, -90.0]
+    out_db = [-90.0, -90.0]
+    pvdd_v: float = 0.0
+    temp_c: float = 25.0
+
+    fn peak_db(raw: int) -> float {
+        let a = abs(float(raw - 512)) / 512.0
+        if a < 0.0005 { return -90.0 }
+        20.0 * log10(a)
+    }
+
+    fn read(self, adc) {
+        for ch in 0..4 {
+            let p = max(Meters.peak_db(adc.read_raw(ch)), Meters.peak_db(adc.read_raw(ch)))
+            self.level_db[ch] = max(p, self.level_db[ch] - 1.2)      # 60 dB/s fall
+        }
+        for i in 0..2 {
+            let p = Meters.peak_db(adc.read_raw(4 + i))
+            self.out_db[i] = max(p, self.out_db[i] - 1.2)
+        }
+        self.pvdd_v = float(adc.read_raw(6)) * 3.3 / 1023.0 * 11.0     # 100k / 10k divider
+        let raw = clamp(adc.read_raw(7), 1, 1022)
+        let r = 10000.0 * float(raw) / float(1023 - raw)                 # NTC to ground, 10k up
+        self.temp_c = 1.0 / (1.0 / 298.15 + log(r / 10000.0) / 3380.0) - 273.15
+    }
+}
+
+fn editing(s) -> bool { s.page != 3 }
+
+fn move(s, d: int) { s.sel = (s.sel + d) % FIELDS[s.page] }
+fn next_page(s) { s.page = (s.page + 1) % len(PAGES); s.sel = 0 }
+fn prev_page(s) { s.page = (s.page + len(PAGES) - 1) % len(PAGES); s.sel = 0 }
+fn home(s) { s.page = 0; s.sel = 0 }
+
+# Changes the selected field; returns what has to be sent to the hardware.
+fn adjust(s, d: int) -> str {
+    let step = if s.fine { 0.5 } else { 2.0 }
+    if s.page == 0 {
+        if s.sel == 8 { s.master = clamp(s.master + d * step, -80.0, 0.0); return "master" }
+        let c = s.channels[s.sel / 2]
+        if s.sel % 2 == 0 { c.level = clamp(c.level + d * step, -60.0, 12.0) }
+        else { c.pan = clamp(c.pan + d * (if s.fine { 0.02 } else { 0.1 }), -1.0, 1.0) }
+        return "matrix"
+    }
+    if s.page == 1 {
+        if s.sel == 5 { s.limiter = not s.limiter; return "eq" }
+        s.eq[s.sel] = clamp(s.eq[s.sel] + d * (if s.fine { 0.25 } else { 1.0 }), -11.75, 12.0)
+        return "eq"
+    }
+    if s.page == 2 {
+        let c = s.channels[s.sel]
+        c.gate_db = clamp(c.gate_db + d * step, -80.0, -10.0)
+        return "gate"
+    }
+    if s.sel == 0 { return "pair" }
+    s.light = clamp(s.light + d * 0.1, 0.0, 1.0)
+    "lights"
+}
+
+fn press_select(s) -> str {
+    if s.page == 0 and s.sel < 8 {
+        let c = s.channels[s.sel / 2]
+        c.muted = not c.muted
+        return "matrix"
+    }
+    if s.page == 2 {
+        let c = s.channels[s.sel]
+        c.gate_on = not c.gate_on
+        return "matrix"
+    }
+    ""
+}
+
+fn db_text(v: float) -> str { if v >= 0.0 { f"+{v:.1f}" } else { f"{v:.1f}" } }
+fn pan_text(p: float) -> str {
+    if abs(p) < 0.01 { return "C" }
+    if p < 0.0 { f"L{round(-p * 100.0)}" } else { f"R{round(p * 100.0)}" }
+}
+
+fn splash(lcd, version: str) {
+    lcd.clear(BLACK)
+    lcd.text(250, 180, "RAVEN AMPS", RAVEN, BLACK, scale: 4)
+    lcd.text(268, 260, f"Tulpa firmware {version}", GREY, BLACK, scale: 2)
+    lcd.text(240, 300, "HermiTech Holdings LLC", GREY, BLACK, scale: 2)
+}
+
+fn header(lcd, s, state: str, bt: bool) {
+    lcd.fill(0, 0, 800, 56, DARK)
+    lcd.text(16, 12, "RAVEN AMPS", RAVEN, DARK, scale: 2)
+    lcd.text(330, 12, PAGES[s.page], WHITE, DARK, scale: 2)
+    let col = if state == "Playing" { GREEN } else if state == "Fault" { RED } else { AMBER }
+    let label = if state == "Playing" { "LIVE" } else { state.upper() }
+    lcd.text(560, 12, label, col, DARK, scale: 2)
+    lcd.text(700, 12, if bt { "BT ON" } else { "BT --" }, if bt { CYAN } else { GREY }, DARK, scale: 2)
+}
+
+fn sel_box(lcd, s, field: int, x: int, y: int, w: int, h: int) {
+    lcd.frame(x, y, w, h, if s.sel == field { RAVEN } else { BLACK })
+}
+
+fn meter_colour(db: float) -> int { if db > -3.0 { RED } else if db > -12.0 { AMBER } else { GREEN } }
+
+fn bar(lcd, x: int, y: int, w: int, h: int, db: float) {
+    let frac = clamp((db + 60.0) / 60.0, 0.0, 1.0)
+    let fill = round(frac * float(h))
+    lcd.fill(x, y, w, h - fill, BLACK)
+    lcd.fill(x, y + h - fill, w, fill, meter_colour(db))
+}
+
+fn draw_page(lcd, s, m, state: str, fault: str, bt: bool) {
+    lcd.fill(0, 56, 800, 424, BLACK)
+    header(lcd, s, state, bt)
+    if s.page == 0 {
+        for ch in 0..4 {
+            let c = s.channels[ch]
+            let x = 16 + ch * 152
+            lcd.frame(x, 68, 144, 400, GREY)
+            lcd.text(x + 36, 78, c.name, WHITE, BLACK, scale: 2)
+            lcd.fill(x + 20, 120, 34, 240, DARK)
+            sel_box(lcd, s, ch * 2, x + 60, 300, 80, 40)
+            lcd.text(x + 66, 308, db_text(c.level), WHITE, BLACK, scale: 1)
+            sel_box(lcd, s, ch * 2 + 1, x + 60, 344, 80, 40)
+            lcd.text(x + 66, 352, "PAN " + pan_text(c.pan), WHITE, BLACK, scale: 1)
+            if c.muted { lcd.text(x + 40, 420, "MUTE", RED, BLACK, scale: 2) }
+            else if c.gated { lcd.text(x + 40, 420, "GATE", AMBER, BLACK, scale: 2) }
+        }
+        let x = 624
+        lcd.frame(x, 68, 160, 400, RAVEN)
+        lcd.text(x + 24, 78, "MASTER", WHITE, BLACK, scale: 2)
+        sel_box(lcd, s, 8, x + 20, 380, 120, 40)
+        lcd.text(x + 30, 390, db_text(s.master) + " dB", WHITE, BLACK, scale: 1)
+    } else if s.page == 1 {
+        for i in 0..5 {
+            let x = 40 + i * 120
+            let hz = EQ_BANDS_HZ[i]
+            lcd.text(x, 80, if hz >= 1000 { f"{hz / 1000.0:.1f}k" } else { f"{hz}" }, WHITE, BLACK, scale: 2)
+            lcd.fill(x + 20, 130, 40, 240, DARK)
+            let mid = 250
+            let h = round(s.eq[i] * 10.0)
+            if h >= 0 { lcd.fill(x + 20, mid - h, 40, h, RAVEN) } else { lcd.fill(x + 20, mid, 40, -h, CYAN) }
+            sel_box(lcd, s, i, x, 390, 100, 40)
+            lcd.text(x + 10, 400, db_text(s.eq[i]), WHITE, BLACK, scale: 1)
+        }
+        sel_box(lcd, s, 5, 640, 200, 140, 60)
+        lcd.text(656, 214, "LIMIT " + (if s.limiter { "ON" } else { "OFF" }), if s.limiter { GREEN } else { GREY }, BLACK, scale: 2)
+    } else if s.page == 2 {
+        for ch in 0..4 {
+            let c = s.channels[ch]
+            let y = 90 + ch * 90
+            lcd.text(40, y + 10, c.name, WHITE, BLACK, scale: 2)
+            sel_box(lcd, s, ch, 200, y, 300, 60)
+            lcd.text(216, y + 14, f"GATE {db_text(c.gate_db)} dB", if c.gate_on { WHITE } else { GREY }, BLACK, scale: 2)
+            lcd.text(540, y + 14, if not c.gate_on { "OFF" } else if c.gated { "CLOSED" } else { "OPEN" },
+                     if c.gated { AMBER } else { GREEN }, BLACK, scale: 2)
+        }
+    } else {
+        lcd.text(40, 90, f"Supply   {m.pvdd_v:.1f} V", WHITE, BLACK, scale: 2)
+        lcd.text(40, 140, f"Amp temp {m.temp_c:.0f} C", WHITE, BLACK, scale: 2)
+        lcd.text(40, 190, "State    " + state, WHITE, BLACK, scale: 2)
+        if fault != "" { lcd.text(40, 240, fault, RED, BLACK, scale: 2) }
+        sel_box(lcd, s, 0, 30, 300, 360, 56)
+        lcd.text(46, 314, "Pair Bluetooth  (turn)", CYAN, BLACK, scale: 2)
+        sel_box(lcd, s, 1, 30, 370, 360, 56)
+        lcd.text(46, 384, f"Lights   {round(s.light * 100.0)} %", WHITE, BLACK, scale: 2)
+    }
+    draw_meters(lcd, s, m)
+}
+
+fn draw_meters(lcd, s, m) {
+    if s.page != 0 { return nil }
+    for ch in 0..4 { bar(lcd, 16 + ch * 152 + 22, 122, 30, 236, m.level_db[ch]) }
+    bar(lcd, 650, 122, 40, 236, m.out_db[0])
+    bar(lcd, 710, 122, 40, 236, m.out_db[1])
+}

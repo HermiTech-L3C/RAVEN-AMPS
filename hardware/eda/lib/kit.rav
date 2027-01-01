@@ -1,0 +1,195 @@
+# RAVEN AMPS board kit: std/eda boards plus what a PCB needs on top of a netlist
+# (KiCad symbol, footprint, manufacturer part number, placement group, fixed placements).
+#
+# Every board of the RAVEN AMPS head is written as Tulpa code with this kit. Running a board
+# file checks it (std/eda ERC and power budget) and writes:
+#   <name>.board.json   parts, pins, nets and the PCB data below, read by tools/kicad_from_tulpa.py
+#   <name>.net          gEDA netlist (std/eda)
+#   <name>_bom.csv      grouped BOM with part numbers and costs (std/eda)
+#
+# Pins are named by the KiCad symbol's pin numbers, so the netlist maps one to one onto the
+# footprints. Comments next to each connection give the pin's function.
+
+import "std/eda"
+
+struct Kit {
+    b
+    sym = {}
+    fp = {}
+    mfr = {}
+    desc = {}
+    group = {}
+    fixed = {}
+    counters = {}
+    cur = "misc"
+
+    # Placement group for the parts added after this call.
+    fn block(self, name) { self.cur = name }
+
+    # Keeps automatic numbering above any reference given by hand (L1, C1, ...).
+    fn _bump(self, ref) {
+        let i = len(ref)
+        while i > 0 and "0123456789".contains(ref[i - 1]) { i -= 1 }
+        if i == 0 or i == len(ref) { return nil }
+        let prefix = ref[0..i]
+        let n = int(ref[i..len(ref)])
+        if n > self.counters.get(prefix, 0) { self.counters[prefix] = n }
+    }
+
+    fn next_ref(self, prefix) {
+        let n = self.counters.get(prefix, 0) + 1
+        self.counters[prefix] = n
+        prefix + str(n)
+    }
+
+    # Adds a part and wires it. `map` is pin number -> net name; `nc` lists unused pins.
+    fn add(self, ref, symbol, value, footprint, map, mpn = "", mfr = "", desc = "", cost = 0.0, nc = [], kind = "", pwr = [], draw = 0[W]) {
+        let pins = []
+        for p, _ in map { pins.push(p) }
+        for p in nc { pins.push(p) }
+        let k = if kind == "" { symbol.split(":")[1] } else { kind }
+        let part = self.b.part(ref, k, value, pins: pins, cost: cost, footprint: footprint, mpn: mpn, draw: draw)
+        for p in nc { part.pins[p].kind = "nc" }
+        for p, net in map {
+            part.pins[p].kind = "passive"
+            self.b.connect(net, ref + "." + p)
+        }
+        for p in pwr { part.pins[p].kind = "power_in" }
+        self._bump(ref)
+        self.sym[ref] = symbol
+        self.fp[ref] = footprint
+        self.mfr[ref] = mfr
+        self.desc[ref] = desc
+        self.group[ref] = self.cur
+        ref
+    }
+
+    # Marks a part as a regulator: it feeds `outputs` (rail -> deliverable power) from `input`.
+    fn supply(self, ref, input, outputs, efficiency = 0.9) {
+        let p = self.b.parts[ref]
+        p.supplies = outputs
+        p.efficiency = efficiency
+        p.supplied_from = input
+    }
+
+    # Pins a part at board coordinates (mm, KiCad axes: x right, y down), rotation in degrees,
+    # on the top ("F") or bottom ("B") side.
+    fn at(self, ref, x, y, rot = 0, side = "F") { self.fixed[ref] = [x, y, rot, side] }
+
+    # ------------------------------------------------------------ passives
+    fn r(self, value, a, c, size = "0603", tol = "1%") {
+        let ref = self.next_ref("R")
+        self.add(ref, "Device:R", value, "Resistor_SMD:R_" + _metric(size), {"1": a, "2": c},
+                 mpn: yageo(value, size), mfr: "Yageo", desc: f"Resistor {value} {tol} {size}", cost: 0.01)
+    }
+    fn c(self, value, a, c, size = "0603", volts = "") {
+        let ref = self.next_ref("C")
+        let pn = cap_pn(value, size, volts)
+        self.add(ref, "Device:C", value, "Capacitor_SMD:C_" + _metric(size), {"1": a, "2": c},
+                 mpn: pn[0], mfr: pn[1], desc: pn[2], cost: pn[3])
+    }
+    # Bypass capacitors from a rail to ground.
+    fn bypass(self, rail, gnd, values) {
+        for v in values {
+            if v == "10uF" { self.c(v, rail, gnd, size: "0805") } else { self.c(v, rail, gnd) }
+        }
+    }
+    fn ferrite(self, a, c) {
+        let ref = self.next_ref("FB")
+        self.add(ref, "Device:FerriteBead_Small", "220R@100MHz", "Inductor_SMD:L_0603_1608Metric",
+                 {"1": a, "2": c}, mpn: "BLM18PG221SN1D", mfr: "Murata",
+                 desc: "Ferrite bead 220 ohm at 100 MHz, 1.4 A, 0603", cost: 0.05)
+    }
+    fn testpoint(self, net) {
+        let ref = self.next_ref("TP")
+        self.add(ref, "Connector:TestPoint", net, "TestPoint:TestPoint_Pad_D1.5mm", {"1": net},
+                 desc: "Test pad, 1.5 mm (bare copper, no part)")
+    }
+    fn hole(self, net, x, y) {
+        let ref = self.next_ref("H")
+        self.add(ref, "Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+                 {"1": net}, desc: "M3 mounting hole, plated, bonded to ground")
+        self.at(ref, x, y)
+    }
+
+    # ------------------------------------------------------------ output
+    fn save(self) {
+        let name = self.b.name
+        let problems = self.b.erc()
+        let errors = problems.filter(|p| p.severity == "error")
+        for p in problems { print(f"  ERC {p.severity}: {p.msg}") }
+        print(f"{name}: {len(self.b.order)} parts, {len(self.b.nets)} nets, std/eda ERC {len(errors)} errors, {len(problems) - len(errors)} warnings")
+        for r in self.b.power_budget() {
+            if r.capacity > 0[W] {
+                print(f"  rail {r.rail:<8} {r.load.to(\"W\"):.2f} of {r.capacity.to(\"W\"):.2f}  ok={r.ok}")
+            }
+        }
+        let d = self.b.to_dict()
+        d.symbols = self.sym
+        d.footprints = self.fp
+        d.manufacturers = self.mfr
+        d.descriptions = self.desc
+        d.groups = self.group
+        d.fixed = self.fixed
+        let mpns = {}
+        for ref in self.b.order { mpns[ref] = self.b.parts[ref].mpn }
+        d.mpns = mpns
+        json::save(name + ".board.json", d)
+        self.b.write_netlist(name + ".net")
+        self.b.write_bom(name + "_bom.csv")
+        if len(errors) > 0 { error(f"{name}: std/eda ERC found {len(errors)} errors") }
+        print(f"  wrote {name}.board.json, {name}.net, {name}_bom.csv, BOM cost ${self.b.total_cost():.2f}")
+    }
+}
+
+fn new_kit(name) { Kit(b: eda.Board(name: name)) }
+
+fn _metric(size) {
+    match size {
+        "0402" => "0402_1005Metric",
+        "0603" => "0603_1608Metric",
+        "0805" => "0805_2012Metric",
+        "1206" => "1206_3216Metric",
+        "1210" => "1210_3225Metric",
+        "2512" => "2512_6332Metric",
+        _ => error(f"kit: unknown size {size}")
+    }
+}
+
+# Yageo RC-series part number for a resistor value such as "10k", "2.2k", "1M", "100", "0".
+fn yageo(value, size = "0603") {
+    let series = "RC" + size
+    if value == "0" { return series + "JR-070RL" }
+    let code = if value.ends_with("k") {
+        let base = value[0..len(value) - 1]
+        if "." in base { base.replace(".", "K") } else { base + "K" }
+    } else if value.ends_with("M") {
+        let base = value[0..len(value) - 1]
+        if "." in base { base.replace(".", "M") } else { base + "M" }
+    } else {
+        if "." in value { value.replace(".", "R") } else { value + "R" }
+    }
+    series + "FR-07" + code + "L"
+}
+
+# [part number, maker, description, unit cost] for the capacitors this design uses.
+fn cap_pn(value, size, volts) {
+    let key = value + "/" + size + (if volts == "" { "" } else { "/" + volts })
+    match key {
+        "15pF/0603" => ["CL10C150JB8NNNC", "Samsung", "15 pF 50 V C0G 0603", 0.01],
+        "100pF/0603" => ["CL10C101JB8NNNC", "Samsung", "100 pF 50 V C0G 0603", 0.01],
+        "1nF/0603" => ["CL10C102JB8NNNC", "Samsung", "1 nF 50 V C0G 0603", 0.01],
+        "10nF/0603" => ["CL10B103KB8NNNC", "Samsung", "10 nF 50 V X7R 0603", 0.01],
+        "100nF/0603" => ["CL10B104KB8NNNC", "Samsung", "100 nF 50 V X7R 0603", 0.01],
+        "220nF/0603" => ["GRM188R71H224KAC4D", "Murata", "220 nF 50 V X7R 0603", 0.03],
+        "1uF/0603" => ["CL10B105KA8NNNC", "Samsung", "1 uF 25 V X7R 0603", 0.02],
+        "2.2uF/0805" => ["CL21B225KAFNNNE", "Samsung", "2.2 uF 25 V X7R 0805", 0.03],
+        "4.7uF/0805" => ["CL21A475KAQNNNE", "Samsung", "4.7 uF 25 V X5R 0805", 0.03],
+        "10uF/0805" => ["CL21A106KAYNNNE", "Samsung", "10 uF 25 V X5R 0805", 0.04],
+        "22uF/1206" => ["CL31A226KAHNNNE", "Samsung", "22 uF 25 V X5R 1206", 0.08],
+        "10uF/1210/50V" => ["GRM32ER71H106KA12L", "Murata", "10 uF 50 V X7R 1210", 0.45],
+        "100nF/0603/50V" => ["CL10B104KB8NNNC", "Samsung", "100 nF 50 V X7R 0603", 0.01],
+        "680nF/1206/50V" => ["C3216X7R1H684K160AA", "TDK", "680 nF 50 V X7R 1206", 0.20],
+        _ => error(f"kit: no part number for capacitor {key}")
+    }
+}

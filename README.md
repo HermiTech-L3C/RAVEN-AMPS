@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="#project-status"><img alt="Status" src="https://img.shields.io/badge/status-architecture%20phase-orange"></a>
+  <a href="#project-status"><img alt="Status" src="https://img.shields.io/badge/status-rev%20A%20ready%20to%20build-orange"></a>
   <a href="https://github.com/LoQiSeaking69/Tulpa"><img alt="Built with Tulpa" src="https://img.shields.io/badge/built%20with-Tulpa-6f42c1"></a>
-  <img alt="Hardware" src="https://img.shields.io/badge/hardware-PCB%20design%20pending-lightgrey">
-  <img alt="Firmware" src="https://img.shields.io/badge/firmware-not%20started-lightgrey">
+  <img alt="Hardware" src="https://img.shields.io/badge/hardware-rev%20A%20PCBs%20routed-blue">
+  <img alt="Firmware" src="https://img.shields.io/badge/firmware-Tulpa%201.0.0-6f42c1">
   <img alt="Prototype" src="https://img.shields.io/badge/prototype-not%20built-lightgrey">
   <a href="./docs"><img alt="Docs" src="https://img.shields.io/badge/docs-available-blue"></a>
   <!-- <a href="https://github.com/HermiTech-L3C/RAVEN-AMPS/actions"><img alt="Build" src="https://github.com/HermiTech-L3C/RAVEN-AMPS/actions/workflows/ci.yml/badge.svg"></a> -->
@@ -17,7 +17,7 @@
 
 <p align="center">
   <strong>A Tulpa-native instrument amplification platform</strong><br>
-  For JRA GUITARS | HermiTech
+  For JRA GUITARS | HermiTech Holdings LLC
 </p>
 
 ---
@@ -27,7 +27,23 @@ RAVEN AMPS is a planned family of programmable, multi-channel instrument amplifi
 The defining engineering objective is to design the PCB and develop all product software and firmware in [Tulpa](https://github.com/LoQiSeaking69/Tulpa).
 
 > [!IMPORTANT]
-> **Project status: architecture and requirements phase.** This repository does not yet contain a validated schematic, production PCB, working firmware, or tested amplifier prototype.
+> **Project status: rev A ready to build and test.** The repo holds the first complete head: two routed PCBs with Gerbers, drill, placement and BOM files, the case CAD, a full bill of materials and the Tulpa firmware that runs everything, screen included. No head has been built yet, so nothing here is measured. Have the design reviewed before you order, then build and test it with [docs/BUILD.md](docs/BUILD.md).
+
+## Rev A at a glance
+
+| | |
+|---|---|
+| Format | Compact head, 364 x 238 x 136 mm, about 2.1 kg, external 24 V 160 W supply |
+| Processor | RP2040 on a plug-in Raspberry Pi Pico H, running the Tulpa firmware in `firmware/raven` |
+| Screen | 7 inch 800 x 480 TFT on an RA8875 driver, drawn by Tulpa |
+| Inputs | Four 1/4 inch high-impedance inputs, Bluetooth audio (BM83) |
+| Routing | Each input to a stereo bus with its own level and pan (two PGA4311), summed in analog |
+| Processing | SGTL5000: five-band EQ and limiter; per-channel noise gates in Tulpa |
+| Output | TAS5825M, two bridged channels at 24 V on speakON, plus balanced XLR line out |
+| Controls | Two lit encoders, MENU, BACK, HOME, lit POWER key |
+| Protection | Fuse and reverse clamp at the inlet; supply, temperature and amplifier fault checks that hold the speakers muted |
+
+![RAVEN AMPS rev A](cad/images/overview.png)
 
 ## Table of Contents
 
@@ -83,6 +99,10 @@ This is a logical concept, not a finalized circuit topology.
 | [ROADMAP](docs/ROADMAP.md) | Development stages and acceptance gates |
 | [DECISIONS](docs/DECISIONS.md) | Architecture decisions and open questions |
 | [CAD](cad/README.md) | Enclosure and part designs: STEP, print files and Partdown source |
+| [Hardware](hardware/README.md) | Rev A boards: Tulpa board source, KiCad projects, fab files, BOM |
+| [BOM](hardware/bom/RAVEN-AMPS_BOM.md) | Every part for one head, with part numbers and prices |
+| [Firmware](firmware/raven/README.md) | Tulpa firmware: drivers, screen UI, protection, build and flash |
+| [BUILD](docs/BUILD.md) | Ordering, assembly, wiring, power-up and test procedure |
 
 ## Project Status
 
@@ -90,12 +110,12 @@ This is a logical concept, not a finalized circuit topology.
 |---|---|
 | Product identity and direction | ✅ Documented |
 | Initial system and subsystem requirements | ✅ Documented |
-| Product format and target power | ⬜ Open |
-| Channel count and supported input classes | ⬜ Open |
-| Tulpa embedded deployment verification | ⬜ Open |
-| Processor, codec, Bluetooth module, display, power stage selection | ⬜ Open |
-| Reviewed schematics and PCB design files | ⬜ Open |
-| Tulpa firmware and control software | ⬜ Open |
+| Product format and target power | ✅ Head, 2 x bridged TAS5825M at 24 V |
+| Channel count and supported input classes | ✅ Four instrument inputs plus Bluetooth |
+| Tulpa embedded deployment verification | ✅ RP2040 build of the firmware (raven.uf2) |
+| Processor, codec, Bluetooth module, display, power stage selection | ✅ RP2040, SGTL5000, BM83, RA8875 7 inch, TAS5825M |
+| Schematics and PCB design files | ✅ Rev A drawn and routed; ⬜ independent review |
+| Tulpa firmware and control software | ✅ 1.0.0, tested on the Tulpa simulator; ⬜ on hardware |
 | Prototype build and validation | ⬜ Open |
 | Audio, thermal, reliability, and compliance testing | ⬜ Open |
 
@@ -103,12 +123,13 @@ This is a logical concept, not a finalized circuit topology.
 
 - [x] Product identity and direction documented
 - [x] Initial system and subsystem requirements documented
-- [ ] Decide initial product format and target power
-- [ ] Set channel count and supported input classes
-- [ ] Verify Tulpa embedded deployment capabilities
-- [ ] Select processor, codec, Bluetooth module, display, and power stage
-- [ ] Produce reviewed schematics and PCB design files
-- [ ] Implement Tulpa firmware and control software
+- [x] Decide initial product format and target power
+- [x] Set channel count and supported input classes
+- [x] Verify Tulpa embedded deployment capabilities
+- [x] Select processor, codec, Bluetooth module, display, and power stage
+- [x] Produce schematics and PCB design files (rev A)
+- [ ] Independent review of the rev A schematics and layout
+- [x] Implement Tulpa firmware and control software (1.0.0)
 - [ ] Build and validate a prototype
 - [ ] Complete audio, thermal, reliability, and compliance testing
 

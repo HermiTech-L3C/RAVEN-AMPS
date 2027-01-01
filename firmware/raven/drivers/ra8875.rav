@@ -1,0 +1,158 @@
+# RAiO RA8875 display controller over SPI (Adafruit 1590 board) driving the 7 inch 800 x 480
+# TFT (Adafruit 2353). Everything on screen is drawn with the controller's own rectangle and
+# text engines, so the RP2040 sends a few bytes per element, never pixels.
+#
+# SPI frames: [0x80, reg] selects a register, [0x00, data] writes it, [0x40, 0] reads data,
+# [0xC0, 0] reads status. Mode 0; up to 2 MHz until the PLL runs, then 8 MHz.
+
+const PWRR = 0x01
+const MRWC = 0x02
+const PCSR = 0x04
+const SYSR = 0x10
+const HDWR = 0x14
+const HNDFTR = 0x15
+const HNDR = 0x16
+const HSTR = 0x17
+const HPWR = 0x18
+const VDHR0 = 0x19
+const VDHR1 = 0x1A
+const VNDR0 = 0x1B
+const VNDR1 = 0x1C
+const VSTR0 = 0x1D
+const VSTR1 = 0x1E
+const VPWR = 0x1F
+const FNCR0 = 0x21
+const FNCR1 = 0x22
+const F_CURXL = 0x2A
+const MWCR0 = 0x40
+const BGCR0 = 0x60
+const FGCR0 = 0x63
+const PLLC1 = 0x88
+const PLLC2 = 0x89
+const P1CR = 0x8A
+const P1DCR = 0x8B
+const MCLR = 0x8E
+const DCR = 0x90
+const DLHSR0 = 0x91
+const GPIOX = 0xC7
+
+# 16-bit 565 colours
+const BLACK = 0x0000
+const WHITE = 0xFFFF
+const GREY = 0x4208
+const DARK = 0x18E3
+const RAVEN = 0x7B5F      # the panel's violet accent
+const GREEN = 0x07E0
+const AMBER = 0xFD20
+const RED = 0xF800
+const CYAN = 0x07FF
+
+struct Ra8875 {
+    spi: SPI
+    rst: GPIO
+    width: int = 800
+    height: int = 480
+    ok: bool = false
+
+    fn cmd(self, reg: int) { self.spi.transfer([0x80, reg]) }
+    fn data(self, v: int) { self.spi.transfer([0x00, v & 0xFF]) }
+    fn reg(self, reg: int, v: int) { self.cmd(reg); self.data(v) }
+    fn read_data(self) -> int { self.spi.transfer([0x40, 0])[1] }
+    fn status(self) -> int { self.spi.transfer([0xC0, 0])[1] }
+
+    # Register 0x00 reads 0x75 on a live RA8875.
+    fn probe(self) -> bool {
+        self.cmd(0x00)
+        self.read_data() == 0x75
+    }
+
+    fn begin(self) -> bool {
+        self.spi.set_mode(0)
+        self.spi.set_speed(2000000)
+        self.rst.write(0); time::sleep(10[ms]); self.rst.write(1); time::sleep(100[ms])
+        if not self.probe() { return false }
+        # PLL and 800 x 480 timing (Adafruit's values for this panel)
+        self.reg(PLLC1, 0x0B); time::sleep(1[ms])
+        self.reg(PLLC2, 0x02); time::sleep(1[ms])
+        self.reg(SYSR, 0x0C)                    # 16 bpp, 8-bit MCU interface
+        self.reg(PCSR, 0x81); time::sleep(1[ms])
+        self.reg(HDWR, 800 / 8 - 1)
+        self.reg(HNDFTR, 0x00)
+        self.reg(HNDR, (26 - 2) / 8)
+        self.reg(HSTR, 32 / 8 - 1)
+        self.reg(HPWR, 96 / 8 - 1)
+        self.reg(VDHR0, (480 - 1) & 0xFF); self.reg(VDHR1, (480 - 1) >> 8)
+        self.reg(VNDR0, 32 - 1); self.reg(VNDR1, 0)
+        self.reg(VSTR0, 23 - 1); self.reg(VSTR1, 0)
+        self.reg(VPWR, 2 - 1)
+        self.window(0, 0, 799, 479)
+        self.reg(MCLR, 0x80); time::sleep(50[ms])   # clear the whole window
+        self.spi.set_speed(8000000)
+        self.reg(PWRR, 0x80)                    # display on
+        self.reg(GPIOX, 1)                      # panel enable
+        self.reg(P1CR, 0x8A)                    # backlight PWM on, sys clock / 1024
+        self.backlight(255)
+        self.ok = true
+        true
+    }
+
+    fn backlight(self, level: int) { self.reg(P1DCR, clamp(level, 0, 255)) }
+
+    fn window(self, x0: int, y0: int, x1: int, y1: int) {
+        self.reg(0x30, x0 & 0xFF); self.reg(0x31, x0 >> 8)
+        self.reg(0x32, y0 & 0xFF); self.reg(0x33, y0 >> 8)
+        self.reg(0x34, x1 & 0xFF); self.reg(0x35, x1 >> 8)
+        self.reg(0x36, y1 & 0xFF); self.reg(0x37, y1 >> 8)
+    }
+
+    fn colour(self, base: int, c: int) {
+        self.reg(base, (c >> 11) & 0x1F)        # red, 5 bits
+        self.reg(base + 1, (c >> 5) & 0x3F)     # green, 6 bits
+        self.reg(base + 2, c & 0x1F)            # blue, 5 bits
+    }
+
+    fn wait_draw(self) {
+        let n = 0
+        while (self.status() & 0x80) != 0 and n < 2000 { n += 1 }
+    }
+
+    # Filled rectangle with the hardware drawing engine.
+    fn fill(self, x: int, y: int, w: int, h: int, c: int) {
+        if w <= 0 or h <= 0 { return nil }
+        let x1 = x + w - 1
+        let y1 = y + h - 1
+        self.reg(DLHSR0, x & 0xFF); self.reg(0x92, x >> 8)
+        self.reg(0x93, y & 0xFF); self.reg(0x94, y >> 8)
+        self.reg(0x95, x1 & 0xFF); self.reg(0x96, x1 >> 8)
+        self.reg(0x97, y1 & 0xFF); self.reg(0x98, y1 >> 8)
+        self.colour(FGCR0, c)
+        self.reg(DCR, 0xB0)                     # draw a filled square
+        self.wait_draw()
+    }
+
+    fn frame(self, x: int, y: int, w: int, h: int, c: int) {
+        self.fill(x, y, w, 2, c); self.fill(x, y + h - 2, w, 2, c)
+        self.fill(x, y, 2, h, c); self.fill(x + w - 2, y, 2, h, c)
+    }
+
+    # Text with the internal font; scale 1-4 (8 x 16 pixels at scale 1).
+    fn text(self, x: int, y: int, s: str, fg: int, bg: int, scale: int = 1) {
+        self.reg(MWCR0, 0x80)                   # text mode
+        self.reg(FNCR0, 0x00)                   # internal ROM font
+        let z = clamp(scale, 1, 4) - 1
+        self.reg(FNCR1, (z << 2) | z)
+        self.reg(F_CURXL, x & 0xFF); self.reg(0x2B, x >> 8)
+        self.reg(0x2C, y & 0xFF); self.reg(0x2D, y >> 8)
+        self.colour(FGCR0, fg)
+        self.colour(BGCR0, bg)
+        self.cmd(MRWC)
+        for ch in s.chars() {
+            self.data(ord(ch))
+            let n = 0
+            while (self.status() & 0x80) != 0 and n < 200 { n += 1 }
+        }
+        self.reg(MWCR0, 0x00)                   # back to graphics mode
+    }
+
+    fn clear(self, c: int) { self.fill(0, 0, self.width, self.height, c) }
+}

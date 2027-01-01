@@ -1,0 +1,393 @@
+# RAVEN AMPS main board, rev A: power, the RP2040 that runs the Tulpa firmware, the analog
+# input and routing stage, the SGTL5000 DSP codec, the TAS5825M class D amplifier and the
+# Bluetooth click socket.
+#
+#   tulpa main_board.rav        # checks the board and writes main_board.board.json, .net, _bom.csv
+#
+# Board: 220 x 170 mm, 6 layers. Coordinates below are board millimetres with KiCad's axes
+# (x right, y down); y = 0 is the edge that faces the rear panel. Case position: x = board x - 60 mm,
+# y = 100 mm - board y, top face 13.1 mm above the tray on 10 mm standoffs.
+
+import "lib/kit"
+
+let k = kit.new_kit("main_board")
+let b = k.b
+
+b.power("+24V_IN", 24[V]); b.power("PVDD", 24[V]); b.power("+5V", 5[V]); b.power("+3V3", 3.3[V])
+b.power("+5VA", 5[V]); b.power("-5V_CP", -5[V]); b.power("-5VA", -5[V])
+b.power("+3V3A", 3.3[V]); b.power("+3V3_ADC", 3.3[V])
+b.ground("GND")
+
+# ================================================================ power entry, 24 V
+k.block("power_in")
+# J1: 24 V from the rear XLR-4 (pins 3-4 +24 V, 1-2 ground), 2.5 mm2 harness
+k.add("J1", "Connector:Screw_Terminal_01x02", "24V IN", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
+      {"1": "+24V_IN", "2": "GND"}, mpn: "1715721", mfr: "Phoenix Contact", desc: "Terminal block 2-pos 5.08 mm, 24 A", cost: 1.10)
+k.at("J1", 200, 8, 180)
+# F1: 8 A fast fuse in PCB clips; a reversed supply makes D1 conduct and blows it
+k.add("F1", "Device:Fuse", "8A F", "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",
+      {"1": "+24V_IN", "2": "PVDD"}, mpn: "0217008.HXP + 2x Keystone 3517", mfr: "Littelfuse / Keystone",
+      desc: "Fuse 5x20 mm 8 A fast, in two PCB clips", cost: 1.40)
+k.at("F1", 214, 18, 270)
+k.add("D1", "Device:D", "SMBJ24A", "Diode_SMD:D_SMB", {"1": "PVDD", "2": "GND"}, mpn: "SMBJ24A", mfr: "Littelfuse",
+      desc: "TVS 24 V standoff, 600 W, SMB; also the reverse-polarity crowbar", cost: 0.30)
+k.add("C1", "Device:C_Polarized", "220uF 35V", "Capacitor_SMD:CP_Elec_10x10.5", {"1": "PVDD", "2": "GND"},
+      mpn: "EEE-FK1V221P", mfr: "Panasonic", desc: "Aluminium electrolytic 220 uF 35 V, 10 x 10.2 mm (damps hot-plug ringing)", cost: 0.55)
+k.testpoint("PVDD")
+k.testpoint("GND")
+
+# ================================================================ 5 V buck, 3 A
+k.block("buck")
+k.add("U1", "Regulator_Switching:TPS54308", "TPS54308", "Package_TO_SOT_SMD:SOT-23-6",
+      {"1": "GND", "2": "BUCK_SW", "3": "PVDD", "4": "BUCK_FB", "5": "BUCK_EN", "6": "BUCK_BOOT"},
+      mpn: "TPS54308DDCR", mfr: "Texas Instruments", desc: "4.5-28 V, 3 A synchronous buck, 350 kHz", cost: 1.20, pwr: ["3"])
+k.supply("U1", "PVDD", {"+5V": 15[W]}, efficiency: 0.9)
+k.c("10uF", "PVDD", "GND", size: "1210", volts: "50V")
+k.c("10uF", "PVDD", "GND", size: "1210", volts: "50V")
+k.c("100nF", "PVDD", "GND", volts: "50V")
+k.r("1M", "PVDD", "BUCK_EN")            # enable divider: starts at about 18 V
+k.r("75k", "BUCK_EN", "GND")
+k.c("100nF", "BUCK_BOOT", "BUCK_SW")
+k.add("L1", "Device:L", "10uH", "Inductor_SMD:L_Bourns_SRP1245A", {"1": "BUCK_SW", "2": "+5V"},
+      mpn: "SRP1245A-100M", mfr: "Bourns", desc: "Power inductor 10 uH, 12.5 x 13.5 mm, Isat 14 A", cost: 1.10)
+k.r("100k", "+5V", "BUCK_FB")            # 0.596 V x (1 + 100k / 13.7k) = 4.95 V
+k.r("13.7k", "BUCK_FB", "GND")
+k.c("22uF", "+5V", "GND", size: "1206")
+k.c("22uF", "+5V", "GND", size: "1206")
+k.testpoint("+5V")
+
+# The Pico module runs from +5 V through a Schottky into VSYS, so its own USB port can also power it
+# for flashing without the 24 V supply (Raspberry Pi's recommended way to add an outside supply)
+k.add("D2", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", {"1": "PICO_VSYS", "2": "+5V"},
+      mpn: "B5819W", mfr: "Diodes Inc.", desc: "Schottky 40 V 1 A, SOD-123", cost: 0.05)
+
+# ================================================================ 3.3 V
+k.block("ldo")
+k.add("U2", "Regulator_Linear:TLV75733PDBV", "TLV75733P", "Package_TO_SOT_SMD:SOT-23-5",
+      {"1": "+5V", "2": "GND", "3": "+5V", "5": "+3V3"}, nc: ["4"],
+      mpn: "TLV75733PDBVR", mfr: "Texas Instruments", desc: "LDO 3.3 V 1 A, SOT-23-5", cost: 0.25, pwr: ["1"])
+k.supply("U2", "+5V", {"+3V3": 3.3[W]}, efficiency: 0.66)
+k.c("1uF", "+5V", "GND")
+k.c("10uF", "+3V3", "GND", size: "0805")
+k.c("1uF", "+3V3", "GND")
+k.testpoint("+3V3")
+
+# ================================================================ analog rails, +/-5 V
+k.block("analog_power")
+k.ferrite("+5V", "+5VA")
+k.c("10uF", "+5VA", "GND", size: "0805")
+k.c("100nF", "+5VA", "GND")
+# Two TPS60403 inverters in parallel halve the output resistance, so -5 V holds under load
+for u in ["U3", "U4"] {
+    let fp = u + "_CFP"
+    let fn_ = u + "_CFN"
+    k.add(u, "Regulator_SwitchedCapacitor:TPS60403DBV", "TPS60403", "Package_TO_SOT_SMD:SOT-23-5",
+          {"1": "-5V_CP", "2": "+5V", "3": fn_, "4": "GND", "5": fp},
+          mpn: "TPS60403DBVR", mfr: "Texas Instruments", desc: "Charge-pump inverter 60 mA, SOT-23-5", cost: 0.55, pwr: ["2"])
+    k.supply(u, "+5V", {"-5V_CP": 0.15[W]}, efficiency: 0.9)
+    k.c("1uF", fp, fn_)
+    k.c("1uF", "+5V", "GND")
+    k.c("1uF", "-5V_CP", "GND")
+}
+k.ferrite("-5V_CP", "-5VA")
+k.c("10uF", "-5VA", "GND", size: "0805")
+k.c("100nF", "-5VA", "GND")
+k.testpoint("-5VA")
+
+# ================================================================ Raspberry Pi Pico (RP2040) module
+# A Pico (or Pico H) plugs into two 1x20 sockets: no fine-pitch parts to solder, and it brings its own
+# flash, crystal, regulator, BOOTSEL button, SWD header and USB port. Tulpa builds for it directly.
+# Left socket pin n = Pico pin n (GP0 at the top); right socket pin n = Pico pin 41 - n.
+k.block("mcu")
+k.add("J12", "Connector_Generic:Conn_01x20", "PICO L", "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      {"1": "BT_UART_TX",   # GP0  UART0 TX -> click RX
+       "2": "BT_UART_RX",   # GP1  UART0 RX <- click TX
+       "3": "GND",
+       "4": "BT_RST",       # GP2
+       "5": "BT_MFB",       # GP3
+       "6": "I2C_SDA",      # GP4  I2C0
+       "7": "I2C_SCL",      # GP5  I2C0
+       "8": "GND",
+       "9": "ENC1_A",       # GP6
+       "10": "ENC1_B",      # GP7
+       "11": "ENC1_SW",     # GP8
+       "12": "ENC2_A",      # GP9
+       "13": "GND",
+       "14": "SPI_SCK",     # GP10 SPI1
+       "15": "SPI_MOSI",    # GP11 SPI1
+       "16": "SPI_MISO",    # GP12 SPI1
+       "17": "LCD_CS",      # GP13
+       "18": "GND",
+       "19": "LCD_RST",     # GP14
+       "20": "PGA_CS"},     # GP15
+      mpn: "PPPC201LFBN-RC", mfr: "Sullins", desc: "Socket 1x20 2.54 mm (Pico left row)", cost: 0.90)
+k.add("J13", "Connector_Generic:Conn_01x20", "PICO R", "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+      {"1": "PICO_VBUS",    # Pico 40 VBUS (from the Pico's own USB; not used on the board)
+       "2": "PICO_VSYS",    # Pico 39 VSYS
+       "3": "GND",          # Pico 38
+       "5": "PICO_3V3",     # Pico 36 3V3 out (only its enable and ADC reference use it here)
+       "6": "PICO_VREF",    # Pico 35 ADC_VREF
+       "7": "ADC_CS",       # Pico 34 GP28
+       "8": "GND",          # Pico 33 AGND
+       "9": "BT_MUTE",      # Pico 32 GP27
+       "10": "KEY_POWER",   # Pico 31 GP26
+       "11": "RUN",         # Pico 30 RUN
+       "12": "AMP_PDN",     # Pico 29 GP22
+       "13": "GND",         # Pico 28
+       "14": "KEY_HOME",    # Pico 27 GP21
+       "15": "AMP_FAULT",   # Pico 26 GP20
+       "16": "KEY_BACK",    # Pico 25 GP19
+       "17": "KEY_MENU",    # Pico 24 GP18
+       "18": "GND",         # Pico 23
+       "19": "ENC2_SW",     # Pico 22 GP17
+       "20": "ENC2_B"},     # Pico 21 GP16
+      nc: ["4"],            # Pico 37 3V3_EN: left open, the Pico's regulator stays on
+      mpn: "PPPC201LFBN-RC", mfr: "Sullins", desc: "Socket 1x20 2.54 mm (Pico right row)", cost: 0.90)
+k.at("J12", 100, 96, 0)        # Pico's USB end faces the rear panel
+k.at("J13", 117.78, 96, 0)     # 17.78 mm (0.7 in) row spacing
+k.c("10uF", "PICO_VSYS", "GND", size: "0805")
+k.c("100nF", "PICO_VREF", "GND")
+k.r("0", "PICO_3V3", "PICO_VREF")   # ADC reference from the Pico's 3.3 V (its ADC is unused; MCP3008 meters)
+k.c("100nF", "PICO_VBUS", "GND")
+# RESET beside the module (BOOTSEL is on the Pico)
+k.add("SW2", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_PTS810", {"1": "RUN", "2": "GND"},
+      mpn: "PTS810 SJM 250 SMTR LFS", mfr: "C&K", desc: "Tactile switch 4.2 x 3.2 mm", cost: 0.20)
+k.c("100nF", "RUN", "GND")
+
+# ================================================================ buses and harness headers
+k.block("mcu")
+k.r("2.2k", "+3V3", "I2C_SDA")
+k.r("2.2k", "+3V3", "I2C_SCL")
+k.block("harness")
+# J3: RA8875 display controller board (Adafruit 1590), Dupont leads
+k.add("J3", "Connector_Generic:Conn_01x08", "DISPLAY", "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+      {"1": "+5V", "2": "GND", "3": "LCD_SCK", "4": "LCD_MISO", "5": "LCD_MOSI", "6": "LCD_CS", "7": "LCD_RST"}, nc: ["8"],   # 8 = RA8875 INT, unused (Tulpa polls it)
+      mpn: "61300811121", mfr: "Wurth", desc: "Pin header 1x8 2.54 mm", cost: 0.20)
+k.at("J3", 38, 164, 90)
+k.r("33", "SPI_SCK", "LCD_SCK")
+k.r("33", "SPI_MOSI", "LCD_MOSI")
+# The RA8875 never releases MISO, so a tri-state buffer joins it to the shared SPI bus only while LCD_CS is low
+k.add("U19", "74xGxx:74LVC1G125", "74LVC1G125", "Package_TO_SOT_SMD:SOT-23-5",
+      {"1": "LCD_CS", "2": "LCD_MISO", "3": "GND", "4": "SPI_MISO", "5": "+3V3"},
+      mpn: "74LVC1G125GV,125", mfr: "Nexperia", desc: "Single tri-state buffer, SOT-753 (RA8875 MISO onto the shared bus)", cost: 0.10)
+k.c("100nF", "+3V3", "GND")
+k.r("10k", "+3V3", "LCD_CS")
+# J4: front control board, 16-way ribbon (same pin order on both boards)
+k.add("J4", "Connector_Generic:Conn_02x08_Odd_Even", "FRONT", "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical",
+      {"1": "+3V3", "2": "+5V", "3": "GND", "4": "GND", "5": "I2C_SDA", "6": "I2C_SCL", "7": "ENC1_A", "8": "ENC1_B",
+       "9": "ENC1_SW", "10": "ENC2_A", "11": "ENC2_B", "12": "ENC2_SW", "13": "KEY_MENU", "14": "KEY_BACK",
+       "15": "KEY_HOME", "16": "KEY_POWER"},
+      mpn: "61201621621", mfr: "Wurth", desc: "Shrouded box header 2x8 2.54 mm", cost: 0.45)
+k.at("J4", 186, 160, 90)   # pins along the front edge, shroud key toward the board
+
+# ================================================================ ADC for meters and sensing (MCP3008, Tulpa driver)
+k.block("adc")
+k.add("U8", "Analog_ADC:MCP3008", "MCP3008", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      {"1": "MTR_IN1", "2": "MTR_IN2", "3": "MTR_IN3", "4": "MTR_IN4", "5": "MTR_SUML", "6": "MTR_SUMR",
+       "7": "SNS_PVDD", "8": "SNS_TEMP", "9": "GND", "10": "ADC_CS", "11": "SPI_MOSI", "12": "SPI_MISO",
+       "13": "SPI_SCK", "14": "GND", "15": "+3V3_ADC", "16": "+3V3_ADC"},
+      mpn: "MCP3008-I/SL", mfr: "Microchip", desc: "8-channel 10-bit SPI ADC, SOIC-16", cost: 2.10, pwr: ["16"], draw: 0.002[W])
+k.r("10k", "+3V3", "ADC_CS")
+k.r("10", "+3V3", "+3V3_ADC")
+k.c("10uF", "+3V3_ADC", "GND", size: "0805")
+k.c("100nF", "+3V3_ADC", "GND")
+# meter bias at mid-scale
+k.r("10k", "+3V3_ADC", "MTR_MID")
+k.r("10k", "MTR_MID", "GND")
+k.c("1uF", "MTR_MID", "GND")
+# supply sense: 24 V reads 2.18 V
+k.r("100k", "PVDD", "SNS_PVDD")
+k.r("10k", "SNS_PVDD", "GND")
+k.c("100nF", "SNS_PVDD", "GND")
+# amplifier temperature: 10k NTC beside the TAS5825M
+k.r("10k", "+3V3_ADC", "SNS_TEMP")
+k.add("TH1", "Device:Thermistor_NTC", "10k NTC", "Resistor_SMD:R_0603_1608Metric", {"1": "SNS_TEMP", "2": "GND"},
+      mpn: "NCP18XH103F03RB", mfr: "Murata", desc: "NTC 10k B3380, 0603 (place at the amplifier)", cost: 0.10)
+k.c("100nF", "SNS_TEMP", "GND")
+
+# ================================================================ inputs: 4 high-impedance buffers
+k.block("inputs")
+k.add("J6", "Connector_Generic:Conn_01x08", "INPUTS", "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
+      {"1": "IN1", "2": "GND", "3": "IN2", "4": "GND", "5": "IN3", "6": "GND", "7": "IN4", "8": "GND"},
+      mpn: "B8B-XH-A", mfr: "JST", desc: "JST XH 8-pin header (rear 1/4 inch jacks)", cost: 0.20)
+k.at("J6", 56, 6, 0)
+let opa = {"name": "OPA1678", "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"}
+fn opamp(ref, a_in, a_inv, a_out, b_in, b_inv, b_out) {
+    k.add(ref, "Amplifier_Operational:OPA1678", "OPA1678", opa["fp"],
+          {"1": a_out, "2": a_inv, "3": a_in, "5": b_in, "6": b_inv, "7": b_out, "4": "-5VA", "8": "+5VA"},
+          mpn: "OPA1678IDR", mfr: "Texas Instruments", desc: "Dual low-noise audio op-amp, SOIC-8", cost: 0.90, draw: 0.05[W])
+    k.c("100nF", "+5VA", "GND")
+    k.c("100nF", "-5VA", "GND")
+}
+for ch in 1..5 {
+    let i = str(ch)
+    k.r("1k", "IN" + i, "IN" + i + "_F")          # RF stopper
+    k.c("100pF", "IN" + i + "_F", "GND")
+    k.r("1M", "IN" + i + "_F", "GND")             # 1 Mohm input, right for guitar and bass
+    # meter tap
+    k.c("1uF", "BUF" + i, "MTR" + i + "_AC")
+    k.r("22k", "MTR" + i + "_AC", "MTR_IN" + i)
+    k.r("10k", "MTR_IN" + i, "MTR_MID")
+    k.c("1nF", "MTR_IN" + i, "GND")
+}
+# unity followers: output tied to the inverting input
+opamp("U11", "IN1_F", "BUF1", "BUF1", "IN2_F", "BUF2", "BUF2")
+opamp("U12", "IN3_F", "BUF3", "BUF3", "IN4_F", "BUF4", "BUF4")
+
+# ================================================================ routing matrix: 2 x PGA4311 (left and right sends)
+k.block("matrix")
+fn pga(ref, side, sdi, sdo) {
+    let inv = "SUM" + side + "_INV"
+    let o = "PGA" + side + "_OUT"
+    k.add(ref, "Audio:PGA4311", "PGA4311", "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm",
+          {"1": "PGA_MUTE", "3": "BUF1", "26": "BUF2", "10": "BUF3", "19": "BUF4",
+           "5": o + "1", "24": o + "2", "8": o + "3", "21": o + "4",
+           "7": "+5VA", "22": "+5VA", "6": "-5VA", "23": "-5VA", "12": "+5V",
+           "2": "GND", "4": "GND", "9": "GND", "11": "GND", "18": "GND", "20": "GND", "25": "GND", "27": "GND", "17": "GND",
+           "13": sdi, "14": "PGA_CS5", "15": "PGA_SCLK5", "16": sdo, "28": "+5V"},
+          mpn: "PGA4311U", mfr: "Texas Instruments", desc: "4-channel audio volume control, SPI, SOIC-28W", cost: 9.50, draw: 0.1[W])
+    k.c("10uF", "+5VA", "GND", size: "0805")
+    k.c("100nF", "+5VA", "GND")
+    k.c("10uF", "-5VA", "GND", size: "0805")
+    k.c("100nF", "-5VA", "GND")
+    k.c("100nF", "+5V", "GND")
+    for ch in 1..5 { k.r("10k", o + str(ch), inv) }
+}
+pga("U13", "L", "PGA_SDI5", "PGA_CHAIN")
+pga("U14", "R", "PGA_CHAIN", "PGA_SDO_NC")
+k.r("10k", "+5V", "PGA_MUTE")                  # unmuted; firmware mutes with gain code 0
+k.testpoint("PGA_SDO_NC")
+# 3.3 V -> 5 V level shift for the PGA4311 serial port (TTL-input buffers)
+k.block("matrix")
+fn shift(ref, a, y) {
+    k.add(ref, "74xGxx:74AHCT1G125", "74AHCT1G125", "Package_TO_SOT_SMD:SOT-23-5",
+          {"1": "GND", "2": a, "3": "GND", "4": y, "5": "+5V"},
+          mpn: "74AHCT1G125GV,125", mfr: "Nexperia", desc: "Single buffer, TTL inputs, SOT-753", cost: 0.10)
+    k.c("100nF", "+5V", "GND")
+}
+shift("U15", "SPI_SCK", "PGA_SCLK5")
+shift("U16", "SPI_MOSI", "PGA_SDI5")
+shift("U17", "PGA_CS", "PGA_CS5")
+k.r("10k", "+3V3", "PGA_CS")
+
+# ================================================================ summing amplifiers and the Bluetooth return
+k.block("summing")
+for side in ["L", "R"] {
+    k.r("10k", "SUM" + side, "SUM" + side + "_INV")      # feedback
+    k.c("100pF", "SUM" + side, "SUM" + side + "_INV")
+    k.c("1uF", "BT_" + side, "BT_" + side + "_AC")
+    k.r("10k", "BT_" + side + "_AC", "SUM" + side + "_INV")
+    k.r("47k", "BT_" + side, "GND")
+    # to the codec: 22k / 10k divider, AC coupled
+    k.r("22k", "SUM" + side, "SUM" + side + "_DIV")
+    k.r("10k", "SUM" + side + "_DIV", "GND")
+    k.c("2.2uF", "SUM" + side + "_DIV", "LINEIN_" + side, size: "0805")
+    # meter tap
+    k.c("1uF", "SUM" + side, "MTR_SUM" + side + "_AC")
+    k.r("22k", "MTR_SUM" + side + "_AC", "MTR_SUM" + side)
+    k.r("10k", "MTR_SUM" + side, "MTR_MID")
+    k.c("1nF", "MTR_SUM" + side, "GND")
+}
+opamp("U18", "GND", "SUML_INV", "SUML", "GND", "SUMR_INV", "SUMR")
+
+# ================================================================ SGTL5000 codec and DSP
+k.block("codec")
+k.add("U9", "Audio:SGTL5000XNAA3", "SGTL5000", "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm",
+      {"1": "GND", "3": "GND", "33": "GND", "7": "GND", "5": "+3V3A", "20": "+3V3", "30": "SGTL_VDDD",
+       "10": "SGTL_VAG", "18": "SGTL_CPFILT", "14": "LINEIN_L", "13": "LINEIN_R",
+       "12": "LINEOUT_L", "11": "LINEOUT_R", "21": "MCLK", "23": "I2S_LRCLK", "24": "I2S_BCLK",
+       "25": "I2S_DATA", "26": "GND", "27": "I2C_SDA", "29": "I2C_SCL", "31": "GND", "32": "GND"},
+      nc: ["2", "4", "6", "8", "9", "15", "16", "17", "19", "22", "28"],
+      mpn: "SGTL5000XNAA3R2", mfr: "NXP", desc: "Stereo codec with audio DSP (EQ, tone, AVC), QFN-32", cost: 3.20,
+      pwr: ["5", "20"], draw: 0.05[W])
+k.ferrite("+3V3", "+3V3A")
+k.c("10uF", "+3V3A", "GND", size: "0805")
+k.c("100nF", "+3V3A", "GND")
+k.c("100nF", "+3V3", "GND")
+k.c("1uF", "SGTL_VDDD", "GND")
+k.c("100nF", "SGTL_VDDD", "GND")
+k.c("1uF", "SGTL_VAG", "GND")
+k.c("100nF", "SGTL_VAG", "GND")
+k.c("1uF", "SGTL_CPFILT", "GND")
+# 12.288 MHz audio master clock
+k.add("X1", "Oscillator:ASE-xxxMHz", "12.288MHz", "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+      {"1": "+3V3", "2": "GND", "3": "MCLK_OSC", "4": "+3V3"}, mpn: "ASE-12.288MHZ-LC-T", mfr: "Abracon",
+      desc: "Oscillator 12.288 MHz 3.3 V CMOS, 3.2 x 2.5 mm", cost: 0.90)
+k.c("100nF", "+3V3", "GND")
+k.r("33", "MCLK_OSC", "MCLK")
+# line out: impedance-balanced XLR (pin 2 hot, pin 3 cold through matching 100 ohms)
+k.c("2.2uF", "LINEOUT_L", "LINEOUT_AC", size: "0805")
+k.r("100", "LINEOUT_AC", "LINE_HOT")
+k.r("47k", "LINEOUT_AC", "GND")
+k.r("100", "LINE_COLD", "LINE_COLD_AC")
+k.c("2.2uF", "LINE_COLD_AC", "GND", size: "0805")
+k.testpoint("LINEOUT_R")
+k.add("J10", "Connector_Generic:Conn_01x03", "LINE OUT", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+      {"1": "LINE_HOT", "2": "LINE_COLD", "3": "GND"}, mpn: "B3B-XH-A", mfr: "JST",
+      desc: "JST XH 3-pin header (rear XLR: 2 hot, 3 cold, 1 ground)", cost: 0.10)
+k.at("J10", 88, 6, 0)
+
+# ================================================================ TAS5825M class D amplifier, 2 x BTL
+k.block("amp")
+k.add("U10", "Amplifier_Audio:TAS5825MRHB", "TAS5825M", "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm_ThermalVias",
+      {"1": "BST_AP", "2": "OUT_AP", "3": "PVDD", "4": "PVDD", "21": "PVDD", "22": "PVDD",
+       "5": "GND", "6": "+3V3", "7": "AMP_VRDIG", "8": "AMP_ADR", "11": "AMP_FAULT",
+       "12": "I2S_LRCLK", "13": "I2S_BCLK", "14": "I2S_DATA", "15": "I2C_SDA", "16": "I2C_SCL", "17": "AMP_PDN",
+       "18": "AMP_GVDD", "19": "AMP_AVDD", "20": "GND", "23": "OUT_BP", "24": "BST_BP",
+       "25": "GND", "26": "GND", "31": "GND", "32": "GND", "33": "GND",
+       "27": "OUT_BN", "28": "BST_BN", "29": "BST_AN", "30": "OUT_AN"},
+      nc: ["9", "10"],
+      mpn: "TAS5825MRHBR", mfr: "Texas Instruments", desc: "Stereo 30 W class D amplifier with DSP, 4.5-26.4 V, VQFN-32", cost: 3.60,
+      pwr: ["3"], draw: 6[W])
+for i in 0..4 { k.c("10uF", "PVDD", "GND", size: "1210", volts: "50V") }
+for i in 0..4 { k.c("100nF", "PVDD", "GND", volts: "50V") }
+k.c("1uF", "+3V3", "GND")
+k.c("100nF", "+3V3", "GND")
+k.c("1uF", "AMP_VRDIG", "GND")
+k.c("1uF", "AMP_GVDD", "GND")
+k.c("1uF", "AMP_AVDD", "GND")
+k.r("0", "AMP_ADR", "GND")                # firmware also scans 0x4C-0x4F
+k.r("10k", "AMP_PDN", "GND")              # held in power-down until the firmware releases it
+k.r("10k", "+3V3", "AMP_FAULT")           # GPIO2 set up as FAULTZ by the firmware
+k.c("220nF", "BST_AP", "OUT_AP", volts: "")
+k.c("220nF", "BST_AN", "OUT_AN")
+k.c("220nF", "BST_BP", "OUT_BP")
+k.c("220nF", "BST_BN", "OUT_BN")
+# output LC filters, 10 uH + 680 nF on each leg
+for leg in ["AP", "AN", "BN", "BP"] {   # this order puts each leg's inductor beside its own amplifier pin and speaker terminal
+    let ref = k.next_ref("L")
+    k.add(ref, "Device:L", "10uH", "Inductor_SMD:L_Bourns_SRP1245A", {"1": "OUT_" + leg, "2": "SPK_" + leg},
+          mpn: "SRP1245A-100M", mfr: "Bourns", desc: "Power inductor 10 uH, Isat 14 A (class D output filter)", cost: 1.10)
+    k.c("680nF", "SPK_" + leg, "GND", size: "1206", volts: "50V")
+}
+k.add("J5", "Connector:Screw_Terminal_01x04", "SPEAKERS", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal",
+      {"1": "SPK_BP", "2": "SPK_BN", "3": "SPK_AN", "4": "SPK_AP"}, mpn: "1715747", mfr: "Phoenix Contact",
+      desc: "Terminal block 4-pos 5.08 mm: 1 SPK2 +, 2 SPK2 -, 3 SPK1 -, 4 SPK1 +", cost: 2.00)
+k.at("J5", 166, 8, 180)
+
+# ================================================================ Bluetooth: BT Audio 3 Click (BM83) on mikroBUS
+k.block("bt")
+# left row: AN RST CS SCK MISO MOSI 3V3 GND (AN = AK4430 soft mute)
+k.add("J8", "Connector_Generic:Conn_01x08", "mikroBUS L", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+      {"1": "BT_MUTE", "2": "BT_RST", "7": "+3V3", "8": "GND"}, nc: ["3", "4", "5", "6"],
+      mpn: "PPTC081LFBN-RC", mfr: "Sullins", desc: "Socket 1x8 2.54 mm (mikroBUS left)", cost: 0.45)
+# right row: PWM INT RX TX SCL SDA 5V GND (PWM = BM83 MFB, INT = MOD held low for normal boot; 5V only charges a battery, left open)
+k.add("J9", "Connector_Generic:Conn_01x08", "mikroBUS R", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+      {"1": "BT_MFB", "2": "BT_MOD", "3": "BT_UART_RX", "4": "BT_UART_TX", "8": "GND"}, nc: ["5", "6", "7"],
+      mpn: "PPTC081LFBN-RC", mfr: "Sullins", desc: "Socket 1x8 2.54 mm (mikroBUS right)", cost: 0.45)
+k.at("J8", 8, 22, 0)
+k.at("J9", 30.86, 22, 0)
+k.r("10k", "BT_MOD", "GND")               # normal boot, not test mode
+k.r("10k", "BT_MUTE", "GND")
+k.c("10uF", "+3V3", "GND", size: "0805")
+# click LINE OUT -> short 3.5 mm patch lead -> J7
+k.add("J7", "Connector_Audio:AudioJack3", "BT AUDIO", "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal",
+      {"T": "BT_L", "R": "BT_R", "S": "GND"}, mpn: "SJ1-3523N", mfr: "CUI Devices", desc: "3.5 mm stereo jack (Bluetooth return)", cost: 0.80)
+k.at("J7", 46, 14, 90)
+
+# ================================================================ mounting
+k.block("mech")
+k.hole("GND", 5, 5); k.hole("GND", 215, 5); k.hole("GND", 5, 165); k.hole("GND", 215, 165)
+k.hole("GND", 110, 85)
+
+k.save()

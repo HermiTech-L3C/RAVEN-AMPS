@@ -56,6 +56,9 @@ part "Front panel" {
   // Tapped holes for the corner bumpers' face screws
   bumper_taps = hole(plate.end, at: [[-166 mm, 12 mm], [166 mm, 12 mm], [-166 mm, 108 mm], [166 mm, 108 mm]], thread: "M3", depth: 3 mm)
 
+  // Blind M3 taps on the back face for the front board's standoffs (this face is drawn as seen from behind, so x is mirrored)
+  board_taps = hole(plate.start, at: [[-76 mm, 106 mm], [-172 mm, 106 mm], [-76 mm, 18 mm], [-172 mm, 18 mm]], thread: "M3", depth: 3 mm)
+
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame knob_top = place(origin: [knob_x, -115 mm, 84 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame knob_low = place(origin: [knob_x, -115 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])

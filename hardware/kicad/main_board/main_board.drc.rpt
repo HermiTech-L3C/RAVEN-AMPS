@@ -1,0 +1,170 @@
+** Drc report for /tmp/ft2/main_board.kicad_pcb **
+** Created on 2027-01-01 01:10:41 **
+
+** Found 51 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.7800 mm, 120.9000 mm): Line on F.Silkscreen
+    @(152.5857 mm, 121.2032 mm): Reference 'C21'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.5857 mm, 121.2032 mm): Reference 'C21'
+    @(150.7800 mm, 120.9000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(115.7906 mm, 90.9850 mm): Line on F.Silkscreen
+    @(115.6950 mm, 91.5293 mm): Reference 'C68'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(119.8969 mm, 101.5529 mm): Reference 'C75'
+    @(119.5645 mm, 101.0109 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(94.2113 mm, 96.0264 mm): Reference 'C63'
+    @(94.3070 mm, 95.4821 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(89.3317 mm, 58.4132 mm): Line on F.Silkscreen
+    @(89.8774 mm, 57.5491 mm): Reference 'C38'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.4340 mm, 42.5020 mm): Line on F.Silkscreen
+    @(92.0563 mm, 43.0463 mm): Reference 'C31'
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(186.8770 mm, 71.7500 mm): Track [PVDD] on F.Cu, length 0.6850 mm
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(224.3670 mm, 88.5505 mm): Track [PVDD] on F.Cu, length 0.0004 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(129.8610 mm, 108.7730 mm): Via [PVDD] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(233.7360 mm, 160.8040 mm): Track [+5V] on F.Cu, length 10.3650 mm
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(99.8270 mm, 85.4780 mm): Track [+5V] on F.Cu, length 0.0161 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(108.6020 mm, 71.9988 mm): Via [+5V] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(233.7360 mm, 107.9850 mm): Via [+5V] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(131.6680 mm, 167.6970 mm): Via [+3V3] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(186.5500 mm, 72.7500 mm): Via [+3V3] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(55.3844 mm, 99.7041 mm): Via [+5VA] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(71.3296 mm, 114.2620 mm): Via [BT_UART_TX] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(52.2178 mm, 122.9150 mm): Via [BT_RST] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(112.5130 mm, 42.2930 mm): Via [BT_MFB] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(123.7900 mm, 105.5500 mm): Via [I2C_SDA] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(79.8271 mm, 142.9860 mm): Via [SPI_MISO] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(81.9748 mm, 48.2650 mm): Via [BT_MUTE] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(193.4500 mm, 73.7500 mm): Via [AMP_PDN] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(189.2500 mm, 75.3500 mm): Via [AMP_FAULT] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(102.1360 mm, 167.8940 mm): Via [LCD_SCK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(92.7695 mm, 38.1938 mm): Via [IN2] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(100.1080 mm, 43.6814 mm): Track [IN3_F] on F.Cu, length 0.0003 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(80.8685 mm, 57.9830 mm): Via [MTR3_AC] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(87.6201 mm, 60.1830 mm): Via [PGAL_OUT4] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(97.7850 mm, 83.4191 mm): Track [PGA_SCLK5] on F.Cu, length 2.3330 mm
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(115.8800 mm, 71.1458 mm): Track [PGAR_OUT2] on F.Cu, length 0.0003 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(116.0900 mm, 71.8891 mm): Via [PGAR_OUT2] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(109.6120 mm, 73.0116 mm): Via [PGAR_OUT2] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(76.0234 mm, 81.1110 mm): Via [BT_L_AC] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(72.6298 mm, 54.9999 mm): Via [BT_L_AC] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(121.9020 mm, 100.8070 mm): Track [LINEIN_R] on In3.Cu, length 3.6000 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(87.4272 mm, 93.9217 mm): Via [MTR_SUMR_AC] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(125.0480 mm, 101.0900 mm): Via [MCLK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(135.2770 mm, 87.0830 mm): Via [I2S_LRCLK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(189.7500 mm, 76.1500 mm): Via [I2S_LRCLK] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(115.6980 mm, 96.6726 mm): Track [LINEOUT_AC] on F.Cu, length 0.1414 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(115.7980 mm, 94.9340 mm): Via [LINEOUT_AC] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(186.6000 mm, 69.7000 mm): Via [BST_AP] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(186.5500 mm, 73.7500 mm): Via [AMP_ADR] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(183.2800 mm, 76.7500 mm): Track [AMP_ADR] on In2.Cu, length 0.8500 mm
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(194.2500 mm, 73.2500 mm): Via [AMP_GVDD] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(193.4500 mm, 72.7500 mm): Via [AMP_AVDD] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(193.4000 mm, 69.7000 mm): Via [BST_BP] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(190.2500 mm, 65.6000 mm): Via [BST_BN] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(189.3500 mm, 66.0000 mm): Via [BST_AN] on F.Cu - B.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

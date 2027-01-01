@@ -23,10 +23,12 @@ part "Rear panel" {
   d_screws_b = hole(plate.end, at: [[-154.5 mm, row_z - 12 mm], [-117.5 mm, row_z - 12 mm], [-80.5 mm, row_z - 12 mm], [-37.5 mm, row_z - 12 mm]], d: 3.2 mm)
   // Four 1/4 inch instrument inputs
   jack_holes = hole(plate.end, at: row(from: [20 mm, row_z], to: [110 mm, row_z], count: 4), d: 9.7 mm)
-  // USB-C service port and the Bluetooth antenna, kept outside the metal box
+  // USB-C service port for flashing the Tulpa firmware
   sketch usb_plan on plate.end { usb = rect(9.8 mm, 4 mm, center: [148 mm, 82 mm], corner: 1.9 mm) }
   usb = cut(usb_plan)
-  antenna_hole = hole(plate.end, at: [148 mm, 42 mm], d: 6.5 mm)
+  // Window for the Bluetooth radio, filled by a frosted polycarbonate insert
+  sketch bt_plan on xz(-111 mm) { bt = rect(40.4 mm, 16.4 mm, center: [-40.6 mm, 38 mm], corner: 2 mm) }
+  bt_window = cut(bt_plan)
 
   // Engraved labels
   sketch label_plan on plate.end {
@@ -39,7 +41,7 @@ part "Rear panel" {
     l_i3 = text("IN 3", height: 3 mm, font: sans, at: [80 mm, 50 mm], align: center)
     l_i4 = text("IN 4", height: 3 mm, font: sans, at: [110 mm, 50 mm], align: center)
     l_usb = text("USB", height: 3 mm, font: sans, at: [148 mm, 72 mm], align: center)
-    l_ant = text("ANT", height: 3 mm, font: sans, at: [148 mm, 32 mm], align: center)
+    l_bt = text("BLUETOOTH", height: 3 mm, font: sans, at: [40.6 mm, 26 mm], align: center)
     l_name = text("RAVEN AMPS", height: 5 mm, font: bold, at: [65 mm, 98 mm], align: center)
   }
   labels = cut(label_plan, depth: 0.3 mm)

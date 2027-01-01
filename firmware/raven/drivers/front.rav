@@ -1,0 +1,74 @@
+# Front control board: two push encoders, the MENU / BACK / HOME keys and the power key
+# (each pulled up with an RC filter on the board, active low), and the PCA9685 that dims the
+# three RGB light rings. LEDs sit between +5 V and the PCA9685 outputs, so the outputs run
+# open-drain and inverted (a higher duty lights the LED longer).
+
+from "std/drivers/pca9685" import Pca9685
+
+# Quadrature table: index = previous AB << 2 | current AB, value = step (0, +1, -1)
+const QUAD = [0, -1, 1, 0, 1, 0, 0, -1, -1, 0, 0, 1, 0, 1, -1, 0]
+
+struct Encoder {
+    a: GPIO
+    b: GPIO
+    sw: GPIO
+    last: int = 0
+    acc: int = 0
+    was_down: bool = false
+
+    fn state(self) -> int { (self.a.read() << 1) | self.b.read() }
+    fn begin(self) { self.last = self.state() }
+
+    # Detents moved since the last call (four transitions per detent on a PEC11R).
+    fn poll(self) -> int {
+        let s = self.state()
+        self.acc += QUAD[(self.last << 2) | s]
+        self.last = s
+        let steps = self.acc / 4
+        self.acc -= steps * 4
+        steps
+    }
+
+    # True once per press.
+    fn pressed(self) -> bool {
+        let down = self.sw.read() == 0
+        let edge = down and not self.was_down
+        self.was_down = down
+        edge
+    }
+}
+
+struct Key {
+    pin: GPIO
+    was_down: bool = false
+    fn pressed(self) -> bool {
+        let down = self.pin.read() == 0
+        let edge = down and not self.was_down
+        self.was_down = down
+        edge
+    }
+}
+
+# Light rings: 0 = upper knob, 1 = lower knob, 2 = power key. Channels: ring * 3 + (R, G, B).
+struct Lights {
+    pwm: Pca9685
+    level: float = 1.0
+
+    fn begin(self) {
+        self.pwm.init()
+        self.pwm.bus.write_reg(0x01, 0x10)         # MODE2: INVRT, open-drain outputs
+        self.pwm.set_frequency(1000[Hz])
+        for ch in 0..16 { self.pwm.off(ch) }
+    }
+
+    # Colour as 0-255 per primary, scaled by the global brightness.
+    fn ring(self, ring: int, r: int, g: int, b: int)
+        require ring >= 0 and ring <= 2
+    {
+        let rgb = [r, g, b]
+        for i in 0..3 {
+            let v = clamp(round(float(rgb[i]) * self.level * 16.0), 0, 4095)
+            if v == 0 { self.pwm.off(ring * 3 + i) } else { self.pwm.set_counts(ring * 3 + i, 0, v) }
+        }
+    }
+}
