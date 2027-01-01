@@ -2,7 +2,7 @@ partdown 3
 part "Cover" {
   material "5052-H32" (density: 2680 kg/m3, modulus: 70.3 GPa, yield: 193 MPa)
   color "#2f3238"
-  made by laser then bend then coat
+  made by laser then bend then coat then engrave
   or made by laser then bend then coat, material "1008 cold rolled steel" (density: 7870 kg/m3)
 
   param t = 1.2 mm "Sheet thickness"
@@ -36,6 +36,10 @@ part "Cover" {
   // Holes for M3 self-clinching nuts that take the corner bumpers' side screws
   sketch bumper_nut_plan on yz { nuts = repeat(circle(d: 4.22 mm), at: [[-103 mm, 12 mm], [103 mm, 12 mm], [-103 mm, 108 mm], [103 mm, 108 mm]]) }
   bumper_nuts = cut(bumper_nut_plan)
+
+  // HermiTech Holdings LLC logo, laser-marked through the coating on the top, reading from the front
+  sketch logo_plan on xy(height) { logo = import("hermitech_logo_mark.svg", width: 120 mm, at: [0, 0], lines: true) }
+  logo_mark = cut(logo_plan, depth: 0.15 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
