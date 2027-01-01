@@ -36,14 +36,13 @@ for b in main_board front_board; do
   python3 tools/check_pcb_nets.py eda/$b.board.json kicad/$b/$b.kicad_pcb
   python3 tools/power_tracks.py kicad/$b/$b.kicad_pcb layout/$b.json
   python3 tools/route_pcb.py kicad/$b/$b.kicad_pcb layout/$b.json --minutes 40 --threads 4
-  python3 tools/clean_pcb.py kicad/$b/$b.kicad_pcb
-  # if the router's time ran out with connections still open, finish them on the routed board:
-  python3 tools/route_pcb.py kicad/$b/$b.kicad_pcb layout/$b.json --minutes 12 --threads 4 --replace
+  # connections the router's time left open: A* on the routed board, from each pin's escape via
+  FINISH_NODES=25000000 python3 tools/finish_route.py kicad/$b/$b.kicad_pcb layout/$b.json --rounds 3 --no-ripup
   tools/fab.sh $b
 done
 ```
 
-`check_sch.py` proves the KiCad schematic connects exactly the pins the Tulpa board connects, and checks pin types. `check_pcb_nets.py` proves every pad on the PCB carries the net Tulpa gives it. `power_tracks.py` lays the hand-drawn high-current copper from the layout (amplifier outputs and speaker lines 2 to 2.5 mm, 24 V entry) as locked tracks. `route_pcb.py` autoroutes the rest with Freerouting, pours the planes and writes `kicad/<board>/<board>.drc.rpt`; `--replace` reroutes on top of an already routed board.
+`check_sch.py` proves the KiCad schematic connects exactly the pins the Tulpa board connects, and checks pin types. `check_pcb_nets.py` proves every pad on the PCB carries the net Tulpa gives it. `power_tracks.py` lays the hand-drawn high-current copper from the layout (amplifier outputs and speaker lines 2 to 2.5 mm, 24 V entry) as locked tracks. `route_pcb.py` autoroutes the rest with Freerouting (plane layers are marked as power layers, so no signal crosses them), pours the planes and writes `kicad/<board>/<board>.drc.rpt`. `finish_route.py` closes what the router's time left open.
 
 ## Checks on rev A
 

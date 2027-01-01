@@ -158,6 +158,8 @@ class Window:
     def pos(self, i, j):
         return (self.x0 + i * G, self.y0 + j * G)
 
+NODE_LIMIT = int(os.environ.get("FINISH_NODES", "600000"))
+
 def astar(win, starts, goals, goal_any_via=False):
     """starts, goals: sets of (layer, i, j). Returns list of (layer, i, j) or None."""
     nl = len(win.layers)
@@ -187,7 +189,7 @@ def astar(win, starts, goals, goal_any_via=False):
             continue
         came[cur] = (prev, pdir)
         n += 1
-        if n > 600_000:
+        if n > NODE_LIMIT:
             return None
         if cur in goals or (goal_any_via and win.via_ok[cur[2], cur[1]]):
             path = [cur]
@@ -411,6 +413,13 @@ def main():
         if not pairs:
             break
         pairs.sort(key=lambda ab: (ab[0][0] - ab[1][0]) ** 2 + (ab[0][1] - ab[1][1]) ** 2)
+        if '--first' in sys.argv:
+            # nets that were walled in before: route them ahead of everything the --clear box freed
+            first = sys.argv[sys.argv.index('--first') + 1].split(',')
+            def rank(ab):
+                txt = ab[0][2] + ab[1][2]
+                return next((k for k, n in enumerate(first) if '[' + n + ']' in txt), len(first))
+            pairs.sort(key=rank)
         ripup = '--no-ripup' not in sys.argv and rnd >= int(sys.argv[sys.argv.index('--ripup-from') + 1] if '--ripup-from' in sys.argv else 0)
         done = failed = 0
         ripped_nets = set()
@@ -440,9 +449,38 @@ def main():
                 if ib is None:
                     failed += 1; continue
 
+            def island(item):
+                """The item and the same-net tracks and vias joined to it (an escape via reaches every layer)."""
+                got = [item]; seen = {item.m_Uuid.AsString()}
+                cand = [t for t in board.GetTracks() if t.GetNetCode() == item.GetNetCode()]
+                grow = True
+                while grow:
+                    grow = False
+                    for t in cand:
+                        k = t.m_Uuid.AsString()
+                        if k in seen:
+                            continue
+                        if any(t.GetEffectiveShape().Collide(g.GetEffectiveShape(), 0) for g in got
+                               if (t.GetClass() == 'PCB_VIA' or g.GetClass() == 'PCB_VIA' or g.Type() == pcbnew.PCB_PAD_T
+                                   or t.GetLayer() == g.GetLayer())):
+                            got.append(t); seen.add(k); grow = True
+                return got
+
+            def cells_of(item):
+                out = set()
+                for it in island(item):
+                    if it.GetClass() == 'PCB_VIA':
+                        c = it.GetPosition(); i, j = win.idx(to_mm(c.x), to_mm(c.y))
+                        if 0 <= i < win.nx and 0 <= j < win.ny:
+                            for li in range(len(win.layers)):
+                                out.add((li, i, j))
+                    else:
+                        out |= item_cells(win, board, it, lids)
+                return out
+
             def search():
-                st = item_cells(win, board, ia, lids)
-                gs = set() if to_plane else item_cells(win, board, ib, lids)
+                st = cells_of(ia)
+                gs = set() if to_plane else cells_of(ib)
                 return st, gs
 
             starts, goals = search()

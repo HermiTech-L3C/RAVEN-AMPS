@@ -31,7 +31,7 @@ part "Main board" {
   sketch chip_plan on board.end { chips = rect(5 mm, 5 mm, center: [40 mm, 10 mm]) + rect(18 mm, 10.5 mm, center: [-3 mm, 47 mm]) + rect(18 mm, 10.5 mm, center: [13 mm, 47 mm]) + rect(5 mm, 5 mm, center: [100 mm, 48 mm]) }
   chips = extrude(chip_plan, 1.2 mm)
   // Harness headers: inputs, line out, display, front board ribbon
-  sketch header_plan on board.end { hdr = rect(23.4 mm, 5.8 mm, center: [4.7 mm, 94 mm]) + rect(8.4 mm, 5.8 mm, center: [30.5 mm, 94 mm]) + rect(2.5 mm, 20.3 mm, center: [-22 mm, -55.5 mm]) + rect(25 mm, 9 mm, center: [135 mm, -61 mm]) }
+  sketch header_plan on board.end { hdr = rect(23.4 mm, 5.8 mm, center: [4.7 mm, 94 mm]) + rect(8.4 mm, 5.8 mm, center: [30.5 mm, 94 mm]) + rect(2.5 mm, 20.3 mm, center: [-22 mm, -55.5 mm]) + rect(29 mm, 11 mm, center: [134.9 mm, -59.2 mm]) }
   headers = extrude(header_plan, 9 mm)
   // mikroBUS sockets and the BT Audio 3 Click (BM83) on them, its end toward the rear window
   sketch socket_plan on board.end { sockets = repeat(rect(2.5 mm, 20.3 mm), at: [[-52 mm, 69.1 mm], [-29.14 mm, 69.1 mm]]) }

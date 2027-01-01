@@ -19,7 +19,7 @@ rm -rf "$out"; mkdir -p "$out/gerbers"
 layers=$(python3 - "$pcb" <<'PY'
 import sys, re
 s = open(sys.argv[1]).read()
-cu = re.findall(r'\(\d+ "((?:F|B|In\d+)\.Cu)" signal\)', s)
+cu = re.findall(r'\(\d+ "((?:F|B|In\d+)\.Cu)" (?:signal|power)\)', s)
 print(",".join(cu + ["F.Paste","B.Paste","F.Silkscreen","B.Silkscreen","F.Mask","B.Mask","Edge.Cuts"]))
 PY
 )

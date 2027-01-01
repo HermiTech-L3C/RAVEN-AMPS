@@ -242,6 +242,9 @@ def main(src, layout_path, dst):
     ox, oy = L.get('sheet_offset', [30, 20])
     for item in list(board.GetFootprints()) + list(board.GetDrawings()) + list(board.Zones()) + list(board.GetTracks()):
         item.Move(V(ox, oy))
+    # plane layers carry no signal tracks: the router sees them as power layers
+    for _net, lname in L.get('dsn_planes', []):
+        board.SetLayerType(board.GetLayerID(lname), pcbnew.LT_POWER)
     board.Save(dst)
     print(f'{dst}: {len(fps)} footprints placed on {W} x {H} mm, {len(L.get("zones", []))} zones')
 
